@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Métodos de Estudo | Estudei Concurso</title>
+<style>
+:root {
+  --bg:#f7f5fc;
+  --card:#fff;
+  --purple:#8064b5;
+  --text:#292638;
+  --muted:#777386;
+  --border:#e9e4f1;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+header {
+  padding:28px 6%;
+  background:#eee8fa;
+  border-bottom:1px solid var(--border);
+}
+header a { color:var(--purple); text-decoration:none; }
+header h1 { margin:18px 0 8px; }
+header p { color:var(--muted); }
+main { max-width:1100px; margin:30px auto; padding:0 18px; }
+.toolbar {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:12px;
+  margin-bottom:22px;
+}
+input,select {
+  width:100%;
+  padding:12px;
+  border:1px solid var(--border);
+  border-radius:9px;
+  background:white;
+  font-size:14px;
+}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:18px;
+}
+.card {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:20px;
+  box-shadow:0 3px 12px #34245b0b;
+}
+.number { color:var(--purple); font-weight:bold; font-size:13px; }
+.card h2 { font-size:18px; margin:10px 0; }
+.card p { color:var(--muted); line-height:1.5; font-size:14px; }
+button {
+  border:0;
+  border-radius:9px;
+  padding:11px 15px;
+  background:var(--purple);
+  color:white;
+  cursor:pointer;
+  font-weight:bold;
+}
+button:hover { opacity:.88; }
+.secondary { background:#eee8fa; color:var(--purple); }
+.actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:15px; }
+footer { text-align:center; color:var(--muted); padding:30px; font-size:13px; }
+.empty { color:var(--muted); padding:20px; }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="index.html">← Voltar ao painel de estudos</a>
+  <h1>Métodos de Estudo</h1>
+  <p>10 prompts para estudar com inteligência, identificar dificuldades e melhorar seu desempenho.</p>
+</header>
+
+<main>
+  <div class="toolbar">
+    <input id="concurso" placeholder="Concurso (ex.: CETESB)">
+    <input id="cargo" placeholder="Cargo desejado">
+    <input id="banca" placeholder="Banca examinadora">
+    <input id="materia" placeholder="Matéria ou assunto">
+  </div>
+
+  <div class="grid" id="prompts"></div>
+</main>
+
+<footer>Estudei Concurso · Sua preparação organizada.</footer>
+
+<script>
+const modelos = [
+{
+titulo:"Te sabatina sobre o que você leu",
+descricao:"Transforme seu material em perguntas e teste sua memória.",
+prompt:`Atue como meu professor particular para concursos. Use o material que vou fornecer e faça uma pergunta por vez. Aguarde minha resposta antes de continuar. Corrija meus erros, explique o motivo, registre os assuntos em que tenho dificuldade e, ao final, faça um resumo do meu desempenho e três perguntas de revisão. Concurso: {concurso}. Cargo: {cargo}. Banca: {banca}. Matéria: {materia}.`
+},
+{
+titulo:"Crie pegadinhas no estilo da banca",
+descricao:"Treine interpretação e atenção aos detalhes das questões.",
+prompt:`Crie cinco afirmações no estilo da banca {banca}, sobre {materia}. Apresente uma por vez e aguarde minha resposta de certo ou errado. Depois explique a resposta, destaque a palavra ou detalhe que poderia me confundir e informe a fundamentação. Não invente referências. Concurso: {concurso}. Cargo: {cargo}.`
+},
+{
+titulo:"Descubra por que você erra",
+descricao:"Identifique padrões nos erros e receba um plano de correção.",
+prompt:`Analise minhas respostas e classifique cada erro como falta de conhecimento, interpretação, desatenção, confusão entre conceitos ou dificuldade de cálculo. Conte os erros por categoria, identifique padrões e monte um plano prático de correção. Depois crie novas questões para testar minha evolução. Matéria: {materia}. Concurso: {concurso}. Banca: {banca}.`
+},
+{
+titulo:"Analise o que mais caiu nas provas",
+descricao:"Descubra os assuntos recorrentes e priorize seus estudos.",
+prompt:`Analise os editais e provas anteriores que vou enviar. Identifique os assuntos mais cobrados, organize por frequência e relevância e monte um plano de estudos de quatro semanas. Diferencie dados confirmados de estimativas e não invente estatísticas. Concurso: {concurso}. Cargo: {cargo}. Banca: {banca}.`
+},
+{
+titulo:"Escolha um material principal por matéria",
+descricao:"Compare materiais e verifique a cobertura do edital.",
+prompt:`Compare os materiais de estudo que vou fornecer com o edital do concurso. Avalie atualização, clareza, profundidade e cobertura dos tópicos. Recomende um material principal por disciplina e mostre quais conteúdos do edital ainda não estão cobertos. Concurso: {concurso}. Cargo: {cargo}.`
+},
+{
+titulo:"Transforme seu material em áudio",
+descricao:"Prepare um roteiro para estudar com áudio no NotebookLM.",
+prompt:`Com base exclusivamente nos materiais que vou fornecer, crie um roteiro de áudio para revisão no NotebookLM. Explique os conceitos importantes, use exemplos práticos, destaque diferenças entre conceitos parecidos e inclua perguntas de revisão. Não acrescente informações sem suporte nas fontes. Concurso: {concurso}. Cargo: {cargo}. Banca: {banca}. Matéria: {materia}.`
+},
+{
+titulo:"Explique a matéria com um caso concreto",
+descricao:"Aprenda conceitos partindo de situações reais.",
+prompt:`Ensine {materia} começando por um caso concreto relacionado ao cotidiano ou ao trabalho. Depois explique os conceitos, apresente exemplos, compare conceitos parecidos e peça que eu explique o conteúdo com minhas palavras. Corrija minha explicação e finalize com três questões de fixação.`
+},
+{
+titulo:"Corrija minha questão discursiva",
+descricao:"Receba uma correção estruturada por critérios.",
+prompt:`Corrija minha resposta discursiva considerando o edital e o espelho de correção que vou fornecer. Avalie cada critério, atribua pontuação quando houver critérios e pesos disponíveis, indique trechos que justificam a avaliação, identifique problemas de conteúdo e linguagem e sugira uma versão revisada. Não invente critérios de correção. Concurso: {concurso}. Cargo: {cargo}. Banca: {banca}.`
+},
+{
+titulo:"Refaça meu cronograma atrasado",
+descricao:"Reorganize os estudos sem criar uma rotina impossível.",
+prompt:`Reorganize meu cronograma de estudos considerando as tarefas atrasadas, o tempo realmente disponível, a importância de cada disciplina e minhas dificuldades. Calcule a carga horária, priorize o que é mais importante, reserve tempo para revisão e questões e inclua uma margem para imprevistos. Não crie horários incompatíveis com minha disponibilidade. Concurso: {concurso}. Cargo: {cargo}.`
+},
+{
+titulo:"Descubra onde perdi pontos",
+descricao:"Analise notas e desempenho para encontrar oportunidades.",
+prompt:`Analise meus resultados de provas e simulados. Calcule o desempenho por disciplina, identifique onde perdi pontos, avalie penalidades quando existirem e compare minha pontuação com a nota de corte informada. Mostre meus pontos fortes, fracos e prioridades de estudo. Não invente notas de corte nem dados ausentes. Concurso: {concurso}. Cargo: {cargo}. Banca: {banca}.`
+}
+];
+
+const campos = ["concurso","cargo","banca","materia"];
+
+function preencher(texto) {
+  campos.forEach(campo => {
+    const valor = document.getElementById(campo).value.trim() || `[informe ${campo}]`;
+    texto = texto.replaceAll(`{${campo}}`,valor);
+  });
+  return texto;
+}
+
+function renderizar() {
+  const container = document.getElementById("prompts");
+  container.innerHTML = "";
+
+  modelos.forEach((item,index) => {
+    const card = document.createElement("article");
+    card.className = "card";
+
+    const numero = document.createElement("div");
+    numero.className = "number";
+    numero.textContent = `MÉTODO ${String(index+1).padStart(2,"0")}`;
+
+    const titulo = document.createElement("h2");
+    titulo.textContent = item.titulo;
+
+    const descricao = document.createElement("p");
+    descricao.textContent = item.descricao;
+
+    const acoes = document.createElement("div");
+    acoes.className = "actions";
+
+    const copiar = document.createElement("button");
+    copiar.textContent = "Copiar prompt";
+    copiar.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(preencher(item.prompt));
+        copiar.textContent = "Copiado!";
+        setTimeout(() => copiar.textContent = "Copiar prompt",1600);
+      } catch {
+        const area = document.createElement("textarea");
+        area.value = preencher(item.prompt);
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand("copy");
+        area.remove();
+        copiar.textContent = "Copiado!";
+        setTimeout(() => copiar.textContent = "Copiar prompt",1600);
+      }
+    });
+
+    const visualizar = document.createElement("button");
+    visualizar.className = "secondary";
+    visualizar.textContent = "Ver prompt";
+    visualizar.addEventListener("click", () => {
+      alert(preencher(item.prompt));
+    });
+
+    acoes.append(copiar,visualizar);
+    card.append(numero,titulo,descricao,acoes);
+    container.appendChild(card);
+  });
+}
+
+campos.forEach(campo => {
+  document.getElementById(campo).addEventListener("input",renderizar);
+});
+
+renderizar();
+</script>
+</body>
+</html>
