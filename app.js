@@ -18,6 +18,9 @@ const DEFAULT_STATE = {
 
   concursos: [],
 
+  // Progresso compartilhado das matérias.
+  materiasConcluidas: {},
+
   cronograma: {
     Segunda: [
       {
@@ -77,6 +80,11 @@ const VIEW_META = {
     subtitle: "Cadastre concursos, bancas, cargos, editais e disciplinas."
   },
 
+  materias: {
+    title: "Matérias",
+    subtitle: "Conteúdo programático e progresso compartilhado entre concursos."
+  },
+
   questoes: {
     title: "Questões",
     subtitle: "Resolva questões filtradas por disciplina e confira comentários."
@@ -104,6 +112,18 @@ const VIEW_META = {
 };
 
 // =========================================
+// FUNÇÃO AUXILIAR PARA VALIDAR OBJETOS
+// =========================================
+
+function isPlainObject(valor) {
+  return (
+    valor !== null &&
+    typeof valor === "object" &&
+    !Array.isArray(valor)
+  );
+}
+
+// =========================================
 // APLICAÇÃO PRINCIPAL
 // =========================================
 
@@ -122,61 +142,69 @@ window.App = {
       const raw = localStorage.getItem(STORAGE_KEY);
       const parsed = raw ? JSON.parse(raw) : {};
 
+      const dados = isPlainObject(parsed)
+        ? parsed
+        : {};
+
       this.state = {
         ...DEFAULT_STATE,
-        ...parsed,
+        ...dados,
 
-        respostas:
-          parsed.respostas &&
-          typeof parsed.respostas === "object" &&
-          !Array.isArray(parsed.respostas)
-            ? parsed.respostas
-            : {},
+        respostas: isPlainObject(dados.respostas)
+          ? dados.respostas
+          : {},
 
-        simulados: Array.isArray(parsed.simulados)
-          ? parsed.simulados
+        simulados: Array.isArray(dados.simulados)
+          ? dados.simulados
           : [],
 
-        diasAtivos: Array.isArray(parsed.diasAtivos)
-          ? parsed.diasAtivos
+        diasAtivos: Array.isArray(dados.diasAtivos)
+          ? dados.diasAtivos
           : [],
 
-        concursos: Array.isArray(parsed.concursos)
-          ? parsed.concursos
+        concursos: Array.isArray(dados.concursos)
+          ? dados.concursos
           : [],
 
-        pomodoros: Number(parsed.pomodoros) || 0,
+        pomodoros: Number(dados.pomodoros) || 0,
 
         pomodoroCiclos:
-          Number(parsed.pomodoroCiclos ?? parsed.pomodoros) || 0,
+          Number(dados.pomodoroCiclos ?? dados.pomodoros) || 0,
 
         pomodoroHistorico:
-          Array.isArray(parsed.pomodoroHistorico)
-            ? parsed.pomodoroHistorico
+          Array.isArray(dados.pomodoroHistorico)
+            ? dados.pomodoroHistorico
             : [],
 
-        minutosFoco: Number(parsed.minutosFoco) || 0,
+        minutosFoco: Number(dados.minutosFoco) || 0,
 
+        // Mantém as matérias concluídas.
+        materiasConcluidas:
+          isPlainObject(dados.materiasConcluidas)
+            ? dados.materiasConcluidas
+            : {},
+
+        // Preserva o cronograma existente.
         cronograma: {
           ...DEFAULT_STATE.cronograma,
-          ...(parsed.cronograma || {})
+          ...(isPlainObject(dados.cronograma)
+            ? dados.cronograma
+            : {})
         },
 
         flashcardsProgresso:
-          parsed.flashcardsProgresso &&
-          typeof parsed.flashcardsProgresso === "object"
-            ? parsed.flashcardsProgresso
+          isPlainObject(dados.flashcardsProgresso)
+            ? dados.flashcardsProgresso
             : {},
 
         flashcardsCustom:
-          Array.isArray(parsed.flashcardsCustom)
-            ? parsed.flashcardsCustom
+          Array.isArray(dados.flashcardsCustom)
+            ? dados.flashcardsCustom
             : [],
 
         flashcardsRevisados:
-          parsed.flashcardsRevisados &&
-          typeof parsed.flashcardsRevisados === "object"
-            ? parsed.flashcardsRevisados
+          isPlainObject(dados.flashcardsRevisados)
+            ? dados.flashcardsRevisados
             : {}
       };
 
@@ -336,6 +364,7 @@ window.App = {
     const map = {
       progresso: window.ModuloProgresso,
       concursos: window.ModuloConcursos,
+      materias: window.ModuloMaterias,
       questoes: window.ModuloQuestoes,
       simulados: window.ModuloSimulados,
       cronograma: window.ModuloCronograma,
