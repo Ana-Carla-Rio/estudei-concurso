@@ -1,397 +1,465 @@
 
-(() => {
-  const concursoInicial = {
-    id: "sp-aguas-2026",
-    nome: "SP-Águas 2026",
-    banca: "FGV",
-    cargo: "Analista de Suporte à Regulação de Recursos Hídricos I — TI e Ciência de Dados",
-    prova: "31/01/2027",
-    disciplinas: [
-      "Pensamento Analítico, Quantitativo e Ciência de Dados",
-      "Gestão e Regulação de Recursos Hídricos e Legislação Aplicada",
-      "Fundamentos do Estado, Direito Administrativo e Ética",
-      "Transformação e Mentalidade Digital",
-      "Engenharia de Dados, Bancos de Dados e SQL",
-      "Ciência de Dados, Modelagem e Automação Regulatória",
-      "BI e Governança de Dados",
-      "Infraestrutura de TI, Integração e Segurança da Informação"
-    ]
-  };
+(function () {
+  function esc(valor) {
+    return String(valor ?? "").replace(/[&<>"']/g, function (c) {
+      return {
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[c];
+    });
+  }
 
-  const temas = [
-    [
-      "Interpretação e análise de dados",
-      "Raciocínio lógico e quantitativo",
-      "Estatística descritiva",
-      "Probabilidade",
-      "Indicadores e análise crítica"
-    ],
-    [
-      "Política Nacional de Recursos Hídricos",
-      "Lei nº 9.433/1997",
-      "Sistema Nacional de Gerenciamento de Recursos Hídricos",
-      "Instrumentos de gestão das águas",
-      "Regulação e fiscalização"
-    ],
-    [
-      "Princípios fundamentais do Estado",
-      "Administração Pública",
-      "Direito Administrativo",
-      "Atos e poderes administrativos",
-      "Ética no serviço público"
-    ],
-    [
-      "Transformação digital",
-      "Governo digital",
-      "Inovação e tecnologia",
-      "Gestão de processos",
-      "Automação de serviços"
-    ],
-    [
-      "Modelagem de dados",
-      "Banco de dados relacional",
-      "SQL",
-      "Consultas e operações",
-      "ETL e integração de dados"
-    ],
-    [
-      "Fundamentos de Ciência de Dados",
-      "Análise e preparação de dados",
-      "Modelagem e algoritmos",
-      "Automação de processos",
-      "Aplicações de dados na regulação"
-    ],
-    [
-      "Business Intelligence",
-      "Indicadores e KPIs",
-      "Dashboards",
-      "Governança de dados",
-      "Qualidade e integridade dos dados"
-    ],
-    [
-      "Infraestrutura de TI",
-      "Redes e sistemas",
-      "Integração de sistemas e APIs",
-      "Segurança da Informação",
-      "Gestão de acessos e proteção de dados"
-    ]
-  ];
+  function normalizarResposta(raw, questao) {
+    if (raw === undefined || raw === null) return null;
 
-  const aula1 = {
-    titulo: "Interpretação de dados e gráficos",
-    objetivo: "Aprender a interpretar tabelas, comparar valores, identificar tendências e calcular variações percentuais.",
-    conteudo: [
-      {
-        titulo: "1. O que é interpretação de dados?",
-        texto: "Interpretar dados significa analisar informações organizadas para compreender uma situação, identificar padrões e chegar a conclusões fundamentadas. Em provas, é importante distinguir o que os dados realmente mostram daquilo que seria apenas uma suposição."
-      },
-      {
-        titulo: "2. Como interpretar uma tabela?",
-        texto: "Observe primeiro o título, as unidades de medida, o período analisado e as categorias. Depois compare os valores e procure diferenças, maiores valores, menores valores e tendências."
-      },
-      {
-        titulo: "3. Como interpretar gráficos?",
-        texto: "No gráfico de barras, compare categorias. No gráfico de linhas, observe a evolução ao longo do tempo. No gráfico de setores, analise a participação de cada parte no total. Sempre confira os eixos e a escala."
-      },
-      {
-        titulo: "4. Variação percentual",
-        texto: "A variação percentual mede quanto um valor aumentou ou diminuiu em relação ao valor inicial."
-      }
-    ],
-    tabela: [
-      { mes: "Janeiro", valor: 120 },
-      { mes: "Fevereiro", valor: 150 },
-      { mes: "Março", valor: 135 },
-      { mes: "Abril", valor: 180 }
-    ],
-    questoes: [
-      {
-        pergunta: "Observe os dados de janeiro a abril. Em qual mês ocorreu o maior volume?",
-        opcoes: ["Janeiro", "Fevereiro", "Março", "Abril"],
-        correta: 3,
-        explicacao: "Abril apresentou 180 unidades, o maior valor da tabela."
-      },
-      {
-        pergunta: "Qual foi o aumento percentual de janeiro para fevereiro?",
-        opcoes: ["15%", "20%", "25%", "30%"],
-        correta: 2,
-        explicacao: "A diferença foi 150 - 120 = 30. Dividindo 30 por 120 e multiplicando por 100, temos 25%."
-      },
-      {
-        pergunta: "Qual foi a variação de fevereiro para março?",
-        opcoes: ["Aumento de 10%", "Queda de 10%", "Queda de 15%", "Aumento de 15%"],
-        correta: 1,
-        explicacao: "A redução foi de 15 unidades. 15 ÷ 150 × 100 = 10% de queda."
-      }
-    ]
-  };
+    if (typeof raw === "number") {
+      return {
+        escolhida: raw,
+        correta: raw === questao.correta
+      };
+    }
 
-  const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  }[c]));
+    if (typeof raw === "object" &&
+        typeof raw.escolhida === "number") {
+      return {
+        escolhida: raw.escolhida,
+        correta: typeof raw.correta === "boolean"
+          ? raw.correta
+          : raw.escolhida === questao.correta
+      };
+    }
 
-  window.ModuloConcursos = {
-    render(root, state) {
-      state.concursos = state.concursos || [];
-      state.aulasConcluidas = state.aulasConcluidas || {};
-      state.respostasAulas = state.respostasAulas || {};
+    return null;
+  }
 
-      if (!state.concursos.some(c => c.id === concursoInicial.id)) {
-        state.concursos.unshift({ ...concursoInicial });
-        window.App.saveState();
-      }
+  function aulaEmPreparacao(aula) {
+    if (!aula) return true;
 
-      this.root = root;
-      this.state = state;
-      this.renderPainel();
-    },
+    return aula.emPreparacao === true ||
+      aula.status === "em_preparacao" ||
+      !aula.titulo ||
+      !String(aula.titulo).trim();
+  }
 
-    renderPainel() {
-      const concluidas = Object.values(this.state.aulasConcluidas)
-        .filter(Boolean).length;
+  function calcularDesempenhoQuestoes(concurso, banco, respostas) {
+    const pesos = Array.isArray(concurso.pesos)
+      ? concurso.pesos
+      : [];
 
-      this.root.innerHTML = `
-        <section class="card contest-highlight">
-          <span class="contest-tag">MEU PRIMEIRO CONCURSO</span>
-          <h2>SP-Águas 2026</h2>
-          <p>Analista de Suporte à Regulação de Recursos Hídricos I</p>
-          <div class="contest-info-grid">
-            <div><span>Banca</span><strong>FGV</strong></div>
-            <div><span>Data informada</span><strong>31/01/2027</strong></div>
-            <div><span>Disciplinas</span><strong>8 matérias</strong></div>
-          </div>
-        </section>
-
-        <section class="card">
-          <h2>Meu progresso</h2>
-          <p>${concluidas} aulas concluídas</p>
-          <div class="progress-track">
-            <div class="progress-fill" style="width:${Math.min(concluidas / 40 * 100, 100)}%"></div>
-          </div>
-          <p class="muted">O progresso será atualizado conforme novas aulas forem concluídas.</p>
-        </section>
-
-        <section class="subjects-section">
-          <div class="section-heading">
-            <div>
-              <h2>Disciplinas do concurso</h2>
-              <p class="muted">Escolha uma matéria para iniciar seus estudos.</p>
-            </div>
-            <span class="pill pill-lavender">8 disciplinas</span>
-          </div>
-
-          <div class="subject-grid">
-            ${concursoInicial.disciplinas.map((nome, i) => `
-              <button class="subject-card" type="button" data-subject="${i}">
-                <span class="subject-number">${String(i + 1).padStart(2, "0")}</span>
-                <h3>${esc(nome)}</h3>
-                <span class="subject-action">Abrir disciplina →</span>
-              </button>
-            `).join("")}
-          </div>
-        </section>
-      `;
-
-      this.root.querySelectorAll("[data-subject]").forEach(button => {
-        button.addEventListener("click", () => {
-          this.openSubject(Number(button.dataset.subject));
-        });
+    const relacionadas = banco.filter(function (questao) {
+      return pesos.some(function (peso) {
+        return peso.disciplina === questao.disciplina ||
+          peso.disciplina.includes(questao.disciplina) ||
+          questao.disciplina.includes(peso.disciplina);
       });
-    },
+    });
 
-    openSubject(index) {
-      const nome = concursoInicial.disciplinas[index];
-      const lista = temas[index];
+    let feitas = 0;
+    let acertos = 0;
 
-      this.root.innerHTML = `
-        <button class="btn btn-ghost" id="btn-voltar">← Voltar às disciplinas</button>
+    relacionadas.forEach(function (questao) {
+      const resposta = normalizarResposta(
+        respostas[questao.id],
+        questao
+      );
 
-        <section class="card subject-detail">
-          <span class="contest-tag">SP-ÁGUAS 2026</span>
-          <h2>${esc(nome)}</h2>
-          <p class="muted">Área de estudos da disciplina.</p>
-        </section>
+      if (!resposta) return;
 
-        <section class="card">
-          <h2>Conteúdo de estudo</h2>
-          <p class="muted">Selecione um tópico para abrir a aula disponível.</p>
+      feitas++;
 
-          <div class="topic-list">
-            ${lista.map((tema, i) => {
-              const concluida = Boolean(this.state.aulasConcluidas[`${index}-${i}`]);
-              const disponivel = index === 0 && i === 0;
+      if (resposta.correta) {
+        acertos++;
+      }
+    });
 
+    return {
+      feitas: feitas,
+      total: relacionadas.length,
+      acertos: acertos,
+      erros: feitas - acertos,
+      pct: feitas
+        ? Math.round((acertos / feitas) * 100)
+        : 0
+    };
+  }
+
+  const localState = {
+    abertoId: null,
+    container: null,
+    state: null
+  };
+
+  function renderCartao(concurso, state, banco, respostas, detalhe) {
+    const aulas = Array.isArray(concurso.aulas)
+      ? concurso.aulas
+      : [];
+
+    const disponiveis = aulas.filter(function (aula) {
+      return !aulaEmPreparacao(aula);
+    });
+
+    const concluidas = disponiveis.filter(function (aula) {
+      return Boolean(
+        state.aulasConcluidas[
+          concurso.id + ":" + aula.id
+        ]
+      );
+    }).length;
+
+    const pctAulas = disponiveis.length
+      ? Math.round((concluidas / disponiveis.length) * 100)
+      : 0;
+
+    const estatisticas = calcularDesempenhoQuestoes(
+      concurso,
+      banco,
+      respostas
+    );
+
+    return `
+      <article class="card" data-concurso-card="${esc(concurso.id)}">
+
+        <div style="
+          display:flex;
+          justify-content:space-between;
+          align-items:flex-start;
+          gap:12px;
+          flex-wrap:wrap;
+          margin-bottom:12px;
+        ">
+          <div>
+            <h2 style="margin:0;font-size:1.3rem;">
+              ${esc(concurso.orgao)}
+            </h2>
+
+            <p class="muted" style="margin:5px 0;">
+              <strong>Cargo:</strong>
+              ${esc(concurso.cargo || "A confirmar")}
+            </p>
+          </div>
+
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <span class="pill pill-lavender">
+              ${esc(concurso.banca || "Banca a confirmar")}
+            </span>
+
+            <span class="pill pill-sky">
+              ${esc(concurso.janelaProva || "Data a confirmar")}
+            </span>
+
+            <span class="pill pill-peach">
+              Prioridade: ${esc(concurso.prioridade || "Média")}
+            </span>
+          </div>
+        </div>
+
+        <p class="muted">
+          <strong>Foco atual:</strong>
+          ${esc(concurso.focoAtual || "Em definição")}
+        </p>
+
+        <div class="grid-kpi" style="margin:15px 0;">
+
+          <div class="card card-pastel-mint" style="padding:12px;">
+            <div class="kpi-label">Aulas concluídas</div>
+
+            <strong style="font-size:1.2rem;">
+              ${concluidas}/${disponiveis.length}
+            </strong>
+
+            <div class="progress-track">
+              <div class="progress-fill"
+                style="width:${pctAulas}%">
+              </div>
+            </div>
+
+            <small>${pctAulas}% concluído</small>
+          </div>
+
+          <div class="card card-pastel-sky" style="padding:12px;">
+            <div class="kpi-label">Aproveitamento em questões</div>
+
+            <strong style="font-size:1.2rem;">
+              ${estatisticas.pct}%
+            </strong>
+
+            <div class="progress-track">
+              <div class="progress-fill"
+                style="width:${estatisticas.pct}%">
+              </div>
+            </div>
+
+            <small>
+              ${estatisticas.acertos} acertos de
+              ${estatisticas.feitas} respondidas
+            </small>
+          </div>
+
+        </div>
+
+        <section style="margin-bottom:16px;">
+          <h3>Disciplinas e pesos</h3>
+
+          <div style="display:flex;gap:7px;flex-wrap:wrap;">
+            ${(concurso.pesos || []).map(function (peso) {
               return `
-                <button class="topic-item topic-button"
-                  type="button" data-topic="${i}">
-                  <span class="topic-number">${String(i + 1).padStart(2, "0")}</span>
-                  <div>
-                    <strong>${esc(tema)}</strong>
-                    <p class="muted">
-                      ${disponivel
-                        ? (concluida ? "Aula concluída ✓" : "Aula disponível • Teoria e exercícios")
-                        : "Conteúdo em preparação"}
-                    </p>
-                  </div>
-                  <span class="topic-arrow">→</span>
-                </button>
+                <span class="pill pill-lavender">
+                  ${esc(peso.disciplina)} · ${esc(peso.peso)}%
+                </span>
               `;
             }).join("")}
           </div>
+
+          <small class="muted">
+            Pesos utilizados no planejamento de estudos.
+          </small>
         </section>
-      `;
 
-      this.root.querySelector("#btn-voltar")
-        .addEventListener("click", () => this.renderPainel());
+        <section style="margin-bottom:16px;">
+          <h3>
+            Aulas cadastradas
+            (${concluidas}/${disponiveis.length} concluídas)
+          </h3>
 
-      this.root.querySelectorAll("[data-topic]").forEach(button => {
-        button.addEventListener("click", () => {
-          const topic = Number(button.dataset.topic);
+          ${aulas.length ? `
+            <div style="display:grid;gap:9px;">
 
-          if (index === 0 && topic === 0) {
-            this.openAula1();
-          } else {
-            window.App.toast("Esta aula será disponibilizada em uma próxima etapa.");
+              ${aulas.map(function (aula, indice) {
+                const idAula = aula.id || "aula-" + indice;
+
+                const chave =
+                  concurso.id + ":" + idAula;
+
+                const emPreparacao =
+                  aulaEmPreparacao(aula);
+
+                const marcada =
+                  !emPreparacao &&
+                  Boolean(state.aulasConcluidas[chave]);
+
+                if (emPreparacao) {
+                  return `
+                    <div style="
+                      padding:10px;
+                      border:1px dashed var(--border-soft);
+                      border-radius:var(--radius-sm);
+                    ">
+                      <strong>
+                        ${esc(aula.disciplina || "Geral")}:
+                      </strong>
+
+                      ${esc(aula.titulo || "Aula sem título")}
+
+                      <span class="pill pill-peach">
+                        Conteúdo em preparação
+                      </span>
+                    </div>
+                  `;
+                }
+
+                return `
+                  <label style="
+                    display:flex;
+                    align-items:center;
+                    gap:9px;
+                    cursor:pointer;
+                    padding:7px 2px;
+                  ">
+                    <input
+                      type="checkbox"
+                      data-aula-chave="${esc(chave)}"
+                      ${marcada ? "checked" : ""}
+                    />
+
+                    <span style="
+                      ${marcada
+                        ? "text-decoration:line-through;opacity:.6;"
+                        : ""}
+                    ">
+                      <strong>
+                        ${esc(aula.disciplina || "Geral")}:
+                      </strong>
+
+                      ${esc(aula.titulo)}
+                    </span>
+                  </label>
+                `;
+              }).join("")}
+
+            </div>
+          ` : `
+            <p class="muted">
+              Nenhuma aula cadastrada.
+              Conteúdo em preparação.
+            </p>
+          `}
+        </section>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+
+          ${detalhe
+            ? `
+              <button
+                class="btn btn-ghost btn-sm"
+                id="btn-voltar-concursos"
+                type="button"
+              >
+                ← Voltar para todos os concursos
+              </button>
+            `
+            : `
+              <button
+                class="btn btn-mint btn-sm"
+                data-abrir-concurso="${esc(concurso.id)}"
+                type="button"
+              >
+                Abrir concurso →
+              </button>
+            `
           }
-        });
-      });
-    },
 
-    openAula1() {
-      const a = aula1;
-      const key = "0-0";
-      const concluida = Boolean(this.state.aulasConcluidas[key]);
+        </div>
 
-      this.root.innerHTML = `
-        <button class="btn btn-ghost" id="btn-voltar-aula">← Voltar à disciplina</button>
+      </article>
+    `;
+  }
 
-        <section class="card lesson-header">
-          <span class="contest-tag">AULA 01 • PENSAMENTO ANALÍTICO</span>
-          <h2>${a.titulo}</h2>
-          <p>${a.objetivo}</p>
+  function render(container, state) {
+    if (!container) return;
 
-          <div class="lesson-completion">
-            <span class="pill ${concluida ? "pill-mint" : "pill-lavender"}">
-              ${concluida ? "Aula concluída ✓" : "Em andamento"}
-            </span>
-            <button class="btn" id="btn-concluir-aula" type="button">
-              ${concluida ? "Marcar como não concluída" : "Concluir aula"}
-            </button>
-          </div>
-        </section>
+    const safeState = state || window.App?.state || {};
 
-        <section class="card lesson-content">
-          <h2>Material teórico</h2>
-          ${a.conteudo.map(item => `
-            <article class="lesson-section">
-              <h3>${item.titulo}</h3>
-              <p>${item.texto}</p>
-            </article>
-          `).join("")}
+    safeState.aulasConcluidas =
+      safeState.aulasConcluidas || {};
 
-          <h3>Fórmula: variação percentual</h3>
-          <div class="formula-box">
-            Variação (%) = ((Valor final - Valor inicial) ÷ Valor inicial) × 100
-          </div>
+    safeState.respostas =
+      safeState.respostas || {};
 
-          <h3>Exemplo prático</h3>
-          <p>Um sistema registrou 120 solicitações em janeiro e 150 em fevereiro.</p>
-          <p>Variação = ((150 - 120) ÷ 120) × 100 = <strong>25% de aumento.</strong></p>
-        </section>
+    safeState.respostasBanco =
+      safeState.respostasBanco || {};
 
+    localState.container = container;
+    localState.state = safeState;
+
+    const concursos = Array.isArray(window.CONCURSOS_ALVO)
+      ? window.CONCURSOS_ALVO
+      : [];
+
+    if (!concursos.length) {
+      container.innerHTML = `
         <section class="card">
-          <h2>Exemplo de dados</h2>
-          <p class="muted">Volume mensal de solicitações registradas (dados fictícios para aprendizagem).</p>
-
-          <div class="table-responsive">
-            <table class="lesson-table">
-              <thead><tr><th>Mês</th><th>Quantidade</th></tr></thead>
-              <tbody>
-                ${a.tabela.map(item => `
-                  <tr><td>${item.mes}</td><td>${item.valor}</td></tr>
-                `).join("")}
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <section class="card lesson-quiz">
-          <h2>Teste seus conhecimentos</h2>
-          <p class="muted">Responda às três questões para verificar sua compreensão.</p>
-
-          ${a.questoes.map((q, i) => {
-            const resposta = this.state.respostasAulas[`${key}-${i}`];
-            const respondida = resposta !== undefined;
-            const correta = resposta === q.correta;
-
-            return `
-              <article class="quiz-question" data-question="${i}">
-                <h3>Questão ${i + 1}</h3>
-                <p>${q.pergunta}</p>
-                <div class="option-list">
-                  ${q.opcoes.map((op, j) => `
-                    <button type="button" class="option-btn
-                      ${respondida && j === q.correta ? "is-correct" : ""}
-                      ${respondida && j === resposta && !correta ? "is-wrong" : ""}"
-                      data-answer="${j}" data-q="${i}"
-                      ${respondida ? "disabled" : ""}>
-                      ${String.fromCharCode(65 + j)}. ${op}
-                    </button>
-                  `).join("")}
-                </div>
-                <div class="quiz-feedback" id="feedback-${i}" ${respondida ? "" : "hidden"}>
-                  <strong>${correta ? "Resposta correta!" : "Resposta incorreta."}</strong>
-                  <p>${q.explicacao}</p>
-                  ${!correta ? `<p>Alternativa correta: ${String.fromCharCode(65 + q.correta)}.</p>` : ""}
-                </div>
-              </article>
-            `;
-          }).join("")}
-
-          <div class="quiz-result" id="quiz-result">
-            Resultado: ${a.questoes.filter((q, i) =>
-              this.state.respostasAulas[`${key}-${i}`] === q.correta
-            ).length} acertos de ${a.questoes.filter((q, i) =>
-              this.state.respostasAulas[`${key}-${i}`] !== undefined
-            ).length} questões respondidas.
-          </div>
+          <h2>Nenhum concurso cadastrado</h2>
+          <p>
+            Verifique se o arquivo dados-concursos.js
+            foi carregado corretamente.
+          </p>
         </section>
       `;
+      return;
+    }
 
-      this.root.querySelector("#btn-voltar-aula")
-        .addEventListener("click", () => this.openSubject(0));
+    const banco = Array.isArray(window.BANCO_QUESTOES)
+      ? window.BANCO_QUESTOES
+      : [];
 
-      this.root.querySelector("#btn-concluir-aula")
-        .addEventListener("click", () => {
-          this.state.aulasConcluidas[key] =
-            !this.state.aulasConcluidas[key];
+    const respostas = {
+      ...safeState.respostas,
+      ...safeState.respostasBanco
+    };
 
-          window.App.saveState();
-          this.openAula1();
+    const concursoAberto = localState.abertoId
+      ? concursos.find(function (concurso) {
+          return concurso.id === localState.abertoId;
+        })
+      : null;
 
-          window.App.toast(
-            this.state.aulasConcluidas[key]
-              ? "Aula concluída! Progresso salvo."
-              : "Aula voltou para em andamento."
-          );
-        });
+    if (concursoAberto) {
+      container.innerHTML = `
+        <div style="display:grid;gap:14px;">
+          ${renderCartao(
+            concursoAberto,
+            safeState,
+            banco,
+            respostas,
+            true
+          )}
+        </div>
+      `;
+    } else {
+      container.innerHTML = `
+        <section class="card">
+          <h2>Meus concursos</h2>
 
-      this.root.querySelectorAll("[data-answer]").forEach(button => {
-        button.addEventListener("click", () => {
-          const qi = Number(button.dataset.q);
-          const ai = Number(button.dataset.answer);
-          const question = a.questoes[qi];
+          <p class="muted">
+            Acompanhe suas aulas, disciplinas e desempenho.
+          </p>
 
-          this.state.respostasAulas[`${key}-${qi}`] = ai;
+          <span class="pill pill-lavender">
+            ${concursos.length} concursos cadastrados
+          </span>
+        </section>
 
-          window.App.saveState();
-          this.openAula1();
+        <div class="schedule-grid"
+          style="
+            grid-template-columns:repeat(
+              auto-fit,
+              minmax(300px,1fr)
+            );
+            gap:16px;
+          "
+        >
+          ${concursos.map(function (concurso) {
+            return renderCartao(
+              concurso,
+              safeState,
+              banco,
+              respostas,
+              false
+            );
+          }).join("")}
+        </div>
+      `;
+    }
+
+    container.querySelectorAll("[data-abrir-concurso]")
+      .forEach(function (botao) {
+        botao.addEventListener("click", function () {
+          localState.abertoId =
+            botao.dataset.abrirConcurso;
+
+          render(container, safeState);
         });
       });
-    }
+
+    container.querySelector(
+      "#btn-voltar-concursos"
+    )?.addEventListener("click", function () {
+      localState.abertoId = null;
+      render(container, safeState);
+    });
+
+    container.querySelectorAll(
+      "input[data-aula-chave]"
+    ).forEach(function (checkbox) {
+      checkbox.addEventListener("change", function () {
+        safeState.aulasConcluidas[
+          checkbox.dataset.aulaChave
+        ] = checkbox.checked;
+
+        window.App?.saveState?.();
+
+        render(container, safeState);
+      });
+    });
+  }
+
+  window.ModuloConcursos = {
+    render: render
   };
+
+  window.renderConcursos = render;
+
 })();
