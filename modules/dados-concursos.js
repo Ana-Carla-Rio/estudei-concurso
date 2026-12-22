@@ -4,7 +4,6 @@ window.CONCURSOS_ALVO = [
     id: "sp-aguas",
     orgao: "SP Águas",
     cargo: "Analista de Suporte à Regulação de Recursos Hídricos I — Tecnologia da Informação e Ciência de Dados",
-    inscricao: "260001273889",
     banca: "FGV",
     janelaProva: "31/01/2027",
     prioridade: "Alta",
@@ -50,15 +49,13 @@ window.CONCURSOS_ALVO = [
     id: "cetesb",
     orgao: "CETESB",
     cargo: "Analista de TI — Sistemas / Técnico Administrativo",
-    inscricoes: [
+    cargos: [
       {
         cargo: "Analista de TI — Sistemas",
-        numero: "126836452",
         escolaridade: "Ensino Superior"
       },
       {
         cargo: "Técnico Administrativo",
-        numero: "126880303",
         escolaridade: "Ensino Médio/Técnico"
       }
     ],
@@ -122,7 +119,6 @@ window.CONCURSOS_ALVO = [
     id: "trf3",
     orgao: "TRF3",
     cargo: "Analista Judiciário — Suporte em TI",
-    inscricao: null,
     statusInscricao: "Não inscrita — prazo encerrado",
     banca: "VUNESP",
     janelaProva: "Consultar edital",
@@ -158,7 +154,6 @@ window.CONCURSOS_ALVO = [
     id: "trt4",
     orgao: "TRT 4ª Região",
     cargo: "Técnico Judiciário — Área Apoio Especializado — Especialidade Tecnologia da Informação",
-    inscricao: "126835205",
     statusInscricao: "Inscrição deferida",
     banca: "FCC",
     janelaProva: "Acompanhar cronograma oficial",
@@ -200,11 +195,7 @@ window.CONCURSOS_ALVO = [
     id: "saude-fns",
     orgao: "Fundo Nacional de Saúde / Ministério da Saúde",
     cargo: "Analista de Dados e Controle de Qualidade — Código 402",
-    inscricao: "3980046744",
     statusInscricao: "Inscrição realizada",
-    turno: "Tarde",
-    reservaVagas: "Negros",
-    localLotacao: "Distrito Federal",
     localProva: "São Paulo/SP",
     banca: "Instituto Avalia",
     janelaProva: "Acompanhar cronograma oficial",
@@ -251,7 +242,6 @@ window.CONCURSOS_ALVO = [
     id: "saude-admin",
     orgao: "Ministério da Saúde — Área Administrativa",
     cargo: "Técnico Administrativo — Código 401",
-    inscricao: null,
     statusInscricao: "Inscrição não confirmada",
     banca: "Instituto Avalia",
     janelaProva: "Acompanhar cronograma oficial",
