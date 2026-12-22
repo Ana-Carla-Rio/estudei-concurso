@@ -397,36 +397,6 @@ window.App = {
   },
 
   // =======================================
-  // EXPORTAR BACKUP
-  // =======================================
-
-  exportData() {
-    const blob = new Blob(
-      [JSON.stringify(this.state, null, 2)],
-      {
-        type: "application/json"
-      }
-    );
-
-    const url = URL.createObjectURL(blob);
-
-    const a = document.createElement("a");
-
-    a.href = url;
-    a.download = "estudei-concurso-backup.json";
-
-    document.body.appendChild(a);
-
-    a.click();
-
-    a.remove();
-
-    URL.revokeObjectURL(url);
-
-    this.toast("Backup JSON exportado.");
-  },
-
-  // =======================================
   // IMPORTAR BACKUP
   // =======================================
 
@@ -542,14 +512,6 @@ window.App = {
           this.switchView(btn.dataset.view);
         });
       });
-
-    // Exportar backup.
-    const exportButton =
-      document.getElementById("btn-export-data");
-
-    exportButton?.addEventListener("click", () => {
-      this.exportData();
-    });
 
     // Importar backup.
     const importInput =
