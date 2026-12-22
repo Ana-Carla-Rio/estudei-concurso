@@ -3,6 +3,10 @@
     ? window.APOSTILAS_BIBLIOTECA
     : [];
 
+  // =====================================================
+  // APOSTILA 1 — BANCO DE DADOS RELACIONAIS E SQL
+  // =====================================================
+
   const apostilaBancoDados = {
     id: "sp-aguas-bd-relacional",
     concursoId: "sp-aguas",
@@ -11,6 +15,7 @@
     banca: "FGV",
     titulo: "Apostila — Banco de Dados Relacionais e SQL",
     subtitulo: "Modelagem, SQL, JOINs, Normalização e ACID",
+
     modulos: [
       {
         id: "mod-1",
@@ -19,8 +24,7 @@
         secoes: [
           {
             heading: "1. O que é um banco de dados?",
-            texto:
-              "Conjunto organizado de informações armazenadas de forma estruturada para consultar, inserir, atualizar e excluir dados.",
+            texto: "Conjunto organizado de informações armazenadas de forma estruturada para consultar, inserir, atualizar e excluir dados.",
             bullets: [
               "Exemplos na SP Águas: municípios de SP, bacias hidrográficas, reservatórios, níveis de água, outorgas, captação e fiscalizações.",
               "Centraliza informações e evita dados espalhados em planilhas soltas."
@@ -28,8 +32,7 @@
           },
           {
             heading: "2. O que é um SGBD?",
-            texto:
-              "Sistema Gerenciador de Banco de Dados: software que administra o banco, usuários, permissões, transações e integridade.",
+            texto: "Sistema Gerenciador de Banco de Dados: software que administra o banco, usuários, permissões, transações e integridade.",
             bullets: [
               "Exemplos: MySQL, PostgreSQL, Oracle Database, Microsoft SQL Server e MariaDB.",
               "Atenção: SQL não é um SGBD; é a linguagem usada para trabalhar com bancos relacionais."
@@ -37,8 +40,7 @@
           },
           {
             heading: "3. Banco de dados relacional, PK e FK",
-            texto:
-              "Organiza dados em tabelas com colunas (atributos) e linhas (registros). Primary Key identifica unicamente cada linha; Foreign Key liga tabelas.",
+            texto: "Organiza dados em tabelas com colunas (atributos) e linhas (registros). Primary Key identifica unicamente cada linha; Foreign Key liga tabelas.",
             tabela: {
               colunas: ["id_municipio", "nome", "estado"],
               linhas: [
@@ -133,6 +135,7 @@
         ]
       }
     ],
+
     exercicios: [
       {
         id: "bd-q1",
@@ -165,6 +168,10 @@
     ]
   };
 
+  // =====================================================
+  // APOSTILA 2 — PENSAMENTO ANALÍTICO E CIÊNCIA DE DADOS
+  // =====================================================
+
   const apostilaPensamentoAnalitico = {
     id: "sp-aguas-pensamento-analitico",
     concursoId: "sp-aguas",
@@ -173,6 +180,7 @@
     banca: "FGV",
     titulo: "Apostila 1 — Pensamento Analítico, Quantitativo e Ciência de Dados",
     subtitulo: "Diagnóstico, hipóteses, evidências, estatística descritiva e lógica argumentativa",
+
     modulos: [
       {
         id: "pa-cap-1",
@@ -181,14 +189,12 @@
         secoes: [
           {
             heading: "Sintoma vs. Causa-Raiz",
-            texto:
-              "Diagnóstico organizacional exige separar o efeito visível (sintoma) do mecanismo que o sustenta (causa-raiz). Agir apenas no sintoma reduz o custo no curto prazo, mas não impede a reincidência.",
+            texto: "Diagnóstico organizacional exige separar o efeito visível (sintoma) do mecanismo que o sustenta (causa-raiz). Agir apenas no sintoma reduz o custo no curto prazo, mas não impede a reincidência.",
             bullets: [
               "Exemplo SP Águas: atraso recorrente na análise de outorgas é sintoma; gargalo em validação cadastral sem regra automatizada pode ser causa-raiz.",
               "Ferramentas clássicas: Diagrama de Ishikawa (Espinha de Peixe) para mapear vetores e 5 Porquês para aprofundar encadeamentos."
             ],
-            alertaFgv:
-              "A FGV costuma cobrar alternativas que confundem correlação temporal ou etapa do processo com causa-raiz verificável."
+            alertaFgv: "A FGV costuma cobrar alternativas que confundem correlação temporal ou etapa do processo com causa-raiz verificável."
           }
         ]
       },
@@ -199,14 +205,12 @@
         secoes: [
           {
             heading: "Hipóteses e Cenários Regulatórios",
-            texto:
-              "Uma hipótese analítica precisa ser refutável por dados. Cenários organizam incertezas externas (hidrologia, demanda, orçamento) para testar resiliência de políticas e automações.",
+            texto: "Uma hipótese analítica precisa ser refutável por dados. Cenários organizam incertezas externas (hidrologia, demanda, orçamento) para testar resiliência de políticas e automações.",
             bullets: [
               "Exemplo SP Águas: simular cenários de estiagem severa, moderada e normal para priorizar fiscalização de captação.",
               "Evite hipóteses circulares ('o sistema falhou porque estava com falha')."
             ],
-            alertaFgv:
-              "Cenário não é previsão pontual de certeza; é um conjunto coerente de premissas para comparar decisões."
+            alertaFgv: "Cenário não é previsão pontual de certeza; é um conjunto coerente de premissas para comparar decisões."
           }
         ]
       },
@@ -217,14 +221,12 @@
         secoes: [
           {
             heading: "Evidência em Políticas e Regulação",
-            texto:
-              "Decisão baseada em evidências combina dados válidos, contexto institucional e avaliação de trade-offs — não substitui julgamento ético nem base legal.",
+            texto: "Decisão baseada em evidências combina dados válidos, contexto institucional e avaliação de trade-offs — não substitui julgamento ético nem base legal.",
             bullets: [
               "Exemplo SP Águas: cruzar séries históricas de telemetria com autos de infração antes de alterar metas de vistoria.",
               "Amostras enviesadas ou desatualizadas produzem falsa sensação de precisão."
             ],
-            alertaFgv:
-              "Desconfie de assertivas absolutas que tratam dados quantitativos como isentos de viés de coleta."
+            alertaFgv: "Desconfie de assertivas absolutas que tratam dados quantitativos como isentos de viés de coleta."
           }
         ]
       },
@@ -235,14 +237,12 @@
         secoes: [
           {
             heading: "Métricas Descritivas e Armadilhas Visuais",
-            texto:
-              "A média aritmética é sensível a valores extremos (outliers); a mediana representa melhor o centro quando há assimetria. Em percentuais, sempre verifique a base de referência.",
+            texto: "A média aritmética é sensível a valores extremos (outliers); a mediana representa melhor o centro quando há assimetria. Em percentuais, sempre verifique a base de referência.",
             bullets: [
               "Exemplo SP Águas: volumes outorgados por grandes usuários puxam a média para cima; a mediana reflete melhor o perfil típico.",
               "Em gráficos, eixo truncado ou escalas diferentes ampliam artificialmente variações."
             ],
-            alertaFgv:
-              "Diferença entre variação em pontos percentuais (p.p.) e variação percentual relativa (%) é clássico de prova."
+            alertaFgv: "Diferença entre variação em pontos percentuais (p.p.) e variação percentual relativa (%) é clássico de prova."
           },
           {
             heading: "Exemplo Prático em Python",
@@ -258,18 +258,17 @@
         secoes: [
           {
             heading: "Estrutura Argumentativa",
-            texto:
-              "Na dedução válida, se as premissas são verdadeiras, a conclusão é necessariamente verdadeira. Na indução, a conclusão é provável, nunca garantida por observações finitas.",
+            texto: "Na dedução válida, se as premissas são verdadeiras, a conclusão é necessariamente verdadeira. Na indução, a conclusão é provável, nunca garantida por observações finitas.",
             bullets: [
               "Falácias frequentes: post hoc ergo propter hoc, espantalho, falso dilema e apelo à autoridade.",
               "Vieses cognitivos: confirmação, ancoragem, sobrevivência e disponibilidade."
             ],
-            alertaFgv:
-              "Argumento dedutivamente válido pode ter premissa falsa; argumento com premissas verdadeiras ainda pode ser inválido se faltar nexo lógico."
+            alertaFgv: "Argumento dedutivamente válido pode ter premissa falsa; argumento com premissas verdadeiras ainda pode ser inválido se faltar nexo lógico."
           }
         ]
       }
     ],
+
     exercicios: [
       {
         id: "pa-q1",
@@ -310,12 +309,148 @@
     ]
   };
 
-  [apostilaBancoDados, apostilaPensamentoAnalitico].forEach((apostila) => {
-    const idx = window.APOSTILAS_BIBLIOTECA.findIndex((item) => item.id === apostila.id);
+  // =====================================================
+  // APOSTILA 3 — GESTÃO E REGULAÇÃO DE RECURSOS HÍDRICOS
+  // =====================================================
+
+  const apostilaRecursosHidricos = {
+    id: "sp-aguas-gestao-recursos-hidricos",
+    concursoId: "sp-aguas",
+    orgao: "SP Águas",
+    eixo: "Conhecimentos Gerais",
+    banca: "FGV",
+    titulo: "Apostila 2 — Gestão e Regulação de Recursos Hídricos",
+    subtitulo: "Lei 9.433/1997, SINGREH, Comitês de Bacia, outorga, enquadramento, cobrança e fiscalização",
+
+    modulos: [
+      {
+        id: "rh-cap-1",
+        titulo: "Capítulo 1 — Fundamentos da Lei nº 9.433/1997 (PNRH)",
+        resumoCurto: "Domínio público, valor econômico, prioridade em escassez, uso múltiplo e bacia hidrográfica.",
+        secoes: [
+          {
+            heading: "Princípios estruturantes da Política Nacional",
+            texto: "A Lei nº 9.433/1997 institui a Política Nacional de Recursos Hídricos e cria o sistema de gerenciamento, estabelecendo diretrizes que orientam a atuação regulatória e o planejamento setorial.",
+            bullets: [
+              "A água é bem de domínio público e recurso natural limitado, dotado de valor econômico.",
+              "Em situações de escassez, o uso prioritário é o consumo humano e a dessedentação de animais.",
+              "A gestão deve proporcionar o uso múltiplo das águas, tendo a bacia hidrográfica como unidade territorial e abordagem descentralizada e participativa."
+            ],
+            alertaFgv: "A FGV costuma testar exceções e trocas de conceitos nos fundamentos do art. 1º — especialmente a hierarquia em escassez (consumo humano e dessedentação de animais) e a ideia de que a água não é propriedade privada."
+          }
+        ]
+      },
+      {
+        id: "rh-cap-2",
+        titulo: "Capítulo 2 — SINGREH e Comitês de Bacia Hidrográfica",
+        resumoCurto: "Governança federativa, deliberação participativa, agências e integração de dados.",
+        secoes: [
+          {
+            heading: "Arquitetura institucional e arenas participativas",
+            texto: "O SINGREH coordena a gestão integrada das águas, arbitra administrativamente conflitos e estrutura o planejamento, a regulação e o controle de usos.",
+            bullets: [
+              "Comitês de Bacia Hidrográfica atuam como espaços colegiados de discussão e deliberação na escala da bacia (com Poder Público, usuários e sociedade).",
+              "Agências de Água / de Bacia apoiam técnica e administrativamente os comitês, condicionadas à existência prévia do comitê e à viabilidade financeira pela cobrança.",
+              "Sistemas de informações hídricas apoiam consistência, atualização e acesso público aos dados de disponibilidade, demanda e fiscalização."
+            ],
+            alertaFgv: "Para o perfil de TI e Ciência de Dados, observe o princípio de descentralização na coleta com coordenação unificada e acesso público nos sistemas de informação."
+          }
+        ]
+      },
+      {
+        id: "rh-cap-3",
+        titulo: "Capítulo 3 — Outorga, Enquadramento e Cobrança",
+        resumoCurto: "Instrumentos econômicos e de controle quantitativo e qualitativo.",
+        secoes: [
+          {
+            heading: "Três instrumentos centrais na operação regulatória",
+            texto: "Os instrumentos da política traduzem metas de conservação e alocação em regras verificáveis para usuários e órgãos gestores.",
+            bullets: [
+              "Enquadramento: classifica corpos de água segundo usos preponderantes para assegurar qualidade compatível e orientar prevenção.",
+              "Outorga de direitos de uso: controla aspectos quantitativos e qualitativos (ex.: derivação ou captação para abastecimento ou processos produtivos).",
+              "Cobrança pelo uso: reconhece o valor econômico, incentiva racionalização e financia planos, programas e obras prioritariamente na bacia de origem."
+            ],
+            codigoSql:
+              "-- Exemplo conceitual de cruzamento para auditoria regulatória\nSELECT o.id_outorga, o.id_usuario, b.nome_bacia, o.vazao_m3_h\nFROM outorgas o\nJOIN bacias b ON b.id_bacia = o.id_bacia\nWHERE o.status = 'ATIVA';"
+          }
+        ]
+      },
+      {
+        id: "rh-cap-4",
+        titulo: "Capítulo 4 — Regulação, Fiscalização e Política Estadual",
+        resumoCurto: "Conformidade, monitoramento, prevenção a eventos extremos e aplicação em SP.",
+        secoes: [
+          {
+            heading: "Da norma ao campo",
+            texto: "Na esfera estadual (como a atuação da SP Águas em São Paulo), a regulação depende de cadastros confiáveis, balanço hídrico atualizado e fiscalização de usos sem outorga ou em desacordo com condicionantes.",
+            bullets: [
+              "Exemplo SP Águas: cruzar bases de outorga, telemetria e autos de infração reduz pontos cegos na fiscalização de captações.",
+              "A defesa contra eventos hidrológicos críticos exige integração entre planejamento, alertas e dados operacionais."
+            ],
+            alertaFgv: "Não confunda outorga (autorização de uso nos termos legais) com transferência de propriedade do recurso hídrico."
+          }
+        ]
+      }
+    ],
+
+    exercicios: [
+      {
+        id: "rh-q1",
+        enunciado: "Segundo os fundamentos da Lei nº 9.433/1997, em situação de escassez, qual é o uso prioritário dos recursos hídricos?",
+        opcoes: [
+          "A) Geração hidrelétrica e navegação",
+          "B) Irrigação de grandes culturas exportadoras",
+          "C) Consumo humano e dessedentação de animais",
+          "D) Diluição de efluentes industriais"
+        ],
+        correta: 2,
+        comentario: "O art. 1º, inciso III, estabelece o consumo humano e a dessedentação de animais como prioridade em escassez."
+      },
+      {
+        id: "rh-q2",
+        enunciado: "Qual é a destinação prioritária dos recursos arrecadados com a cobrança pelo uso de recursos hídricos?",
+        opcoes: [
+          "A) Caixa único do Tesouro sem vínculo territorial",
+          "B) Aplicação prioritária na bacia hidrográfica em que foram gerados",
+          "C) Distribuição igualitária entre todos os municípios do país",
+          "D) Pagamento exclusivo de multas ambientais"
+        ],
+        correta: 1,
+        comentario: "A cobrança financia estudos, programas, projetos e obras previstos nos planos de recursos hídricos, priorizando a bacia de origem."
+      },
+      {
+        id: "rh-q3",
+        enunciado: "Qual condição é exigida para a criação de uma Agência de Água nos termos da Lei nº 9.433/1997?",
+        opcoes: [
+          "A) Dispensa de comitê de bacia quando houver outorga estadual",
+          "B) Prévia existência de Comitê de Bacia e viabilidade financeira pela cobrança",
+          "C) Autorização exclusiva por decreto municipal",
+          "D) Substituição do plano de bacia por relatório anual"
+        ],
+        correta: 1,
+        comentario: "A criação da agência pressupõe comitê prévio e sustentabilidade financeira associada à cobrança na área de atuação."
+      }
+    ]
+  };
+
+  // =====================================================
+  // REGISTRO DAS TRÊS APOSTILAS NA BIBLIOTECA
+  // =====================================================
+
+  [
+    apostilaBancoDados,
+    apostilaPensamentoAnalitico,
+    apostilaRecursosHidricos
+  ].forEach((apostila) => {
+    const idx = window.APOSTILAS_BIBLIOTECA.findIndex(
+      (item) => item.id === apostila.id
+    );
+
     if (idx >= 0) {
       window.APOSTILAS_BIBLIOTECA[idx] = apostila;
     } else {
       window.APOSTILAS_BIBLIOTECA.push(apostila);
     }
   });
+
 })();
