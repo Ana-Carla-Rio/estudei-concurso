@@ -21,6 +21,9 @@ const DEFAULT_STATE = {
 
   materiasConcluidas: {},
 
+  // Progresso dos conteúdos específicos da Biblioteca
+  bibliotecaConcluidos: {},
+
   cronograma: {
     Segunda: [
       {
@@ -87,7 +90,7 @@ const VIEW_META = {
 
   biblioteca: {
     title: "Biblioteca de Estudos",
-    subtitle: "Editais, documentos oficiais e materiais de referência."
+    subtitle: "Conteúdos compartilhados, preparação específica e documentos oficiais."
   },
 
   questoes: {
@@ -175,6 +178,16 @@ window.App = {
           ? dados.aulasConcluidas
           : {},
 
+        materiasConcluidas: isPlainObject(dados.materiasConcluidas)
+          ? dados.materiasConcluidas
+          : {},
+
+        // Preserva o progresso da Biblioteca
+        bibliotecaConcluidos:
+          isPlainObject(dados.bibliotecaConcluidos)
+            ? dados.bibliotecaConcluidos
+            : {},
+
         pomodoros: Number(dados.pomodoros) || 0,
 
         pomodoroCiclos:
@@ -186,11 +199,6 @@ window.App = {
             : [],
 
         minutosFoco: Number(dados.minutosFoco) || 0,
-
-        materiasConcluidas:
-          isPlainObject(dados.materiasConcluidas)
-            ? dados.materiasConcluidas
-            : {},
 
         cronograma: {
           ...DEFAULT_STATE.cronograma,
