@@ -1,10 +1,11 @@
+
 (function () {
   window.APOSTILAS_BIBLIOTECA = Array.isArray(window.APOSTILAS_BIBLIOTECA)
     ? window.APOSTILAS_BIBLIOTECA
     : [];
 
   // =====================================================
-  // APOSTILA 1 — BANCO DE DADOS RELACIONAIS E SQL
+  // BANCO DE DADOS RELACIONAIS E SQL
   // =====================================================
 
   const apostilaBancoDados = {
@@ -13,7 +14,7 @@
     orgao: "SP Águas",
     eixo: "Conhecimentos Específicos",
     banca: "FGV",
-    titulo: "Apostila — Banco de Dados Relacionais e SQL",
+    titulo: "Banco de Dados Relacionais e SQL",
     subtitulo: "Modelagem, SQL, JOINs, Normalização e ACID",
 
     modulos: [
@@ -169,7 +170,7 @@
   };
 
   // =====================================================
-  // APOSTILA 2 — PENSAMENTO ANALÍTICO E CIÊNCIA DE DADOS
+  // PENSAMENTO ANALÍTICO, QUANTITATIVO E CIÊNCIA DE DADOS
   // =====================================================
 
   const apostilaPensamentoAnalitico = {
@@ -178,7 +179,7 @@
     orgao: "SP Águas",
     eixo: "Conhecimentos Gerais",
     banca: "FGV",
-    titulo: "Apostila 1 — Pensamento Analítico, Quantitativo e Ciência de Dados",
+    titulo: "Pensamento Analítico, Quantitativo e Ciência de Dados",
     subtitulo: "Diagnóstico, hipóteses, evidências, estatística descritiva e lógica argumentativa",
 
     modulos: [
@@ -310,7 +311,7 @@
   };
 
   // =====================================================
-  // APOSTILA 3 — GESTÃO E REGULAÇÃO DE RECURSOS HÍDRICOS
+  // GESTÃO E REGULAÇÃO DE RECURSOS HÍDRICOS
   // =====================================================
 
   const apostilaRecursosHidricos = {
@@ -319,7 +320,7 @@
     orgao: "SP Águas",
     eixo: "Conhecimentos Gerais",
     banca: "FGV",
-    titulo: "Apostila 2 — Gestão e Regulação de Recursos Hídricos",
+    titulo: "Gestão e Regulação de Recursos Hídricos",
     subtitulo: "Lei 9.433/1997, SINGREH, Comitês de Bacia, outorga, enquadramento, cobrança e fiscalização",
 
     modulos: [
