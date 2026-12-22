@@ -1,5 +1,11 @@
 
 (function () {
+  "use strict";
+
+  // =========================================
+  // FUNÇÕES AUXILIARES
+  // =========================================
+
   function esc(valor) {
     return String(valor ?? "").replace(/[&<>"']/g, function (c) {
       return {
@@ -12,252 +18,592 @@
     });
   }
 
-  function obterConcursos() {
-    return Array.isArray(window.CONCURSOS_ALVO)
-      ? window.CONCURSOS_ALVO
-      : [];
-  }
-
-  function obterMaterias() {
-    return Array.isArray(window.MATERIAS_COMPARTILHADAS)
-      ? window.MATERIAS_COMPARTILHADAS
+  function obterApostilas() {
+    return Array.isArray(window.APOSTILAS_BIBLIOTECA)
+      ? window.APOSTILAS_BIBLIOTECA
       : [];
   }
 
   function garantirEstado(state) {
-    if (!state.bibliotecaConcluidos ||
-        typeof state.bibliotecaConcluidos !== "object" ||
-        Array.isArray(state.bibliotecaConcluidos)) {
+    if (
+      !state.bibliotecaConcluidos ||
+      typeof state.bibliotecaConcluidos !== "object" ||
+      Array.isArray(state.bibliotecaConcluidos)
+    ) {
       state.bibliotecaConcluidos = {};
     }
+
+    if (
+      !state.bibliotecaExercicios ||
+      typeof state.bibliotecaExercicios !== "object" ||
+      Array.isArray(state.bibliotecaExercicios)
+    ) {
+      state.bibliotecaExercicios = {};
+    }
   }
+
+  function salvar(state) {
+    window.App.state = state;
+    window.App.saveState();
+  }
+
+  // =========================================
+  // TELA INICIAL DA BIBLIOTECA
+  // =========================================
 
   function render(container, state) {
     if (!container) return;
 
-    const safeState = state || window.App?.state || {};
+    const safeState = state || window.App.state || {};
+
     garantirEstado(safeState);
 
-    const concursos = obterConcursos();
-    const materias = obterMaterias();
+    const apostilas = obterApostilas();
 
-    const selecionado = container.dataset.concursoSelecionado || "todos";
-
-    const opcoes = concursos.map(function (c) {
-      return `<option value="${esc(c.id)}"
-        ${selecionado === c.id ? "selected" : ""}>
-        ${esc(c.orgao)}
-      </option>`;
-    }).join("");
-
-    const concursosFiltrados = selecionado === "todos"
-      ? concursos
-      : concursos.filter(c => c.id === selecionado);
-
-    const materiasFiltradas = materias.filter(function (materia) {
-      return selecionado === "todos" ||
-        (materia.concursos || []).includes(selecionado);
-    });
-
-    let totalEspecificos = 0;
-    let concluidosEspecificos = 0;
-
-    concursosFiltrados.forEach(function (concurso) {
-      (concurso.aulas || []).forEach(function (aula) {
-        totalEspecificos++;
-        if (safeState.bibliotecaConcluidos[
-          concurso.id + "::" + aula.id
-        ]) concluidosEspecificos++;
-      });
-    });
-
-    const totalCompartilhados = materiasFiltradas.reduce(
-      (total, materia) => total + (materia.topicos || []).length, 0
-    );
-
-    const docs = concursosFiltrados.flatMap(function (concurso) {
-      return (concurso.documentos || [])
-        .filter(doc => doc.url)
-        .map(doc => ({
-          ...doc,
-          concurso: concurso.orgao,
-          banca: concurso.banca || "Não informada"
-        }));
-    });
+    if (!apostilas.length) {
+      container.innerHTML = `
+        <section class="card">
+          <h2>Biblioteca de Estudos</h2>
+          <p>
+            Nenhuma apostila foi encontrada.
+          </p>
+          <p class="muted">
+            Verifique se o arquivo
+            modules/apostilas-sp-aguas.js
+            está carregado no index.html.
+          </p>
+        </section>
+      `;
+      return;
+    }
 
     container.innerHTML = `
       <section class="card card-pastel-lavender"
-        style="margin-bottom:16px;">
-        <h2 style="margin-top:0;">Minha Biblioteca de Estudos</h2>
-        <p>Conteúdos compartilhados, preparação específica e documentos oficiais.</p>
+        style="margin-bottom:18px;">
 
-        <label for="biblioteca-filtro"><strong>Selecionar concurso</strong></label>
-        <select id="biblioteca-filtro" class="form-control"
-          style="width:100%;max-width:520px;margin-top:8px;padding:10px;">
-          <option value="todos" ${selecionado === "todos" ? "selected" : ""}>
-            Todos os concursos
-          </option>
-          ${opcoes}
-        </select>
+        <h2 style="margin-top:0;">
+          Minha Biblioteca de Estudos
+        </h2>
 
-        <div class="grid-kpi" style="margin-top:18px;">
+        <p>
+          Apostilas, conteúdos teóricos e exercícios
+          organizados para sua preparação.
+        </p>
+
+        <div class="grid-kpi">
           <div>
-            <div class="kpi-label">Matérias compartilhadas</div>
-            <div class="kpi-value">${materiasFiltradas.length}</div>
+            <div class="kpi-label">Apostilas disponíveis</div>
+            <div class="kpi-value">${apostilas.length}</div>
           </div>
+
           <div>
-            <div class="kpi-label">Tópicos compartilhados</div>
-            <div class="kpi-value">${totalCompartilhados}</div>
+            <div class="kpi-label">Capítulos disponíveis</div>
+            <div class="kpi-value">
+              ${apostilas.reduce((t, a) => t + (a.capitulos || []).length, 0)}
+            </div>
           </div>
+
           <div>
-            <div class="kpi-label">Conteúdos específicos concluídos</div>
-            <div class="kpi-value">${concluidosEspecificos}/${totalEspecificos}</div>
-          </div>
-          <div>
-            <div class="kpi-label">Documentos oficiais</div>
-            <div class="kpi-value">${docs.length}</div>
+            <div class="kpi-label">Capítulos concluídos</div>
+            <div class="kpi-value">
+              ${Object.values(safeState.bibliotecaConcluidos)
+                .filter(Boolean).length}
+            </div>
           </div>
         </div>
       </section>
 
-      <section class="card" style="margin-bottom:16px;">
-        <h2>1. Matérias compartilhadas</h2>
-        <p class="muted">
-          O progresso desses tópicos é compartilhado com a área Matérias.
-        </p>
-
-        ${materiasFiltradas.length ? materiasFiltradas.map(function (materia) {
-          const topicos = materia.topicos || [];
-          const concluidos = topicos.filter(t =>
-            Boolean(safeState.materiasConcluidas?.[t.id])
-          ).length;
-          const percentual = topicos.length
-            ? Math.round(concluidos / topicos.length * 100)
-            : 0;
-
-          return `
-            <details style="border-bottom:1px solid var(--border-soft);padding:12px 0;">
-              <summary style="cursor:pointer;font-weight:700;">
-                ${esc(materia.nome)}
-                <span class="pill pill-lavender">${percentual}%</span>
-              </summary>
-              <div class="progress-track" style="margin:10px 0;">
-                <div class="progress-fill" style="width:${percentual}%;"></div>
-              </div>
-              ${topicos.map(function (topico) {
-                const feito = Boolean(safeState.materiasConcluidas?.[topico.id]);
-                return `
-                  <p style="margin:8px 0;">
-                    ${feito ? "✓" : "○"} ${esc(topico.titulo)}
-                  </p>
-                `;
-              }).join("")}
-              <button class="btn btn-ghost btn-sm"
-                type="button" data-abrir-materias>
-                Gerenciar progresso em Matérias
-              </button>
-            </details>
-          `;
-        }).join("") : `<p class="muted">Nenhuma matéria associada a este concurso.</p>`}
-      </section>
-
-      <section class="card" style="margin-bottom:16px;">
-        <h2>2. Conteúdo específico por concurso</h2>
-        <p class="muted">
-          Marque cada aula ou tópico conforme concluir seus estudos.
-        </p>
-
-        ${concursosFiltrados.map(function (concurso) {
-          const aulas = concurso.aulas || [];
-          const concluidos = aulas.filter(a =>
-            safeState.bibliotecaConcluidos[concurso.id + "::" + a.id]
-          ).length;
-          const percentual = aulas.length
-            ? Math.round(concluidos / aulas.length * 100)
-            : 0;
-
-          return `
-            <div style="margin:16px 0;padding:14px;border:1px solid var(--border-soft);border-radius:var(--radius-sm);">
-              <h3 style="margin-top:0;">${esc(concurso.orgao)}</h3>
-              <p class="muted">${esc(concurso.banca || "Banca não informada")}</p>
-              <div class="progress-track">
-                <div class="progress-fill" style="width:${percentual}%;"></div>
-              </div>
-              <small class="muted">${concluidos} de ${aulas.length} conteúdos concluídos · ${percentual}%</small>
-
-              ${aulas.length ? aulas.map(function (aula) {
-                const chave = concurso.id + "::" + aula.id;
-                const feito = Boolean(safeState.bibliotecaConcluidos[chave]);
-
-                return `
-                  <label style="display:flex;gap:10px;align-items:flex-start;margin-top:12px;cursor:pointer;">
-                    <input type="checkbox"
-                      data-concurso-id="${esc(concurso.id)}"
-                      data-aula-id="${esc(aula.id)}"
-                      ${feito ? "checked" : ""}>
-                    <span>
-                      <strong style="${feito ? "text-decoration:line-through;opacity:.6;" : ""}">
-                        ${esc(aula.titulo)}
-                      </strong>
-                      <small class="muted" style="display:block;">
-                        ${esc(aula.disciplina || "Conteúdo específico")}
-                      </small>
-                    </span>
-                  </label>
-                `;
-              }).join("") : `<p class="muted">Nenhuma aula cadastrada.</p>`}
-            </div>
-          `;
-        }).join("")}
-      </section>
-
       <section class="card">
-        <h2>3. Editais e documentos oficiais</h2>
-        ${docs.length ? docs.map(function (doc) {
-          return `
-            <article style="padding:12px 0;border-bottom:1px solid var(--border-soft);">
-              <strong>${esc(doc.nome)}</strong>
-              <p class="muted" style="margin:5px 0;">
-                ${esc(doc.concurso)} · ${esc(doc.banca)} · ${esc(doc.tipo || "Documento")}
-              </p>
-              <a class="btn btn-ghost btn-sm"
-                href="${esc(doc.url)}"
-                target="_blank" rel="noopener noreferrer">
-                Abrir documento ↗
-              </a>
-            </article>
-          `;
-        }).join("") : `<p class="muted">Nenhum documento cadastrado.</p>`}
+        <h2>Apostilas disponíveis</h2>
+
+        <div class="biblioteca-lista">
+          ${apostilas.map(function (apostila) {
+            const capitulos = apostila.capitulos || [];
+
+            const concluidos = capitulos.filter(function (capitulo) {
+              return Boolean(
+                safeState.bibliotecaConcluidos[
+                  apostila.id + "::" + capitulo.id
+                ]
+              );
+            }).length;
+
+            const percentual = capitulos.length
+              ? Math.round(concluidos / capitulos.length * 100)
+              : 0;
+
+            return `
+              <article
+                class="card"
+                style="margin:14px 0;border:1px solid var(--border-soft);">
+
+                <span class="pill pill-lavender">
+                  ${esc(apostila.orgao || "Material de estudos")}
+                </span>
+
+                <h3>${esc(apostila.titulo)}</h3>
+
+                <p class="muted">
+                  ${capitulos.length} capítulos disponíveis
+                </p>
+
+                <div class="progress-track">
+                  <div class="progress-fill"
+                    style="width:${percentual}%;"></div>
+                </div>
+
+                <small class="muted">
+                  ${concluidos} de ${capitulos.length} capítulos concluídos
+                  (${percentual}%)
+                </small>
+
+                <div style="margin-top:16px;">
+                  <button
+                    type="button"
+                    class="btn btn-primary"
+                    data-abrir-apostila="${esc(apostila.id)}">
+                    Abrir apostila
+                  </button>
+                </div>
+
+              </article>
+            `;
+          }).join("")}
+        </div>
       </section>
     `;
 
-    container.querySelector("#biblioteca-filtro")
-      ?.addEventListener("change", function (event) {
-        container.dataset.concursoSelecionado = event.target.value;
-        render(container, safeState);
-      });
-
-    container.querySelectorAll("[data-concurso-id]")
-      .forEach(function (checkbox) {
-        checkbox.addEventListener("change", function () {
-          const chave =
-            checkbox.dataset.concursoId + "::" +
-            checkbox.dataset.aulaId;
-
-          safeState.bibliotecaConcluidos[chave] = checkbox.checked;
-          window.App?.saveState?.();
-          render(container, safeState);
-          window.App?.toast?.("Progresso da biblioteca atualizado.");
-        });
-      });
-
-    container.querySelectorAll("[data-abrir-materias]")
+    container.querySelectorAll("[data-abrir-apostila]")
       .forEach(function (botao) {
         botao.addEventListener("click", function () {
-          window.App?.switchView("materias");
+          abrirApostila(
+            container,
+            safeState,
+            botao.dataset.abrirApostila,
+            0
+          );
         });
       });
   }
 
-  window.ModuloBiblioteca = { render: render };
+  // =========================================
+  // ABRIR APOSTILA
+  // =========================================
+
+  function abrirApostila(container, state, apostilaId, indice) {
+    const apostila = obterApostilas().find(function (item) {
+      return item.id === apostilaId;
+    });
+
+    if (!apostila) {
+      window.App.toast("Apostila não encontrada.");
+      return;
+    }
+
+    const capitulos = apostila.capitulos || [];
+
+    if (!capitulos.length) {
+      container.innerHTML = `
+        <section class="card">
+          <h2>${esc(apostila.titulo)}</h2>
+          <p>Esta apostila ainda não possui capítulos cadastrados.</p>
+          <button class="btn btn-ghost" id="voltar-biblioteca">
+            Voltar
+          </button>
+        </section>
+      `;
+
+      container.querySelector("#voltar-biblioteca")
+        .addEventListener("click", () => render(container, state));
+
+      return;
+    }
+
+    const indiceAtual = Math.max(
+      0,
+      Math.min(indice, capitulos.length - 1)
+    );
+
+    const capitulo = capitulos[indiceAtual];
+
+    const chave = apostila.id + "::" + capitulo.id;
+
+    const concluido = Boolean(
+      state.bibliotecaConcluidos[chave]
+    );
+
+    const secoes = capitulo.secoes || [];
+
+    container.innerHTML = `
+      <section class="card card-pastel-lavender"
+        style="margin-bottom:16px;">
+
+        <button
+          type="button"
+          class="btn btn-ghost btn-sm"
+          id="voltar-biblioteca">
+          ← Voltar à Biblioteca
+        </button>
+
+        <h2 style="margin-top:18px;">
+          ${esc(apostila.titulo)}
+        </h2>
+
+        <p class="muted">
+          ${esc(apostila.orgao || "")}
+        </p>
+
+        <div class="progress-track">
+          <div class="progress-fill"
+            style="width:${((indiceAtual + 1) / capitulos.length) * 100}%;"></div>
+        </div>
+
+        <small class="muted">
+          Capítulo ${indiceAtual + 1} de ${capitulos.length}
+        </small>
+
+      </section>
+
+      <section class="card" style="margin-bottom:16px;">
+
+        <h2>${esc(capitulo.titulo)}</h2>
+
+        ${capitulo.subtitulo
+          ? `<p class="muted">${esc(capitulo.subtitulo)}</p>`
+          : ""}
+
+        ${secoes.map(renderSecao).join("")}
+
+        <hr style="margin:24px 0;border:0;border-top:1px solid var(--border-soft);">
+
+        <label style="display:flex;gap:10px;align-items:center;cursor:pointer;">
+
+          <input
+            type="checkbox"
+            id="capitulo-concluido"
+            ${concluido ? "checked" : ""}>
+
+          <strong>
+            Marcar este capítulo como estudado
+          </strong>
+
+        </label>
+
+      </section>
+
+      ${indiceAtual === capitulos.length - 1
+        ? renderExercicios(apostila, state)
+        : ""}
+
+      <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:18px 0;">
+
+        <button
+          type="button"
+          class="btn btn-ghost"
+          id="capitulo-anterior"
+          ${indiceAtual === 0 ? "disabled" : ""}>
+          ← Capítulo anterior
+        </button>
+
+        <button
+          type="button"
+          class="btn btn-primary"
+          id="capitulo-proximo"
+          ${indiceAtual === capitulos.length - 1 ? "disabled" : ""}>
+          Próximo capítulo →
+        </button>
+
+      </div>
+    `;
+
+    container.querySelector("#voltar-biblioteca")
+      .addEventListener("click", function () {
+        render(container, state);
+      });
+
+    container.querySelector("#capitulo-concluido")
+      .addEventListener("change", function (event) {
+        state.bibliotecaConcluidos[chave] = event.target.checked;
+
+        salvar(state);
+
+        window.App.toast(
+          event.target.checked
+            ? "Capítulo concluído!"
+            : "Conclusão removida."
+        );
+
+        abrirApostila(
+          container,
+          state,
+          apostilaId,
+          indiceAtual
+        );
+      });
+
+    container.querySelector("#capitulo-anterior")
+      .addEventListener("click", function () {
+        abrirApostila(
+          container,
+          state,
+          apostilaId,
+          indiceAtual - 1
+        );
+      });
+
+    container.querySelector("#capitulo-proximo")
+      .addEventListener("click", function () {
+        abrirApostila(
+          container,
+          state,
+          apostilaId,
+          indiceAtual + 1
+        );
+      });
+
+    conectarExercicios(container, apostila, state);
+  }
+
+  // =========================================
+  // RENDERIZAR SEÇÕES
+  // =========================================
+
+  function renderSecao(secao) {
+    let html = `
+      <section style="margin:22px 0;">
+
+        ${secao.heading
+          ? `<h3>${esc(secao.heading)}</h3>`
+          : ""}
+    `;
+
+    if (Array.isArray(secao.paragrafos)) {
+      html += secao.paragrafos.map(function (p) {
+        return `<p style="line-height:1.8;">${esc(p)}</p>`;
+      }).join("");
+    }
+
+    if (Array.isArray(secao.lista)) {
+      html += `
+        <ul style="line-height:1.9;padding-left:24px;">
+          ${secao.lista.map(function (item) {
+            return `<li>${esc(item)}</li>`;
+          }).join("")}
+        </ul>
+      `;
+    }
+
+    if (secao.tabela) {
+      html += `
+        <div style="overflow-x:auto;margin:16px 0;">
+          <table style="width:100%;border-collapse:collapse;">
+
+            <thead>
+              <tr>
+                ${(secao.tabela.colunas || []).map(function (coluna) {
+                  return `
+                    <th style="padding:12px;text-align:left;border:1px solid var(--border-soft);">
+                      ${esc(coluna)}
+                    </th>
+                  `;
+                }).join("")}
+              </tr>
+            </thead>
+
+            <tbody>
+              ${(secao.tabela.linhas || []).map(function (linha) {
+                return `
+                  <tr>
+                    ${linha.map(function (celula) {
+                      return `
+                        <td style="padding:12px;border:1px solid var(--border-soft);">
+                          ${esc(celula)}
+                        </td>
+                      `;
+                    }).join("")}
+                  </tr>
+                `;
+              }).join("")}
+            </tbody>
+
+          </table>
+        </div>
+      `;
+    }
+
+    if (secao.codigo) {
+      html += `
+        <pre style="overflow-x:auto;padding:16px;border-radius:10px;background:var(--surface-muted, #f1f1f5);">
+          <code>${esc(secao.codigo)}</code>
+        </pre>
+      `;
+    }
+
+    html += `</section>`;
+
+    return html;
+  }
+
+  // =========================================
+  // EXERCÍCIOS
+  // =========================================
+
+  function renderExercicios(apostila, state) {
+    const exercicios = apostila.exercicios || [];
+
+    if (!exercicios.length) return "";
+
+    return `
+      <section class="card" id="biblioteca-exercicios">
+
+        <h2>Exercícios de fixação</h2>
+
+        <p class="muted">
+          Teste seus conhecimentos sobre a apostila.
+        </p>
+
+        ${exercicios.map(function (questao, indice) {
+          const respostaSalva =
+            state.bibliotecaExercicios[
+              apostila.id + "::" + questao.id
+            ];
+
+          return `
+            <article
+              style="padding:18px 0;border-bottom:1px solid var(--border-soft);">
+
+              <h3>${esc(questao.enunciado)}</h3>
+
+              <div style="display:grid;gap:10px;margin-top:14px;">
+
+                ${questao.opcoes.map(function (opcao, i) {
+                  return `
+                    <label style="display:flex;gap:10px;align-items:flex-start;cursor:pointer;">
+                      <input
+                        type="radio"
+                        name="questao-${esc(questao.id)}"
+                        value="${i}"
+                        ${Number(respostaSalva?.resposta) === i ? "checked" : ""}>
+                      <span>
+                        ${String.fromCharCode(65 + i)}.
+                        ${esc(opcao)}
+                      </span>
+                    </label>
+                  `;
+                }).join("")}
+
+              </div>
+
+              <button
+                type="button"
+                class="btn btn-ghost btn-sm"
+                style="margin-top:12px;"
+                data-corrigir="${esc(questao.id)}">
+                Conferir resposta
+              </button>
+
+              <div
+                id="resultado-${esc(questao.id)}"
+                style="margin-top:10px;"
+                aria-live="polite">
+
+                ${respostaSalva?.corrigida
+                  ? `
+                    <p>
+                      <strong>
+                        ${respostaSalva.acertou
+                          ? "Resposta correta!"
+                          : "Resposta incorreta."}
+                      </strong>
+                    </p>
+                    <p class="muted">
+                      Resposta correta:
+                      ${String.fromCharCode(65 + questao.correta)}.
+                      ${esc(questao.opcoes[questao.correta])}
+                    </p>
+                  `
+                  : ""}
+
+              </div>
+
+            </article>
+          `;
+        }).join("")}
+
+      </section>
+    `;
+  }
+
+  // =========================================
+  // CORRIGIR EXERCÍCIOS
+  // =========================================
+
+  function conectarExercicios(container, apostila, state) {
+    container.querySelectorAll("[data-corrigir]")
+      .forEach(function (botao) {
+
+        botao.addEventListener("click", function () {
+          const id = botao.dataset.corrigir;
+
+          const questao = (apostila.exercicios || []).find(function (q) {
+            return q.id === id;
+          });
+
+          if (!questao) return;
+
+          const selecionada = container.querySelector(
+            `input[name="questao-${id}"]:checked`
+          );
+
+          const resultado = container.querySelector(
+            "#resultado-" + id
+          );
+
+          if (!selecionada) {
+            resultado.innerHTML = `
+              <p style="color:#b45309;">
+                Selecione uma alternativa antes de conferir.
+              </p>
+            `;
+            return;
+          }
+
+          const resposta = Number(selecionada.value);
+          const acertou = resposta === questao.correta;
+
+          state.bibliotecaExercicios[
+            apostila.id + "::" + questao.id
+          ] = {
+            resposta: resposta,
+            corrigida: true,
+            acertou: acertou
+          };
+
+          salvar(state);
+
+          resultado.innerHTML = `
+            <p style="font-weight:700;">
+              ${acertou
+                ? "Resposta correta!"
+                : "Resposta incorreta."}
+            </p>
+
+            <p class="muted">
+              Alternativa correta:
+              ${String.fromCharCode(65 + questao.correta)}.
+              ${esc(questao.opcoes[questao.correta])}
+            </p>
+          `;
+        });
+      });
+  }
+
+  // =========================================
+  // EXPORTAR MÓDULO
+  // =========================================
+
+  window.ModuloBiblioteca = {
+    render: render
+  };
+
 })();
