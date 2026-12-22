@@ -397,106 +397,6 @@ window.App = {
   },
 
   // =======================================
-  // IMPORTAR BACKUP
-  // =======================================
-
-  async importData(file) {
-    if (!file) return;
-
-    try {
-      const text = await file.text();
-      const data = JSON.parse(text);
-
-      if (
-        !data ||
-        typeof data !== "object" ||
-        Array.isArray(data)
-      ) {
-        throw new Error("Formato de arquivo inválido.");
-      }
-
-      this.state = {
-        ...DEFAULT_STATE,
-        ...data,
-
-        respostas:
-          data.respostas &&
-          typeof data.respostas === "object" &&
-          !Array.isArray(data.respostas)
-            ? data.respostas
-            : {},
-
-        simulados: Array.isArray(data.simulados)
-          ? data.simulados
-          : [],
-
-        diasAtivos: Array.isArray(data.diasAtivos)
-          ? data.diasAtivos
-          : [],
-
-        concursos: Array.isArray(data.concursos)
-          ? data.concursos
-          : [],
-
-        pomodoros: Number(data.pomodoros) || 0,
-
-        pomodoroCiclos:
-          Number(data.pomodoroCiclos ?? data.pomodoros) || 0,
-
-        pomodoroHistorico:
-          Array.isArray(data.pomodoroHistorico)
-            ? data.pomodoroHistorico
-            : [],
-
-        minutosFoco: Number(data.minutosFoco) || 0,
-
-        cronograma: {
-          ...DEFAULT_STATE.cronograma,
-          ...(data.cronograma || {})
-        },
-
-        flashcardsProgresso:
-          data.flashcardsProgresso &&
-          typeof data.flashcardsProgresso === "object"
-            ? data.flashcardsProgresso
-            : {},
-
-        flashcardsCustom:
-          Array.isArray(data.flashcardsCustom)
-            ? data.flashcardsCustom
-            : [],
-
-        flashcardsRevisados:
-          data.flashcardsRevisados &&
-          typeof data.flashcardsRevisados === "object"
-            ? data.flashcardsRevisados
-            : {}
-      };
-
-      this.state.pomodoros = this.state.pomodoroCiclos;
-
-      this.touchToday();
-
-      this.saveState();
-
-      const activeBtn = document.querySelector(
-        ".nav-btn.is-active[data-view]"
-      );
-
-      this.renderView(
-        activeBtn?.dataset.view || "progresso"
-      );
-
-      this.toast("Dados importados com sucesso.");
-
-    } catch (erro) {
-      console.error("Erro ao importar backup:", erro);
-
-      this.toast("Arquivo JSON inválido.");
-    }
-  },
-
-  // =======================================
   // INICIALIZAÇÃO
   // =======================================
 
@@ -512,20 +412,6 @@ window.App = {
           this.switchView(btn.dataset.view);
         });
       });
-
-    // Importar backup.
-    const importInput =
-      document.getElementById("input-import-data");
-
-    importInput?.addEventListener("change", async (e) => {
-      const file = e.target.files?.[0];
-
-      if (!file) return;
-
-      await this.importData(file);
-
-      e.target.value = "";
-    });
 
     // Abrir tela inicial.
     this.switchView("progresso");
