@@ -18,11 +18,6 @@
     ]
   };
 
-  const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;",
-    '"': "&quot;", "'": "&#39;"
-  }[c]));
-
   const temas = [
     [
       "Interpretação e análise de dados",
@@ -82,9 +77,64 @@
     ]
   ];
 
-  window.ModuloConcursos = {
-    disciplinaAtual: null,
+  const aula1 = {
+    titulo: "Interpretação de dados e gráficos",
+    objetivo: "Aprender a interpretar tabelas, comparar valores, identificar tendências e calcular variações percentuais.",
 
+    conteudo: [
+      {
+        titulo: "1. O que é interpretação de dados?",
+        texto: "Interpretar dados significa analisar informações organizadas para compreender uma situação, identificar padrões e chegar a conclusões fundamentadas. Em provas, é importante distinguir o que os dados realmente mostram daquilo que seria apenas uma suposição."
+      },
+      {
+        titulo: "2. Como interpretar uma tabela?",
+        texto: "Observe primeiro o título, as unidades de medida, o período analisado e as categorias. Depois compare os valores e procure diferenças, maiores valores, menores valores e tendências."
+      },
+      {
+        titulo: "3. Como interpretar gráficos?",
+        texto: "No gráfico de barras, compare categorias. No gráfico de linhas, observe a evolução ao longo do tempo. No gráfico de setores, analise a participação de cada parte no total. Sempre confira os eixos e a escala."
+      },
+      {
+        titulo: "4. Variação percentual",
+        texto: "A variação percentual mede quanto um valor aumentou ou diminuiu em relação ao valor inicial."
+      }
+    ],
+
+    tabela: [
+      { mes: "Janeiro", valor: 120 },
+      { mes: "Fevereiro", valor: 150 },
+      { mes: "Março", valor: 135 },
+      { mes: "Abril", valor: 180 }
+    ],
+
+    questoes: [
+      {
+        pergunta: "Observe os dados de janeiro a abril. Em qual mês ocorreu o maior volume?",
+        opcoes: ["Janeiro", "Fevereiro", "Março", "Abril"],
+        correta: 3,
+        explicacao: "Abril apresentou 180 unidades, o maior valor da tabela."
+      },
+      {
+        pergunta: "Qual foi o aumento percentual de janeiro para fevereiro?",
+        opcoes: ["15%", "20%", "25%", "30%"],
+        correta: 2,
+        explicacao: "A diferença foi 150 - 120 = 30. Dividindo 30 por 120 e multiplicando por 100, temos 25%."
+      },
+      {
+        pergunta: "Qual foi a variação de fevereiro para março?",
+        opcoes: ["Aumento de 10%", "Queda de 10%", "Queda de 15%", "Aumento de 15%"],
+        correta: 1,
+        explicacao: "A redução foi de 15 unidades. 15 ÷ 150 × 100 = 10% de queda."
+      }
+    ]
+  };
+
+  const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;",
+    '"': "&quot;", "'": "&#39;"
+  }[c]));
+
+  window.ModuloConcursos = {
     render(root, state) {
       state.concursos = state.concursos || [];
 
@@ -99,14 +149,11 @@
     },
 
     renderPainel() {
-      const root = this.root;
-
-      root.innerHTML = `
+      this.root.innerHTML = `
         <section class="card contest-highlight">
           <span class="contest-tag">MEU PRIMEIRO CONCURSO</span>
           <h2>SP-Águas 2026</h2>
           <p>Analista de Suporte à Regulação de Recursos Hídricos I</p>
-
           <div class="contest-info-grid">
             <div><span>Banca</span><strong>FGV</strong></div>
             <div><span>Data informada</span><strong>31/01/2027</strong></div>
@@ -125,12 +172,8 @@
 
           <div class="subject-grid">
             ${concursoInicial.disciplinas.map((nome, i) => `
-              <button class="subject-card"
-                type="button"
-                data-subject="${i}">
-                <span class="subject-number">
-                  ${String(i + 1).padStart(2, "0")}
-                </span>
+              <button class="subject-card" type="button" data-subject="${i}">
+                <span class="subject-number">${String(i + 1).padStart(2, "0")}</span>
                 <h3>${esc(nome)}</h3>
                 <span class="subject-action">Abrir disciplina →</span>
               </button>
@@ -139,7 +182,7 @@
         </section>
       `;
 
-      root.querySelectorAll("[data-subject]").forEach(button => {
+      this.root.querySelectorAll("[data-subject]").forEach(button => {
         button.addEventListener("click", () => {
           this.openSubject(Number(button.dataset.subject));
         });
@@ -147,70 +190,187 @@
     },
 
     openSubject(index) {
-      this.disciplinaAtual = index;
-
       const nome = concursoInicial.disciplinas[index];
       const lista = temas[index];
 
       this.root.innerHTML = `
-        <button class="btn btn-ghost" id="btn-voltar">
-          ← Voltar às disciplinas
-        </button>
+        <button class="btn btn-ghost" id="btn-voltar">← Voltar às disciplinas</button>
 
         <section class="card subject-detail">
           <span class="contest-tag">SP-ÁGUAS 2026</span>
           <h2>${esc(nome)}</h2>
-          <p class="muted">
-            Área de estudos da disciplina.
-          </p>
+          <p class="muted">Área de estudos da disciplina.</p>
         </section>
 
         <section class="card">
           <h2>Conteúdo de estudo</h2>
-          <p class="muted">
-            Tópicos iniciais para organização. A confirmação do conteúdo oficial
-            depende da conferência do edital.
-          </p>
+          <p class="muted">Selecione um tópico para abrir a aula disponível.</p>
 
           <div class="topic-list">
             ${lista.map((tema, i) => `
-              <article class="topic-item">
+              <button class="topic-item topic-button"
+                type="button"
+                data-topic="${i}">
                 <span class="topic-number">${String(i + 1).padStart(2, "0")}</span>
                 <div>
                   <strong>${esc(tema)}</strong>
-                  <p class="muted">Material de estudo a desenvolver</p>
+                  <p class="muted">${index === 0 && i === 0 ? "Aula disponível • Teoria e exercícios" : "Conteúdo em preparação"}</p>
                 </div>
-              </article>
+                <span class="topic-arrow">→</span>
+              </button>
             `).join("")}
           </div>
         </section>
 
         <section class="study-tools-grid">
           <article class="card">
-            <span class="study-tool-icon">📖</span>
             <h3>Aulas e teoria</h3>
-            <p class="muted">Área para explicações e materiais didáticos.</p>
-            <span class="pill pill-lavender">Em preparação</span>
+            <p class="muted">Conteúdos explicados e exemplos.</p>
           </article>
-
           <article class="card">
-            <span class="study-tool-icon">✍️</span>
             <h3>Questões</h3>
-            <p class="muted">Área para exercícios com correção comentada.</p>
-            <span class="pill pill-lavender">Em preparação</span>
+            <p class="muted">Exercícios e correção comentada.</p>
           </article>
-
           <article class="card">
-            <span class="study-tool-icon">🗂️</span>
-            <h3>Flashcards</h3>
-            <p class="muted">Área para revisar conceitos importantes.</p>
-            <span class="pill pill-lavender">Em preparação</span>
+            <h3>Revisão</h3>
+            <p class="muted">Revisão dos conceitos estudados.</p>
           </article>
         </section>
       `;
 
       this.root.querySelector("#btn-voltar")
         .addEventListener("click", () => this.renderPainel());
+
+      this.root.querySelectorAll("[data-topic]").forEach(button => {
+        button.addEventListener("click", () => {
+          const topic = Number(button.dataset.topic);
+
+          if (index === 0 && topic === 0) {
+            this.openAula1();
+          } else {
+            window.App.toast("Esta aula será disponibilizada em uma próxima etapa.");
+          }
+        });
+      });
+    },
+
+    openAula1() {
+      const a = aula1;
+      const respostas = this.state.respostasAulas || {};
+
+      this.root.innerHTML = `
+        <button class="btn btn-ghost" id="btn-voltar-aula">← Voltar à disciplina</button>
+
+        <section class="card lesson-header">
+          <span class="contest-tag">AULA 01 • PENSAMENTO ANALÍTICO</span>
+          <h2>${a.titulo}</h2>
+          <p>${a.objetivo}</p>
+          <span class="pill pill-mint">Aula disponível</span>
+        </section>
+
+        <section class="card lesson-content">
+          <h2>Material teórico</h2>
+          ${a.conteudo.map(item => `
+            <article class="lesson-section">
+              <h3>${item.titulo}</h3>
+              <p>${item.texto}</p>
+            </article>
+          `).join("")}
+
+          <h3>Fórmula: variação percentual</h3>
+          <div class="formula-box">
+            Variação (%) = ((Valor final - Valor inicial) ÷ Valor inicial) × 100
+          </div>
+
+          <h3>Exemplo prático</h3>
+          <p>Um sistema registrou 120 solicitações em janeiro e 150 em fevereiro.</p>
+          <p>Variação = ((150 - 120) ÷ 120) × 100 = <strong>25% de aumento.</strong></p>
+        </section>
+
+        <section class="card">
+          <h2>Exemplo de dados</h2>
+          <p class="muted">Volume mensal de solicitações registradas (dados fictícios para aprendizagem).</p>
+
+          <div class="table-responsive">
+            <table class="lesson-table">
+              <thead><tr><th>Mês</th><th>Quantidade</th></tr></thead>
+              <tbody>
+                ${a.tabela.map(item => `
+                  <tr><td>${item.mes}</td><td>${item.valor}</td></tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card lesson-quiz">
+          <h2>Teste seus conhecimentos</h2>
+          <p class="muted">Responda às três questões para verificar sua compreensão.</p>
+
+          ${a.questoes.map((q, i) => `
+            <article class="quiz-question" data-question="${i}">
+              <h3>Questão ${i + 1}</h3>
+              <p>${q.pergunta}</p>
+              <div class="option-list">
+                ${q.opcoes.map((op, j) => `
+                  <button type="button" class="option-btn"
+                    data-answer="${j}" data-q="${i}">
+                    ${String.fromCharCode(65 + j)}. ${op}
+                  </button>
+                `).join("")}
+              </div>
+              <div class="quiz-feedback" id="feedback-${i}" hidden></div>
+            </article>
+          `).join("")}
+
+          <div class="quiz-result" id="quiz-result">
+            Responda às questões para acompanhar seu resultado.
+          </div>
+        </section>
+      `;
+
+      this.root.querySelector("#btn-voltar-aula")
+        .addEventListener("click", () => this.openSubject(0));
+
+      this.root.querySelectorAll("[data-answer]").forEach(button => {
+        button.addEventListener("click", () => {
+          const qi = Number(button.dataset.q);
+          const ai = Number(button.dataset.answer);
+          const question = a.questoes[qi];
+          const parent = this.root.querySelector(`[data-question="${qi}"]`);
+
+          if (!this.state.respostasAulas) this.state.respostasAulas = {};
+
+          this.state.respostasAulas[qi] = ai;
+
+          parent.querySelectorAll("[data-answer]").forEach(btn => {
+            btn.classList.remove("is-selected", "is-correct", "is-wrong");
+            btn.disabled = true;
+          });
+
+          const correct = ai === question.correta;
+          button.classList.add(correct ? "is-correct" : "is-wrong");
+
+          const feedback = this.root.querySelector(`#feedback-${qi}`);
+          feedback.hidden = false;
+          feedback.innerHTML = `
+            <strong>${correct ? "Resposta correta!" : "Resposta incorreta."}</strong>
+            <p>${question.explicacao}</p>
+            ${!correct ? `<p>Alternativa correta: ${String.fromCharCode(65 + question.correta)}.</p>` : ""}
+          `;
+
+          window.App.saveState();
+
+          const total = a.questoes.filter((q, i) =>
+            this.state.respostasAulas[i] === q.correta
+          ).length;
+
+          const respondidas = Object.keys(this.state.respostasAulas).length;
+
+          this.root.querySelector("#quiz-result").textContent =
+            `Resultado: ${total} acertos de ${respondidas} questões respondidas.`;
+        });
+      });
     }
   };
 })();
