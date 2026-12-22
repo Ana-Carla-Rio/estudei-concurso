@@ -80,7 +80,6 @@
   const aula1 = {
     titulo: "Interpretação de dados e gráficos",
     objetivo: "Aprender a interpretar tabelas, comparar valores, identificar tendências e calcular variações percentuais.",
-
     conteudo: [
       {
         titulo: "1. O que é interpretação de dados?",
@@ -99,14 +98,12 @@
         texto: "A variação percentual mede quanto um valor aumentou ou diminuiu em relação ao valor inicial."
       }
     ],
-
     tabela: [
       { mes: "Janeiro", valor: 120 },
       { mes: "Fevereiro", valor: 150 },
       { mes: "Março", valor: 135 },
       { mes: "Abril", valor: 180 }
     ],
-
     questoes: [
       {
         pergunta: "Observe os dados de janeiro a abril. Em qual mês ocorreu o maior volume?",
@@ -130,29 +127,33 @@
   };
 
   const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;",
-    '"': "&quot;", "'": "&#39;"
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
   }[c]));
 
   window.ModuloConcursos = {
     render(root, state) {
       state.concursos = state.concursos || [];
+      state.aulasConcluidas = state.aulasConcluidas || {};
+      state.respostasAulas = state.respostasAulas || {};
 
       if (!state.concursos.some(c => c.id === concursoInicial.id)) {
         state.concursos.unshift({ ...concursoInicial });
         window.App.saveState();
       }
 
-     this.root = root;
-this.state = state;
-
-this.state.aulasConcluidas =
-  this.state.aulasConcluidas || {};
-
-this.renderPainel();
+      this.root = root;
+      this.state = state;
+      this.renderPainel();
     },
 
     renderPainel() {
+      const concluidas = Object.values(this.state.aulasConcluidas)
+        .filter(Boolean).length;
+
       this.root.innerHTML = `
         <section class="card contest-highlight">
           <span class="contest-tag">MEU PRIMEIRO CONCURSO</span>
@@ -163,6 +164,15 @@ this.renderPainel();
             <div><span>Data informada</span><strong>31/01/2027</strong></div>
             <div><span>Disciplinas</span><strong>8 matérias</strong></div>
           </div>
+        </section>
+
+        <section class="card">
+          <h2>Meu progresso</h2>
+          <p>${concluidas} aulas concluídas</p>
+          <div class="progress-track">
+            <div class="progress-fill" style="width:${Math.min(concluidas / 40 * 100, 100)}%"></div>
+          </div>
+          <p class="muted">O progresso será atualizado conforme novas aulas forem concluídas.</p>
         </section>
 
         <section class="subjects-section">
@@ -211,34 +221,27 @@ this.renderPainel();
           <p class="muted">Selecione um tópico para abrir a aula disponível.</p>
 
           <div class="topic-list">
-            ${lista.map((tema, i) => `
-              <button class="topic-item topic-button"
-                type="button"
-                data-topic="${i}">
-                <span class="topic-number">${String(i + 1).padStart(2, "0")}</span>
-                <div>
-                  <strong>${esc(tema)}</strong>
-                  <p class="muted">${index === 0 && i === 0 ? "Aula disponível • Teoria e exercícios" : "Conteúdo em preparação"}</p>
-                </div>
-                <span class="topic-arrow">→</span>
-              </button>
-            `).join("")}
-          </div>
-        </section>
+            ${lista.map((tema, i) => {
+              const concluida = Boolean(this.state.aulasConcluidas[`${index}-${i}`]);
+              const disponivel = index === 0 && i === 0;
 
-        <section class="study-tools-grid">
-          <article class="card">
-            <h3>Aulas e teoria</h3>
-            <p class="muted">Conteúdos explicados e exemplos.</p>
-          </article>
-          <article class="card">
-            <h3>Questões</h3>
-            <p class="muted">Exercícios e correção comentada.</p>
-          </article>
-          <article class="card">
-            <h3>Revisão</h3>
-            <p class="muted">Revisão dos conceitos estudados.</p>
-          </article>
+              return `
+                <button class="topic-item topic-button"
+                  type="button" data-topic="${i}">
+                  <span class="topic-number">${String(i + 1).padStart(2, "0")}</span>
+                  <div>
+                    <strong>${esc(tema)}</strong>
+                    <p class="muted">
+                      ${disponivel
+                        ? (concluida ? "Aula concluída ✓" : "Aula disponível • Teoria e exercícios")
+                        : "Conteúdo em preparação"}
+                    </p>
+                  </div>
+                  <span class="topic-arrow">→</span>
+                </button>
+              `;
+            }).join("")}
+          </div>
         </section>
       `;
 
@@ -260,7 +263,8 @@ this.renderPainel();
 
     openAula1() {
       const a = aula1;
-      const respostas = this.state.respostasAulas || {};
+      const key = "0-0";
+      const concluida = Boolean(this.state.aulasConcluidas[key]);
 
       this.root.innerHTML = `
         <button class="btn btn-ghost" id="btn-voltar-aula">← Voltar à disciplina</button>
@@ -269,7 +273,15 @@ this.renderPainel();
           <span class="contest-tag">AULA 01 • PENSAMENTO ANALÍTICO</span>
           <h2>${a.titulo}</h2>
           <p>${a.objetivo}</p>
-          <span class="pill pill-mint">Aula disponível</span>
+
+          <div class="lesson-completion">
+            <span class="pill ${concluida ? "pill-mint" : "pill-lavender"}">
+              ${concluida ? "Aula concluída ✓" : "Em andamento"}
+            </span>
+            <button class="btn" id="btn-concluir-aula" type="button">
+              ${concluida ? "Marcar como não concluída" : "Concluir aula"}
+            </button>
+          </div>
         </section>
 
         <section class="card lesson-content">
@@ -311,24 +323,41 @@ this.renderPainel();
           <h2>Teste seus conhecimentos</h2>
           <p class="muted">Responda às três questões para verificar sua compreensão.</p>
 
-          ${a.questoes.map((q, i) => `
-            <article class="quiz-question" data-question="${i}">
-              <h3>Questão ${i + 1}</h3>
-              <p>${q.pergunta}</p>
-              <div class="option-list">
-                ${q.opcoes.map((op, j) => `
-                  <button type="button" class="option-btn"
-                    data-answer="${j}" data-q="${i}">
-                    ${String.fromCharCode(65 + j)}. ${op}
-                  </button>
-                `).join("")}
-              </div>
-              <div class="quiz-feedback" id="feedback-${i}" hidden></div>
-            </article>
-          `).join("")}
+          ${a.questoes.map((q, i) => {
+            const resposta = this.state.respostasAulas[`${key}-${i}`];
+            const respondida = resposta !== undefined;
+            const correta = resposta === q.correta;
+
+            return `
+              <article class="quiz-question" data-question="${i}">
+                <h3>Questão ${i + 1}</h3>
+                <p>${q.pergunta}</p>
+                <div class="option-list">
+                  ${q.opcoes.map((op, j) => `
+                    <button type="button" class="option-btn
+                      ${respondida && j === q.correta ? "is-correct" : ""}
+                      ${respondida && j === resposta && !correta ? "is-wrong" : ""}"
+                      data-answer="${j}" data-q="${i}"
+                      ${respondida ? "disabled" : ""}>
+                      ${String.fromCharCode(65 + j)}. ${op}
+                    </button>
+                  `).join("")}
+                </div>
+                <div class="quiz-feedback" id="feedback-${i}" ${respondida ? "" : "hidden"}>
+                  <strong>${correta ? "Resposta correta!" : "Resposta incorreta."}</strong>
+                  <p>${q.explicacao}</p>
+                  ${!correta ? `<p>Alternativa correta: ${String.fromCharCode(65 + q.correta)}.</p>` : ""}
+                </div>
+              </article>
+            `;
+          }).join("")}
 
           <div class="quiz-result" id="quiz-result">
-            Responda às questões para acompanhar seu resultado.
+            Resultado: ${a.questoes.filter((q, i) =>
+              this.state.respostasAulas[`${key}-${i}`] === q.correta
+            ).length} acertos de ${a.questoes.filter((q, i) =>
+              this.state.respostasAulas[`${key}-${i}`] !== undefined
+            ).length} questões respondidas.
           </div>
         </section>
       `;
@@ -336,43 +365,31 @@ this.renderPainel();
       this.root.querySelector("#btn-voltar-aula")
         .addEventListener("click", () => this.openSubject(0));
 
+      this.root.querySelector("#btn-concluir-aula")
+        .addEventListener("click", () => {
+          this.state.aulasConcluidas[key] =
+            !this.state.aulasConcluidas[key];
+
+          window.App.saveState();
+          this.openAula1();
+
+          window.App.toast(
+            this.state.aulasConcluidas[key]
+              ? "Aula concluída! Progresso salvo."
+              : "Aula voltou para em andamento."
+          );
+        });
+
       this.root.querySelectorAll("[data-answer]").forEach(button => {
         button.addEventListener("click", () => {
           const qi = Number(button.dataset.q);
           const ai = Number(button.dataset.answer);
           const question = a.questoes[qi];
-          const parent = this.root.querySelector(`[data-question="${qi}"]`);
 
-          if (!this.state.respostasAulas) this.state.respostasAulas = {};
-
-          this.state.respostasAulas[qi] = ai;
-
-          parent.querySelectorAll("[data-answer]").forEach(btn => {
-            btn.classList.remove("is-selected", "is-correct", "is-wrong");
-            btn.disabled = true;
-          });
-
-          const correct = ai === question.correta;
-          button.classList.add(correct ? "is-correct" : "is-wrong");
-
-          const feedback = this.root.querySelector(`#feedback-${qi}`);
-          feedback.hidden = false;
-          feedback.innerHTML = `
-            <strong>${correct ? "Resposta correta!" : "Resposta incorreta."}</strong>
-            <p>${question.explicacao}</p>
-            ${!correct ? `<p>Alternativa correta: ${String.fromCharCode(65 + question.correta)}.</p>` : ""}
-          `;
+          this.state.respostasAulas[`${key}-${qi}`] = ai;
 
           window.App.saveState();
-
-          const total = a.questoes.filter((q, i) =>
-            this.state.respostasAulas[i] === q.correta
-          ).length;
-
-          const respondidas = Object.keys(this.state.respostasAulas).length;
-
-          this.root.querySelector("#quiz-result").textContent =
-            `Resultado: ${total} acertos de ${respondidas} questões respondidas.`;
+          this.openAula1();
         });
       });
     }
