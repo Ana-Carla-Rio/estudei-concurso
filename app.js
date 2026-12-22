@@ -21,8 +21,11 @@ const DEFAULT_STATE = {
 
   materiasConcluidas: {},
 
-  // Progresso dos conteúdos específicos da Biblioteca
+  // Progresso dos conteúdos da Biblioteca
   bibliotecaConcluidos: {},
+
+  // Respostas dos exercícios da Biblioteca
+  bibliotecaExercicios: {},
 
   cronograma: {
     Segunda: [
@@ -31,30 +34,35 @@ const DEFAULT_STATE = {
         feito: false
       }
     ],
+
     Terça: [
       {
         titulo: "Governança de TI - ITIL 4",
         feito: false
       }
     ],
+
     Quarta: [
       {
         titulo: "Direito Administrativo - Atos",
         feito: false
       }
     ],
+
     Quinta: [
       {
         titulo: "Raciocínio Lógico - Condicional",
         feito: false
       }
     ],
+
     Sexta: [
       {
         titulo: "Revisão de Flashcards + Questões",
         feito: false
       }
     ],
+
     Sábado: [
       {
         titulo: "Simulado Cronometrado",
@@ -148,6 +156,7 @@ window.App = {
   loadState() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
+
       const parsed = raw ? JSON.parse(raw) : {};
 
       const dados = isPlainObject(parsed)
@@ -158,36 +167,49 @@ window.App = {
         ...DEFAULT_STATE,
         ...dados,
 
+        // QUESTÕES
         respostas: isPlainObject(dados.respostas)
           ? dados.respostas
           : {},
 
+        // SIMULADOS
         simulados: Array.isArray(dados.simulados)
           ? dados.simulados
           : [],
 
+        // DIAS ATIVOS
         diasAtivos: Array.isArray(dados.diasAtivos)
           ? dados.diasAtivos
           : [],
 
+        // CONCURSOS
         concursos: Array.isArray(dados.concursos)
           ? dados.concursos
           : [],
 
+        // AULAS CONCLUÍDAS
         aulasConcluidas: isPlainObject(dados.aulasConcluidas)
           ? dados.aulasConcluidas
           : {},
 
+        // MATÉRIAS CONCLUÍDAS
         materiasConcluidas: isPlainObject(dados.materiasConcluidas)
           ? dados.materiasConcluidas
           : {},
 
-        // Preserva o progresso da Biblioteca
+        // PROGRESSO DA BIBLIOTECA
         bibliotecaConcluidos:
           isPlainObject(dados.bibliotecaConcluidos)
             ? dados.bibliotecaConcluidos
             : {},
 
+        // RESPOSTAS DOS EXERCÍCIOS DA BIBLIOTECA
+        bibliotecaExercicios:
+          isPlainObject(dados.bibliotecaExercicios)
+            ? dados.bibliotecaExercicios
+            : {},
+
+        // POMODORO
         pomodoros: Number(dados.pomodoros) || 0,
 
         pomodoroCiclos:
@@ -200,13 +222,16 @@ window.App = {
 
         minutosFoco: Number(dados.minutosFoco) || 0,
 
+        // CRONOGRAMA
         cronograma: {
           ...DEFAULT_STATE.cronograma,
+
           ...(isPlainObject(dados.cronograma)
             ? dados.cronograma
             : {})
         },
 
+        // FLASHCARDS
         flashcardsProgresso:
           isPlainObject(dados.flashcardsProgresso)
             ? dados.flashcardsProgresso
@@ -226,7 +251,10 @@ window.App = {
       this.state.pomodoros = this.state.pomodoroCiclos;
 
     } catch (erro) {
-      console.error("Erro ao carregar os dados:", erro);
+      console.error(
+        "Erro ao carregar os dados:",
+        erro
+      );
 
       this.state = JSON.parse(
         JSON.stringify(DEFAULT_STATE)
@@ -259,9 +287,14 @@ window.App = {
       return true;
 
     } catch (erro) {
-      console.error("Erro ao salvar os dados:", erro);
+      console.error(
+        "Erro ao salvar os dados:",
+        erro
+      );
 
-      this.toast("Não foi possível salvar os dados.");
+      this.toast(
+        "Não foi possível salvar os dados."
+      );
 
       return false;
     }
@@ -309,6 +342,7 @@ window.App = {
     if (!this.state) return;
 
     const streak = document.getElementById("pill-streak");
+
     const pomodoros = document.getElementById("pill-pomodoros");
 
     if (streak) {
@@ -328,7 +362,11 @@ window.App = {
 
   switchView(viewName) {
     if (!VIEW_META[viewName]) {
-      console.warn("Tela não encontrada:", viewName);
+      console.warn(
+        "Tela não encontrada:",
+        viewName
+      );
+
       return;
     }
 
@@ -336,7 +374,10 @@ window.App = {
       .forEach((btn) => {
         const active = btn.dataset.view === viewName;
 
-        btn.classList.toggle("is-active", active);
+        btn.classList.toggle(
+          "is-active",
+          active
+        );
 
         btn.setAttribute(
           "aria-selected",
@@ -350,12 +391,16 @@ window.App = {
 
         sec.hidden = !active;
 
-        sec.classList.toggle("is-active", active);
+        sec.classList.toggle(
+          "is-active",
+          active
+        );
       });
 
     const meta = VIEW_META[viewName];
 
     const title = document.getElementById("view-title");
+
     const subtitle = document.getElementById("view-subtitle");
 
     if (title) {
@@ -376,13 +421,21 @@ window.App = {
   renderView(viewName) {
     const map = {
       progresso: window.ModuloProgresso,
+
       concursos: window.ModuloConcursos,
+
       materias: window.ModuloMaterias,
+
       biblioteca: window.ModuloBiblioteca,
+
       questoes: window.ModuloQuestoes,
+
       simulados: window.ModuloSimulados,
+
       cronograma: window.ModuloCronograma,
+
       flashcards: window.ModuloFlashcards,
+
       pomodoro: window.ModuloPomodoro
     };
 
@@ -395,13 +448,18 @@ window.App = {
       console.error(
         `Container da tela "${viewName}" não encontrado.`
       );
+
       return;
     }
 
-    if (!modulo || typeof modulo.render !== "function") {
+    if (
+      !modulo ||
+      typeof modulo.render !== "function"
+    ) {
       container.innerHTML = `
         <div class="card">
           <h2>Módulo indisponível</h2>
+
           <p>
             Não foi possível carregar este módulo.
             Verifique se o arquivo JavaScript correspondente
@@ -418,7 +476,10 @@ window.App = {
     }
 
     try {
-      modulo.render(container, this.state);
+      modulo.render(
+        container,
+        this.state
+      );
 
     } catch (erro) {
       console.error(
@@ -429,6 +490,7 @@ window.App = {
       container.innerHTML = `
         <div class="card">
           <h2>Erro ao carregar a tela</h2>
+
           <p>
             Ocorreu um problema ao abrir este módulo.
             Consulte o console do navegador para verificar
