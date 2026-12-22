@@ -22,8 +22,10 @@
       };
     }
 
-    if (typeof raw === "object" &&
-        typeof raw.escolhida === "number") {
+    if (
+      typeof raw === "object" &&
+      typeof raw.escolhida === "number"
+    ) {
       return {
         escolhida: raw.escolhida,
         correta: typeof raw.correta === "boolean"
@@ -92,6 +94,73 @@
     state: null
   };
 
+  function renderDocumentos(concurso) {
+    const documentos = Array.isArray(concurso.documentos)
+      ? concurso.documentos
+      : [];
+
+    if (!documentos.length) {
+      return `
+        <section style="margin:16px 0;">
+          <h3>Editais e documentos oficiais</h3>
+          <p class="muted">
+            Nenhum documento cadastrado até o momento.
+          </p>
+        </section>
+      `;
+    }
+
+    return `
+      <section style="margin:16px 0;">
+        <h3>Editais e documentos oficiais</h3>
+
+        <div style="
+          display:flex;
+          flex-direction:column;
+          gap:9px;
+        ">
+          ${documentos.map(function (documento) {
+            if (!documento.url) return "";
+
+            return `
+              <div style="
+                display:flex;
+                align-items:center;
+                justify-content:space-between;
+                gap:12px;
+                flex-wrap:wrap;
+                padding:11px;
+                border:1px solid var(--border-soft);
+                border-radius:var(--radius-sm);
+              ">
+                <div>
+                  <strong>
+                    ${esc(documento.nome || "Documento oficial")}
+                  </strong>
+
+                  <div>
+                    <small class="muted">
+                      ${esc(documento.tipo || "Documento")}
+                    </small>
+                  </div>
+                </div>
+
+                <a
+                  class="btn btn-ghost btn-sm"
+                  href="${esc(documento.url)}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Abrir documento ↗
+                </a>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      </section>
+    `;
+  }
+
   function renderCartao(concurso, state, banco, respostas, detalhe) {
     const aulas = Array.isArray(concurso.aulas)
       ? concurso.aulas
@@ -139,6 +208,20 @@
               <strong>Cargo:</strong>
               ${esc(concurso.cargo || "A confirmar")}
             </p>
+
+            ${concurso.inscricao ? `
+              <p class="muted">
+                <strong>Inscrição:</strong>
+                ${esc(concurso.inscricao)}
+              </p>
+            ` : ""}
+
+            ${concurso.statusInscricao ? `
+              <p class="muted">
+                <strong>Status:</strong>
+                ${esc(concurso.statusInscricao)}
+              </p>
+            ` : ""}
           </div>
 
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
@@ -160,6 +243,8 @@
           <strong>Foco atual:</strong>
           ${esc(concurso.focoAtual || "Em definição")}
         </p>
+
+        ${renderDocumentos(concurso)}
 
         <div class="grid-kpi" style="margin:15px 0;">
 
