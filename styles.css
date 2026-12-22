@@ -278,3 +278,185 @@ select, input[type="text"], input[type="number"] {
   .nav-btn { white-space: nowrap; }
   .main-content { padding: 20px 16px 48px; }
 }
+
+/* ===== ÁREA DE CONCURSOS E DISCIPLINAS ===== */
+
+.contest-highlight {
+  margin-bottom: 22px;
+  padding: 26px;
+  background: linear-gradient(120deg, #ffffff, #f3edfb);
+}
+
+.contest-tag {
+  display: inline-block;
+  color: #69538f;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+
+.contest-highlight h2 {
+  margin: 4px 0 8px;
+  font-size: 1.6rem;
+}
+
+.contest-info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.contest-info-grid div {
+  background: #ffffff;
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.contest-info-grid span,
+.contest-info-grid strong {
+  display: block;
+}
+
+.contest-info-grid span {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.contest-info-grid strong {
+  margin-top: 4px;
+}
+
+.subjects-section {
+  margin-top: 22px;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.section-heading h2 {
+  margin: 0;
+}
+
+.subject-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.subject-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  min-height: 180px;
+  padding: 20px;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  background: #ffffff;
+  color: var(--text-primary);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+.subject-card:hover {
+  transform: translateY(-3px);
+  border-color: #bba9dc;
+}
+
+.subject-card h3 {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.subject-number,
+.topic-number {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: var(--pastel-lavender);
+  color: var(--pastel-lavender-ink);
+  font-weight: 700;
+}
+
+.subject-action {
+  margin-top: auto;
+  color: var(--pastel-lavender-ink);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.subject-detail {
+  margin: 18px 0;
+}
+
+.subject-detail h2 {
+  margin: 4px 0;
+}
+
+.topic-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.topic-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.topic-item p {
+  margin: 4px 0 0;
+  font-size: 0.85rem;
+}
+
+.study-tools-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.study-tool-icon {
+  font-size: 1.6rem;
+}
+
+.study-tools-grid h3 {
+  margin: 10px 0 4px;
+}
+
+.study-tools-grid p {
+  min-height: 48px;
+}
+
+@media (max-width: 700px) {
+  .subject-grid,
+  .study-tools-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contest-info-grid {
+    grid-template-columns: 1fr;
+  }
+}
