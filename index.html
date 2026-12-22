@@ -32,7 +32,7 @@
   >
 
   <!-- ESTILOS -->
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 
 <body>
@@ -78,6 +78,16 @@
           type="button"
         >
           Concursos
+        </button>
+
+        <button
+          class="nav-btn"
+          data-view="materias"
+          role="tab"
+          aria-selected="false"
+          type="button"
+        >
+          Matérias
         </button>
 
         <button
@@ -191,6 +201,12 @@
       ></section>
 
       <section
+        id="view-materias"
+        class="view"
+        hidden
+      ></section>
+
+      <section
         id="view-questoes"
         class="view"
         hidden
@@ -238,29 +254,32 @@
   <!-- 1. DADOS DOS CONCURSOS -->
   <script src="modules/dados-concursos.js?v=2"></script>
 
-  <!-- 2. BANCO DE QUESTÕES -->
+  <!-- 2. DADOS E MÓDULO DE MATÉRIAS -->
+  <script src="modules/materias.js?v=1"></script>
+
+  <!-- 3. BANCO DE QUESTÕES -->
   <script src="modules/banco-questoes.js?v=2"></script>
 
-  <!-- 3. SIMULADOS -->
+  <!-- 4. SIMULADOS -->
   <script src="modules/simulados.js?v=2"></script>
 
-  <!-- 4. CONCURSOS -->
+  <!-- 5. CONCURSOS -->
   <script src="modules/concursos.js?v=6"></script>
 
-  <!-- 5. PROGRESSO -->
+  <!-- 6. PROGRESSO -->
   <script src="modules/progresso.js?v=1"></script>
 
-  <!-- 6. CRONOGRAMA -->
+  <!-- 7. CRONOGRAMA -->
   <script src="modules/cronograma.js?v=2"></script>
 
-  <!-- 7. FLASHCARDS -->
+  <!-- 8. FLASHCARDS -->
   <script src="modules/flashcards.js?v=2"></script>
 
-  <!-- 8. POMODORO -->
+  <!-- 9. POMODORO -->
   <script src="modules/pomodoro.js?v=1"></script>
 
-  <!-- 9. APLICAÇÃO PRINCIPAL -->
-  <script src="app.js?v=3"></script>
+  <!-- 10. APLICAÇÃO PRINCIPAL -->
+  <script src="app.js?v=4"></script>
 
 </body>
 
