@@ -143,9 +143,13 @@
         window.App.saveState();
       }
 
-      this.root = root;
-      this.state = state;
-      this.renderPainel();
+     this.root = root;
+this.state = state;
+
+this.state.aulasConcluidas =
+  this.state.aulasConcluidas || {};
+
+this.renderPainel();
     },
 
     renderPainel() {
