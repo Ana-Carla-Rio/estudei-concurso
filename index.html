@@ -5,6 +5,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+  <meta
+    name="description"
+    content="Estudei Concurso — plataforma pessoal de organização e preparação para concursos públicos."
+  >
+
   <title>Estudei Concurso - Painel de Estudos</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,7 +20,7 @@
     rel="stylesheet"
   >
 
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2">
 </head>
 
 <body>
@@ -45,6 +50,7 @@
           data-view="progresso"
           role="tab"
           aria-selected="true"
+          type="button"
         >
           Progresso
         </button>
@@ -54,6 +60,7 @@
           data-view="concursos"
           role="tab"
           aria-selected="false"
+          type="button"
         >
           Concursos
         </button>
@@ -63,6 +70,7 @@
           data-view="questoes"
           role="tab"
           aria-selected="false"
+          type="button"
         >
           Questões
         </button>
@@ -72,6 +80,7 @@
           data-view="simulados"
           role="tab"
           aria-selected="false"
+          type="button"
         >
           Simulados
         </button>
@@ -81,6 +90,7 @@
           data-view="cronograma"
           role="tab"
           aria-selected="false"
+          type="button"
         >
           Cronograma
         </button>
@@ -90,6 +100,7 @@
           data-view="flashcards"
           role="tab"
           aria-selected="false"
+          type="button"
         >
           Flashcards
         </button>
@@ -99,6 +110,7 @@
           data-view="pomodoro"
           role="tab"
           aria-selected="false"
+          type="button"
         >
           Pomodoro
         </button>
@@ -236,20 +248,20 @@
   <!-- MÓDULOS DA PLATAFORMA             -->
   <!-- ================================= -->
 
-  <!-- 1. DADOS DOS SETE CONCURSOS -->
-  <script src="modules/dados-concursos.js?v=1"></script>
+  <!-- 1. DADOS DOS CONCURSOS -->
+  <script src="modules/dados-concursos.js?v=2"></script>
 
   <!-- 2. BANCO DE QUESTÕES -->
   <script src="modules/banco-questoes.js?v=2"></script>
 
   <!-- 3. MÓDULO DE CONCURSOS -->
-  <script src="modules/concursos.js?v=5"></script>
+  <script src="modules/concursos.js?v=6"></script>
 
   <!-- 4. PAINEL DE PROGRESSO -->
   <script src="modules/progresso.js?v=1"></script>
 
   <!-- 5. APLICAÇÃO PRINCIPAL -->
-  <script src="app.js"></script>
+  <script src="app.js?v=2"></script>
 
 </body>
 </html>
