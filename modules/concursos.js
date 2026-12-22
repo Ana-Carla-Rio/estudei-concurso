@@ -1,11 +1,10 @@
+
 (() => {
   const concursoInicial = {
     id: "sp-aguas-2026",
     nome: "SP-Águas 2026",
     banca: "FGV",
     cargo: "Analista de Suporte à Regulação de Recursos Hídricos I — TI e Ciência de Dados",
-    edital: "Edital oficial SP-Águas 2026",
-    ano: "2026",
     prova: "31/01/2027",
     disciplinas: [
       "Pensamento Analítico, Quantitativo e Ciência de Dados",
@@ -19,177 +18,199 @@
     ]
   };
 
-  const esc = value =>
-    String(value ?? "").replace(/[&<>"']/g, c => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;"
-    }[c]));
+  const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;",
+    '"': "&quot;", "'": "&#39;"
+  }[c]));
+
+  const temas = [
+    [
+      "Interpretação e análise de dados",
+      "Raciocínio lógico e quantitativo",
+      "Estatística descritiva",
+      "Probabilidade",
+      "Indicadores e análise crítica"
+    ],
+    [
+      "Política Nacional de Recursos Hídricos",
+      "Lei nº 9.433/1997",
+      "Sistema Nacional de Gerenciamento de Recursos Hídricos",
+      "Instrumentos de gestão das águas",
+      "Regulação e fiscalização"
+    ],
+    [
+      "Princípios fundamentais do Estado",
+      "Administração Pública",
+      "Direito Administrativo",
+      "Atos e poderes administrativos",
+      "Ética no serviço público"
+    ],
+    [
+      "Transformação digital",
+      "Governo digital",
+      "Inovação e tecnologia",
+      "Gestão de processos",
+      "Automação de serviços"
+    ],
+    [
+      "Modelagem de dados",
+      "Banco de dados relacional",
+      "SQL",
+      "Consultas e operações",
+      "ETL e integração de dados"
+    ],
+    [
+      "Fundamentos de Ciência de Dados",
+      "Análise e preparação de dados",
+      "Modelagem e algoritmos",
+      "Automação de processos",
+      "Aplicações de dados na regulação"
+    ],
+    [
+      "Business Intelligence",
+      "Indicadores e KPIs",
+      "Dashboards",
+      "Governança de dados",
+      "Qualidade e integridade dos dados"
+    ],
+    [
+      "Infraestrutura de TI",
+      "Redes e sistemas",
+      "Integração de sistemas e APIs",
+      "Segurança da Informação",
+      "Gestão de acessos e proteção de dados"
+    ]
+  ];
 
   window.ModuloConcursos = {
+    disciplinaAtual: null,
+
     render(root, state) {
       state.concursos = state.concursos || [];
 
-      // Cadastra automaticamente o primeiro concurso.
       if (!state.concursos.some(c => c.id === concursoInicial.id)) {
         state.concursos.unshift({ ...concursoInicial });
         window.App.saveState();
       }
 
-      const items = state.concursos;
+      this.root = root;
+      this.state = state;
+      this.renderPainel();
+    },
+
+    renderPainel() {
+      const root = this.root;
 
       root.innerHTML = `
-        <div class="contest-dashboard">
+        <section class="card contest-highlight">
+          <span class="contest-tag">MEU PRIMEIRO CONCURSO</span>
+          <h2>SP-Águas 2026</h2>
+          <p>Analista de Suporte à Regulação de Recursos Hídricos I</p>
 
-          <section class="card contest-highlight">
-            <div class="contest-header">
-              <div>
-                <span class="contest-tag">MEU PRIMEIRO CONCURSO</span>
-                <h2>SP-Águas 2026</h2>
-                <p>Preparação para Analista de Suporte à Regulação de Recursos Hídricos I</p>
-              </div>
-              <div class="contest-badge">FGV</div>
+          <div class="contest-info-grid">
+            <div><span>Banca</span><strong>FGV</strong></div>
+            <div><span>Data informada</span><strong>31/01/2027</strong></div>
+            <div><span>Disciplinas</span><strong>8 matérias</strong></div>
+          </div>
+        </section>
+
+        <section class="subjects-section">
+          <div class="section-heading">
+            <div>
+              <h2>Disciplinas do concurso</h2>
+              <p class="muted">Escolha uma matéria para iniciar seus estudos.</p>
             </div>
+            <span class="pill pill-lavender">8 disciplinas</span>
+          </div>
 
-            <div class="contest-info-grid">
-              <div>
-                <span>Data da prova</span>
-                <strong>31/01/2027</strong>
-              </div>
-              <div>
-                <span>Questões objetivas</span>
-                <strong>70 questões</strong>
-              </div>
-              <div>
-                <span>Questões discursivas</span>
-                <strong>2 questões</strong>
-              </div>
-              <div>
-                <span>Conhecimentos gerais</span>
-                <strong>20 questões</strong>
-              </div>
-            </div>
-          </section>
-
-          <section class="card">
-            <div class="section-heading">
-              <div>
-                <h2>Disciplinas do concurso</h2>
-                <p class="muted">Selecione uma disciplina para organizar seus estudos.</p>
-              </div>
-              <span class="pill pill-lavender">8 disciplinas</span>
-            </div>
-
-            <div class="subject-grid">
-              ${concursoInicial.disciplinas.map((d, i) => `
-                <article class="subject-card">
-                  <span class="subject-number">${String(i + 1).padStart(2, "0")}</span>
-                  <h3>${esc(d)}</h3>
-                  <span class="subject-status">Conteúdo a estudar</span>
-                </article>
-              `).join("")}
-            </div>
-          </section>
-
-          <section class="card">
-            <h2>Estrutura da prova</h2>
-            <div class="exam-structure">
-              <div>
-                <strong>20</strong>
-                <span>Conhecimentos gerais</span>
-              </div>
-              <div>
-                <strong>50</strong>
-                <span>Conhecimentos específicos</span>
-              </div>
-              <div>
-                <strong>2</strong>
-                <span>Questões discursivas</span>
-              </div>
-            </div>
-          </section>
-
-          <section class="card">
-            <h2>Outros concursos</h2>
-            <p class="muted">Você poderá adicionar outros concursos posteriormente.</p>
-
-            ${items.filter(c => c.id !== concursoInicial.id).map(c => `
-              <article class="subject-card">
-                <h3>${esc(c.nome)}</h3>
-                <p>${esc(c.cargo)}</p>
-                <button class="btn btn-ghost btn-sm" data-delete="${esc(c.id)}">
-                  Excluir
-                </button>
-              </article>
-            `).join("") || '<p>Nenhum outro concurso cadastrado.</p>'}
-
-            <details class="contest-add">
-              <summary>Adicionar outro concurso</summary>
-
-              <form id="form-concurso">
-                <label>Concurso / órgão
-                  <input name="nome" required>
-                </label>
-
-                <label>Banca
-                  <input name="banca" required>
-                </label>
-
-                <label>Cargo
-                  <input name="cargo">
-                </label>
-
-                <label>Edital
-                  <input name="edital">
-                </label>
-
-                <label>Disciplinas (uma por linha)
-                  <textarea name="disciplinas" rows="5"></textarea>
-                </label>
-
-                <button class="btn" type="submit">Salvar concurso</button>
-              </form>
-            </details>
-          </section>
-
-        </div>
+          <div class="subject-grid">
+            ${concursoInicial.disciplinas.map((nome, i) => `
+              <button class="subject-card"
+                type="button"
+                data-subject="${i}">
+                <span class="subject-number">
+                  ${String(i + 1).padStart(2, "0")}
+                </span>
+                <h3>${esc(nome)}</h3>
+                <span class="subject-action">Abrir disciplina →</span>
+              </button>
+            `).join("")}
+          </div>
+        </section>
       `;
 
-      root.querySelector("#form-concurso")
-        .addEventListener("submit", event => {
-          event.preventDefault();
-
-          const form = new FormData(event.currentTarget);
-
-          state.concursos.push({
-            id: String(Date.now()),
-            nome: form.get("nome").trim(),
-            banca: form.get("banca").trim(),
-            cargo: form.get("cargo").trim(),
-            edital: form.get("edital").trim(),
-            disciplinas: form.get("disciplinas")
-              .split("\n")
-              .map(d => d.trim())
-              .filter(Boolean)
-          });
-
-          window.App.saveState();
-          this.render(root, state);
-          window.App.toast("Concurso cadastrado!");
-        });
-
-      root.querySelectorAll("[data-delete]").forEach(button => {
+      root.querySelectorAll("[data-subject]").forEach(button => {
         button.addEventListener("click", () => {
-          state.concursos = state.concursos.filter(
-            c => c.id !== button.dataset.delete
-          );
-
-          window.App.saveState();
-          this.render(root, state);
+          this.openSubject(Number(button.dataset.subject));
         });
       });
+    },
+
+    openSubject(index) {
+      this.disciplinaAtual = index;
+
+      const nome = concursoInicial.disciplinas[index];
+      const lista = temas[index];
+
+      this.root.innerHTML = `
+        <button class="btn btn-ghost" id="btn-voltar">
+          ← Voltar às disciplinas
+        </button>
+
+        <section class="card subject-detail">
+          <span class="contest-tag">SP-ÁGUAS 2026</span>
+          <h2>${esc(nome)}</h2>
+          <p class="muted">
+            Área de estudos da disciplina.
+          </p>
+        </section>
+
+        <section class="card">
+          <h2>Conteúdo de estudo</h2>
+          <p class="muted">
+            Tópicos iniciais para organização. A confirmação do conteúdo oficial
+            depende da conferência do edital.
+          </p>
+
+          <div class="topic-list">
+            ${lista.map((tema, i) => `
+              <article class="topic-item">
+                <span class="topic-number">${String(i + 1).padStart(2, "0")}</span>
+                <div>
+                  <strong>${esc(tema)}</strong>
+                  <p class="muted">Material de estudo a desenvolver</p>
+                </div>
+              </article>
+            `).join("")}
+          </div>
+        </section>
+
+        <section class="study-tools-grid">
+          <article class="card">
+            <span class="study-tool-icon">📖</span>
+            <h3>Aulas e teoria</h3>
+            <p class="muted">Área para explicações e materiais didáticos.</p>
+            <span class="pill pill-lavender">Em preparação</span>
+          </article>
+
+          <article class="card">
+            <span class="study-tool-icon">✍️</span>
+            <h3>Questões</h3>
+            <p class="muted">Área para exercícios com correção comentada.</p>
+            <span class="pill pill-lavender">Em preparação</span>
+          </article>
+
+          <article class="card">
+            <span class="study-tool-icon">🗂️</span>
+            <h3>Flashcards</h3>
+            <p class="muted">Área para revisar conceitos importantes.</p>
+            <span class="pill pill-lavender">Em preparação</span>
+          </article>
+        </section>
+      `;
+
+      this.root.querySelector("#btn-voltar")
+        .addEventListener("click", () => this.renderPainel());
     }
   };
 })();
