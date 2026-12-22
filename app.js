@@ -17,8 +17,8 @@ const DEFAULT_STATE = {
   diasAtivos: [],
 
   concursos: [],
+  aulasConcluidas: {},
 
-  // Progresso compartilhado das matérias.
   materiasConcluidas: {},
 
   cronograma: {
@@ -77,12 +77,17 @@ const VIEW_META = {
 
   concursos: {
     title: "Concursos",
-    subtitle: "Cadastre concursos, bancas, cargos, editais e disciplinas."
+    subtitle: "Acompanhe concursos, bancas, cargos, editais e disciplinas."
   },
 
   materias: {
     title: "Matérias",
     subtitle: "Conteúdo programático e progresso compartilhado entre concursos."
+  },
+
+  biblioteca: {
+    title: "Biblioteca de Estudos",
+    subtitle: "Editais, documentos oficiais e materiais de referência."
   },
 
   questoes: {
@@ -166,6 +171,10 @@ window.App = {
           ? dados.concursos
           : [],
 
+        aulasConcluidas: isPlainObject(dados.aulasConcluidas)
+          ? dados.aulasConcluidas
+          : {},
+
         pomodoros: Number(dados.pomodoros) || 0,
 
         pomodoroCiclos:
@@ -178,13 +187,11 @@ window.App = {
 
         minutosFoco: Number(dados.minutosFoco) || 0,
 
-        // Mantém as matérias concluídas.
         materiasConcluidas:
           isPlainObject(dados.materiasConcluidas)
             ? dados.materiasConcluidas
             : {},
 
-        // Preserva o cronograma existente.
         cronograma: {
           ...DEFAULT_STATE.cronograma,
           ...(isPlainObject(dados.cronograma)
@@ -208,7 +215,6 @@ window.App = {
             : {}
       };
 
-      // Mantém os dois contadores sincronizados.
       this.state.pomodoros = this.state.pomodoroCiclos;
 
     } catch (erro) {
@@ -232,7 +238,6 @@ window.App = {
     try {
       if (!this.state) return false;
 
-      // Sincronizar contador Pomodoro.
       this.state.pomodoros =
         Number(this.state.pomodoroCiclos) || 0;
 
@@ -365,6 +370,7 @@ window.App = {
       progresso: window.ModuloProgresso,
       concursos: window.ModuloConcursos,
       materias: window.ModuloMaterias,
+      biblioteca: window.ModuloBiblioteca,
       questoes: window.ModuloQuestoes,
       simulados: window.ModuloSimulados,
       cronograma: window.ModuloCronograma,
@@ -434,7 +440,6 @@ window.App = {
 
     this.updateTopbar();
 
-    // Navegação.
     document.querySelectorAll(".nav-btn[data-view]")
       .forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -442,7 +447,6 @@ window.App = {
         });
       });
 
-    // Abrir tela inicial.
     this.switchView("progresso");
 
     console.log(
