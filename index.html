@@ -8,7 +8,7 @@
 
   <meta
     name="description"
-    content="Estudei Concurso — plataforma pessoal de organização e preparação para concursos públicos."
+    content="Estudei Concurso — plataforma de organização e preparação para concursos públicos."
   >
 
   <meta name="theme-color" content="#f7f7fb">
@@ -43,14 +43,12 @@
     <aside class="sidebar">
 
       <div class="brand">
-
         <span class="brand-mark">EC</span>
 
         <div>
           <strong class="brand-name">Estudei Concurso</strong>
           <span class="brand-sub">Seu painel de estudos</span>
         </div>
-
       </div>
 
       <!-- NAVEGAÇÃO -->
@@ -88,6 +86,16 @@
           type="button"
         >
           Matérias
+        </button>
+
+        <button
+          class="nav-btn"
+          data-view="biblioteca"
+          role="tab"
+          aria-selected="false"
+          type="button"
+        >
+          Biblioteca
         </button>
 
         <button
@@ -207,6 +215,12 @@
       ></section>
 
       <section
+        id="view-biblioteca"
+        class="view"
+        hidden
+      ></section>
+
+      <section
         id="view-questoes"
         class="view"
         hidden
@@ -252,34 +266,37 @@
   <!-- CARREGAMENTO DOS MÓDULOS -->
 
   <!-- 1. DADOS DOS CONCURSOS -->
-  <script src="modules/dados-concursos.js?v=2"></script>
+  <script src="modules/dados-concursos.js?v=3"></script>
 
   <!-- 2. DADOS E MÓDULO DE MATÉRIAS -->
   <script src="modules/materias.js?v=1"></script>
 
-  <!-- 3. BANCO DE QUESTÕES -->
+  <!-- 3. BIBLIOTECA DE ESTUDOS -->
+  <script src="modules/biblioteca.js?v=1"></script>
+
+  <!-- 4. BANCO DE QUESTÕES -->
   <script src="modules/banco-questoes.js?v=2"></script>
 
-  <!-- 4. SIMULADOS -->
+  <!-- 5. SIMULADOS -->
   <script src="modules/simulados.js?v=2"></script>
 
-  <!-- 5. CONCURSOS -->
-  <script src="modules/concursos.js?v=6"></script>
+  <!-- 6. CONCURSOS -->
+  <script src="modules/concursos.js?v=7"></script>
 
-  <!-- 6. PROGRESSO -->
+  <!-- 7. PROGRESSO -->
   <script src="modules/progresso.js?v=1"></script>
 
-  <!-- 7. CRONOGRAMA -->
+  <!-- 8. CRONOGRAMA -->
   <script src="modules/cronograma.js?v=2"></script>
 
-  <!-- 8. FLASHCARDS -->
+  <!-- 9. FLASHCARDS -->
   <script src="modules/flashcards.js?v=2"></script>
 
-  <!-- 9. POMODORO -->
+  <!-- 10. POMODORO -->
   <script src="modules/pomodoro.js?v=1"></script>
 
-  <!-- 10. APLICAÇÃO PRINCIPAL -->
-  <script src="app.js?v=4"></script>
+  <!-- 11. APLICAÇÃO PRINCIPAL -->
+  <script src="app.js?v=5"></script>
 
 </body>
 
