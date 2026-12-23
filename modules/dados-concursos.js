@@ -119,7 +119,6 @@ window.CONCURSOS_ALVO = [
     id: "trf3",
     orgao: "TRF3",
     cargo: "Analista Judiciário — Suporte em TI",
-    statusInscricao: "Não inscrita — prazo encerrado",
     banca: "VUNESP",
     janelaProva: "Consultar edital",
     prioridade: "Baixa",
@@ -130,7 +129,7 @@ window.CONCURSOS_ALVO = [
       { disciplina: "Segurança da Informação", peso: 25 },
       { disciplina: "Governança de TI", peso: 25 }
     ],
-    focoAtual: "Concurso mantido apenas para consulta e aproveitamento dos conteúdos de TI.",
+    focoAtual: "Concurso mantido para consulta e aproveitamento dos conteúdos de TI.",
     aulas: [
       {
         id: "trf3-a1",
@@ -154,7 +153,6 @@ window.CONCURSOS_ALVO = [
     id: "trt4",
     orgao: "TRT 4ª Região",
     cargo: "Técnico Judiciário — Área Apoio Especializado — Especialidade Tecnologia da Informação",
-    statusInscricao: "Inscrição deferida",
     banca: "FCC",
     janelaProva: "Acompanhar cronograma oficial",
     prioridade: "Alta",
@@ -195,7 +193,6 @@ window.CONCURSOS_ALVO = [
     id: "saude-fns",
     orgao: "Fundo Nacional de Saúde / Ministério da Saúde",
     cargo: "Analista de Dados e Controle de Qualidade — Código 402",
-    statusInscricao: "Inscrição realizada",
     localProva: "São Paulo/SP",
     banca: "Instituto Avalia",
     janelaProva: "Acompanhar cronograma oficial",
@@ -242,7 +239,6 @@ window.CONCURSOS_ALVO = [
     id: "saude-admin",
     orgao: "Ministério da Saúde — Área Administrativa",
     cargo: "Técnico Administrativo — Código 401",
-    statusInscricao: "Inscrição não confirmada",
     banca: "Instituto Avalia",
     janelaProva: "Acompanhar cronograma oficial",
     prioridade: "Média",
