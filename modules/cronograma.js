@@ -1,4 +1,3 @@
-
 (function () {
   "use strict";
 
@@ -12,117 +11,126 @@
     { id: "dom", label: "Domingo" }
   ];
 
-  // Grade organizada pela proximidade das provas.
+  // Grade principal alinhada ao edital do Ministério da Saúde - Cargo 402.
   const GRADE_BASE = {
     seg: [
       {
         id: "b1",
-        disciplina: "Banco de Dados & SQL",
-        tipo: "SUS — teoria e prática de consultas",
+        disciplina: "Língua Portuguesa",
+        tipo: "Interpretação de texto + questões",
         minutos: 50
       },
       {
         id: "b2",
-        disciplina: "Gestão de Projetos",
-        tipo: "SUS — EAP/WBS, escopo e questões",
+        disciplina: "Raciocínio Lógico",
+        tipo: "Proposições e estruturas lógicas",
         minutos: 40
       }
     ],
-
     ter: [
       {
         id: "b1",
         disciplina: "Direito Administrativo",
-        tipo: "SUS — teoria, legislação e questões",
+        tipo: "Lei 14.133/2021 + questões",
         minutos: 50
       },
       {
         id: "b2",
-        disciplina: "Legislação (LGPD)",
-        tipo: "SUS — aplicação no Poder Público",
+        disciplina: "Língua Portuguesa",
+        tipo: "Gramática e interpretação",
         minutos: 40
       }
     ],
-
     qua: [
       {
         id: "b1",
-        disciplina: "Banco de Dados & SQL",
-        tipo: "SUS — exercícios e revisão",
+        disciplina: "Direito Constitucional",
+        tipo: "Direitos fundamentais e Administração Pública",
         minutos: 50
       },
       {
         id: "b2",
-        disciplina: "Gestão de Projetos",
-        tipo: "SUS — revisão ativa",
+        disciplina: "Raciocínio Lógico",
+        tipo: "Equivalências e problemas lógicos",
         minutos: 40
       }
     ],
-
     qui: [
       {
         id: "b1",
-        disciplina: "Direito Administrativo",
-        tipo: "SUS — lei seca e questões",
+        disciplina: "Legislação do SUS",
+        tipo: "Lei 8.080/1990 e Lei 8.142/1990",
         minutos: 50
       },
       {
         id: "b2",
-        disciplina: "Legislação (LGPD)",
-        tipo: "SUS — princípios e questões",
+        disciplina: "Direito Administrativo",
+        tipo: "Legislação e agentes públicos",
         minutos: 40
       }
     ],
-
     sex: [
       {
         id: "b1",
-        disciplina: "Revisão de Erros",
-        tipo: "SUS — caderno de erros",
-        minutos: 45
+        disciplina: "Legislação do SUS",
+        tipo: "Decreto 7.508/2011 e LC 141/2012",
+        minutos: 50
       },
       {
         id: "b2",
-        disciplina: "Flashcards",
-        tipo: "Revisão espaçada do SUS",
-        minutos: 30
+        disciplina: "Direito Constitucional",
+        tipo: "Revisão dos artigos 196 a 200",
+        minutos: 40
       }
     ],
-
     sab: [
       {
         id: "b1",
         disciplina: "Simulado Cronometrado",
-        tipo: "SUS — simulado do cargo 402",
+        tipo: "Questões das disciplinas do edital",
         minutos: 60
       },
       {
         id: "b2",
-        disciplina: "Revisão de Erros",
-        tipo: "Correção e análise do simulado",
-        minutos: 40
+        disciplina: "Correção de Questões",
+        tipo: "Análise dos erros e revisão",
+        minutos: 30
       }
     ],
-
     dom: [
       {
         id: "b1",
-        disciplina: "Governança de TI",
-        tipo: "Preparação compartilhada — SP Águas e TRT-4",
+        disciplina: "Revisão de Erros",
+        tipo: "Revisão semanal",
         minutos: 40
       },
       {
         id: "b2",
-        disciplina: "Banco de Dados & SQL",
-        tipo: "Questões de revisão — SP Águas e TRT-4",
-        minutos: 40
+        disciplina: "Flashcards",
+        tipo: "Memorização e repetição espaçada",
+        minutos: 30
       }
     ]
   };
 
+  const DISCIPLINAS_COMPLEMENTARES = [
+    "Simulado Cronometrado",
+    "Correção de Questões",
+    "Revisão de Erros",
+    "Flashcards",
+    "Aulas em atraso",
+    "Governança de TI",
+    "Banco de Dados & SQL",
+    "Segurança da Informação",
+    "Gestão de Projetos",
+    "Legislação (LGPD)",
+    "Legislação (Licitações)",
+    "Prática do Cargo 402"
+  ];
+
   const localUi = {
     diaAtivo: "TODOS",
-    novoDisciplina: "Banco de Dados & SQL",
+    novoDisciplina: "Língua Portuguesa",
     novoTipo: "Revisão + questões",
     novoMinutos: 40
   };
@@ -144,24 +152,27 @@
       !safeState.cronogramaConfig ||
       typeof safeState.cronogramaConfig !== "object"
     ) {
-      safeState.cronogramaConfig = {};
+      safeState.cronogramaConfig = {
+        focoPrincipalId: "saude-fns",
+        metaMinutosDia: 90,
+        blocosExtras: {},
+        versaoGrade: 3
+      };
     }
 
     const config = safeState.cronogramaConfig;
 
-    if (!config.blocosExtras ||
-        typeof config.blocosExtras !== "object") {
+    if (
+      !config.blocosExtras ||
+      typeof config.blocosExtras !== "object"
+    ) {
       config.blocosExtras = {};
     }
 
-    // Atualiza o foco padrão uma única vez.
-    if (config.versaoGrade !== 2) {
+    // Atualiza o foco padrão sem apagar blocos personalizados.
+    if (Number(config.versaoGrade || 0) < 3) {
       config.focoPrincipalId = "saude-fns";
-      config.versaoGrade = 2;
-    }
-
-    if (!config.focoPrincipalId) {
-      config.focoPrincipalId = "saude-fns";
+      config.versaoGrade = 3;
     }
 
     if (!config.metaMinutosDia) {
@@ -178,14 +189,9 @@
     return safeState;
   }
 
-  function salvarEstado() {
-    window.App?.saveState?.();
-  }
-
-  function blocosDoDia(state, diaId) {
+  function blocosDoDia(safeState, diaId) {
     const base = GRADE_BASE[diaId] || [];
-    const extras =
-      state.cronogramaConfig.blocosExtras[diaId] || [];
+    const extras = safeState.cronogramaConfig.blocosExtras[diaId] || [];
 
     return [...base, ...extras];
   }
@@ -205,54 +211,45 @@
       .map((questao) => questao.disciplina)
       .filter(Boolean);
 
-    const disciplinasBase = Object.values(GRADE_BASE)
-      .flat()
-      .map((bloco) => bloco.disciplina);
-
     return [
       ...new Set([
-        ...disciplinasBase,
+        ...Object.values(GRADE_BASE)
+          .flat()
+          .map((bloco) => bloco.disciplina),
         ...disciplinasBanco,
-        "Revisão de Erros",
-        "Simulado Cronometrado",
-        "Flashcards",
-        "Aulas em atraso"
+        ...DISCIPLINAS_COMPLEMENTARES
       ])
-    ];
+    ].sort((a, b) => a.localeCompare(b, "pt-BR"));
   }
 
-  function calcularResumo(state) {
+  function calcularResumo(safeState) {
     let totalBlocos = 0;
     let concluidosBlocos = 0;
     let minutosPlanejados = 0;
     let minutosConcluidos = 0;
 
     DIAS_SEMANA.forEach((dia) => {
-      blocosDoDia(state, dia.id).forEach((bloco) => {
-        totalBlocos++;
-
-        const minutos = Number(bloco.minutos) || 0;
-        minutosPlanejados += minutos;
+      blocosDoDia(safeState, dia.id).forEach((bloco) => {
+        totalBlocos += 1;
+        minutosPlanejados += Number(bloco.minutos) || 0;
 
         const chave = `${dia.id}:${bloco.id}`;
 
-        if (state.cronogramaConcluido[chave]) {
-          concluidosBlocos++;
-          minutosConcluidos += minutos;
+        if (safeState.cronogramaConcluido[chave]) {
+          concluidosBlocos += 1;
+          minutosConcluidos += Number(bloco.minutos) || 0;
         }
       });
     });
-
-    const percentual = totalBlocos
-      ? Math.round((concluidosBlocos / totalBlocos) * 100)
-      : 0;
 
     return {
       totalBlocos,
       concluidosBlocos,
       minutosPlanejados,
       minutosConcluidos,
-      percentual
+      pctSemana: totalBlocos
+        ? Math.round((concluidosBlocos / totalBlocos) * 100)
+        : 0
     };
   }
 
@@ -261,22 +258,15 @@
 
     const safeState = garantirEstado(state);
     const concursos = obterConcursos();
-    const disciplinas = obterDisciplinas();
+    const opcoesDisciplina = obterDisciplinas();
 
-    const focoAtual = concursos.find(
-      (concurso) =>
-        concurso.id === safeState.cronogramaConfig.focoPrincipalId
-    ) || concursos[0] || null;
-
-    if (
-      focoAtual &&
-      !concursos.some(
+    const focoAtual =
+      concursos.find(
         (concurso) =>
           concurso.id === safeState.cronogramaConfig.focoPrincipalId
-      )
-    ) {
-      safeState.cronogramaConfig.focoPrincipalId = focoAtual.id;
-    }
+      ) ||
+      concursos[0] ||
+      null;
 
     const resumo = calcularResumo(safeState);
 
@@ -287,38 +277,24 @@
         );
 
     container.innerHTML = `
-      <section class="card" style="margin-bottom:16px;">
-        <h2>Plano de estudos por data de prova</h2>
-
-        <p class="muted">
-          A prioridade inicial é o Ministério da Saúde,
-          cargo 402, com prova prevista para 17/01/2027.
-          Depois, o planejamento contempla SP Águas,
-          TRT-4 e CETESB.
-        </p>
-      </section>
-
       <div class="grid-kpi" style="margin-bottom:16px;">
 
         <div class="card card-pastel-mint">
           <div class="kpi-label">Progresso semanal</div>
-
           <div class="kpi-value">
             ${resumo.concluidosBlocos}/${resumo.totalBlocos}
-            (${resumo.percentual}%)
+            (${resumo.pctSemana}%)
           </div>
-
           <div class="progress-track">
             <div
               class="progress-fill"
-              style="width:${resumo.percentual}%"
+              style="width:${resumo.pctSemana}%"
             ></div>
           </div>
         </div>
 
         <div class="card card-pastel-sky">
           <div class="kpi-label">Tempo concluído</div>
-
           <div class="kpi-value">
             ${resumo.minutosConcluidos} /
             ${resumo.minutosPlanejados} min
@@ -327,11 +303,11 @@
 
         <div class="card card-pastel-peach">
           <div class="kpi-label">Concurso em foco</div>
-
-          <div class="kpi-value" style="font-size:1.1rem;">
-            ${focoAtual
-              ? escaparHTML(focoAtual.orgao)
-              : "Geral"}
+          <div
+            class="kpi-value"
+            style="font-size:1.1rem;"
+          >
+            ${escaparHTML(focoAtual ? focoAtual.orgao : "Geral")}
           </div>
         </div>
 
@@ -367,23 +343,20 @@
             </label>
 
             <select id="cron-foco">
-              ${
-                concursos.length
-                  ? concursos.map((concurso) => `
-                    <option
-                      value="${escaparHTML(concurso.id)}"
-                      ${
-                        focoAtual &&
-                        concurso.id === focoAtual.id
-                          ? "selected"
-                          : ""
-                      }
-                    >
-                      ${escaparHTML(concurso.orgao)}
-                    </option>
-                  `).join("")
-                  : `<option value="">Nenhum concurso cadastrado</option>`
-              }
+              ${concursos.map((concurso) => `
+                <option
+                  value="${escaparHTML(concurso.id)}"
+                  ${
+                    concurso.id ===
+                    safeState.cronogramaConfig.focoPrincipalId
+                      ? "selected"
+                      : ""
+                  }
+                >
+                  ${escaparHTML(concurso.orgao)}
+                  (${escaparHTML(concurso.janelaProva || "A confirmar")})
+                </option>
+              `).join("")}
             </select>
 
             <select
@@ -421,7 +394,7 @@
 
         <div
           class="toolbar"
-          style="margin-top:12px;flex-wrap:wrap;"
+          style="margin-top:10px;flex-wrap:wrap;"
         >
 
           <select
@@ -439,7 +412,7 @@
             id="cron-add-disc"
             aria-label="Disciplina do bloco"
           >
-            ${disciplinas.map((disciplina) => `
+            ${opcoesDisciplina.map((disciplina) => `
               <option
                 value="${escaparHTML(disciplina)}"
                 ${
@@ -458,7 +431,6 @@
             type="text"
             value="${escaparHTML(localUi.novoTipo)}"
             placeholder="Tipo de estudo"
-            maxlength="100"
             style="min-width:170px;"
           />
 
@@ -469,7 +441,6 @@
             max="180"
             step="5"
             value="${localUi.novoMinutos}"
-            aria-label="Duração em minutos"
             style="width:90px;"
           />
 
@@ -482,6 +453,16 @@
           </button>
 
         </div>
+
+        <p
+          class="muted"
+          style="font-size:0.84rem;margin:10px 0 0;"
+        >
+          A grade principal está organizada pelas disciplinas do edital
+          do Cargo 402. Use os blocos personalizados para acrescentar
+          conteúdos de outros concursos.
+        </p>
+
       </article>
 
       <div
@@ -503,12 +484,6 @@
               ]
           ).length;
 
-          const minutosDia = blocos.reduce(
-            (total, bloco) =>
-              total + (Number(bloco.minutos) || 0),
-            0
-          );
-
           return `
             <article class="card">
 
@@ -521,119 +496,102 @@
                   margin-bottom:10px;
                 "
               >
-
-                <div>
-                  <h2 style="margin:0;font-size:1.05rem;">
-                    ${dia.label}
-                  </h2>
-
-                  <span class="muted" style="font-size:0.82rem;">
-                    ${minutosDia} minutos planejados
-                  </span>
-                </div>
+                <h2 style="margin:0;font-size:1.05rem;">
+                  ${dia.label}
+                </h2>
 
                 <span class="pill pill-lavender">
                   ${feitosDia}/${blocos.length}
                 </span>
-
               </div>
 
               <div style="display:grid;gap:8px;">
 
-                ${
-                  blocos.length
-                    ? blocos.map((bloco) => {
-                      const chave = `${dia.id}:${bloco.id}`;
-                      const checked = Boolean(
-                        safeState.cronogramaConcluido[chave]
-                      );
+                ${blocos.map((bloco) => {
+                  const chave = `${dia.id}:${bloco.id}`;
+                  const checked = Boolean(
+                    safeState.cronogramaConcluido[chave]
+                  );
 
-                      const ehExtra = String(
-                        bloco.id
-                      ).startsWith("extra-");
+                  const ehExtra = String(bloco.id).startsWith("extra-");
 
-                      return `
-                        <div
+                  return `
+                    <div
+                      style="
+                        display:flex;
+                        justify-content:space-between;
+                        align-items:flex-start;
+                        gap:8px;
+                        padding:8px 10px;
+                        border:1px solid var(--border-soft);
+                        border-radius:var(--radius-sm);
+                        background:var(--bg-canvas);
+                      "
+                    >
+
+                      <label
+                        style="
+                          display:flex;
+                          align-items:flex-start;
+                          gap:8px;
+                          cursor:pointer;
+                          flex:1;
+                        "
+                      >
+
+                        <input
+                          type="checkbox"
+                          data-cron-chave="${escaparHTML(chave)}"
+                          ${checked ? "checked" : ""}
+                          style="margin-top:3px;"
+                        />
+
+                        <span
                           style="
-                            display:flex;
-                            justify-content:space-between;
-                            align-items:flex-start;
-                            gap:8px;
-                            padding:8px 10px;
-                            border:1px solid var(--border-soft);
-                            border-radius:var(--radius-sm);
-                            background:var(--bg-canvas);
+                            ${
+                              checked
+                                ? "text-decoration:line-through;opacity:0.65;"
+                                : ""
+                            }
                           "
                         >
 
-                          <label
-                            style="
-                              display:flex;
-                              align-items:flex-start;
-                              gap:8px;
-                              cursor:pointer;
-                              flex:1;
-                            "
+                          <strong>
+                            ${escaparHTML(bloco.disciplina)}
+                          </strong>
+
+                          <div
+                            class="muted"
+                            style="font-size:0.84rem;"
                           >
+                            ${escaparHTML(bloco.tipo)}
+                            · ${Number(bloco.minutos) || 0} min
+                          </div>
 
-                            <input
-                              type="checkbox"
-                              data-cron-dia="${dia.id}"
-                              data-cron-id="${escaparHTML(bloco.id)}"
-                              ${checked ? "checked" : ""}
-                              style="margin-top:3px;"
-                            />
+                        </span>
 
-                            <span
-                              style="${
-                                checked
-                                  ? "text-decoration:line-through;opacity:0.65;"
-                                  : ""
-                              }"
+                      </label>
+
+                      ${
+                        ehExtra
+                          ? `
+                            <button
+                              class="btn btn-ghost btn-sm"
+                              data-rem-dia="${dia.id}"
+                              data-rem-id="${escaparHTML(bloco.id)}"
+                              type="button"
+                              title="Remover bloco"
+                              aria-label="Remover bloco"
                             >
+                              ×
+                            </button>
+                          `
+                          : ""
+                      }
 
-                              <strong>
-                                ${escaparHTML(bloco.disciplina)}
-                              </strong>
-
-                              <div
-                                class="muted"
-                                style="font-size:0.84rem;"
-                              >
-                                ${escaparHTML(bloco.tipo)}
-                                · ${Number(bloco.minutos) || 0} min
-                              </div>
-
-                            </span>
-
-                          </label>
-
-                          ${
-                            ehExtra
-                              ? `
-                                <button
-                                  class="btn btn-ghost btn-sm"
-                                  data-rem-dia="${dia.id}"
-                                  data-rem-id="${escaparHTML(bloco.id)}"
-                                  type="button"
-                                  title="Remover bloco"
-                                  aria-label="Remover bloco"
-                                >
-                                  ×
-                                </button>
-                              `
-                              : ""
-                          }
-
-                        </div>
-                      `;
-                    }).join("")
-                    : `
-                      <p class="muted">
-                        Nenhum bloco de estudo neste dia.
-                      </p>
-                    `
-                }
+                    </div>
+                  `;
+                }).join("")}
 
               </div>
 
@@ -649,7 +607,7 @@
         safeState.cronogramaConfig.focoPrincipalId =
           evento.target.value;
 
-        salvarEstado();
+        window.App?.saveState?.();
         render(container, safeState);
       });
 
@@ -661,15 +619,9 @@
 
     container.querySelector("#cron-reset-checks")
       ?.addEventListener("click", () => {
-        const confirmar = window.confirm(
-          "Deseja limpar todas as marcações de conclusão da semana?"
-        );
-
-        if (!confirmar) return;
-
         safeState.cronogramaConcluido = {};
 
-        salvarEstado();
+        window.App?.saveState?.();
         render(container, safeState);
       });
 
@@ -679,31 +631,22 @@
           container.querySelector("#cron-add-dia")?.value || "seg";
 
         const disciplina =
-          container.querySelector("#cron-add-disc")?.value || "Revisão";
+          container.querySelector("#cron-add-disc")?.value ||
+          "Revisão de Erros";
 
         const tipo = (
-          container.querySelector("#cron-add-tipo")?.value || ""
+          container.querySelector("#cron-add-tipo")?.value ||
+          "Estudo dirigido"
         ).trim();
 
-        const minutos = Number(
+        const minutosInformados = Number(
           container.querySelector("#cron-add-min")?.value
         );
 
-        if (!tipo) {
-          window.alert("Informe o tipo de estudo.");
-          return;
-        }
-
-        if (
-          !Number.isFinite(minutos) ||
-          minutos < 10 ||
-          minutos > 180
-        ) {
-          window.alert(
-            "Informe uma duração entre 10 e 180 minutos."
-          );
-          return;
-        }
+        const minutos = Math.min(
+          180,
+          Math.max(10, minutosInformados || 30)
+        );
 
         localUi.novoDisciplina = disciplina;
         localUi.novoTipo = tipo;
@@ -718,27 +661,24 @@
         }
 
         safeState.cronogramaConfig.blocosExtras[diaId].push({
-          id: `extra-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+          id: `extra-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
           disciplina,
           tipo,
           minutos
         });
 
-        salvarEstado();
+        window.App?.saveState?.();
         render(container, safeState);
       });
 
-    container.querySelectorAll("[data-cron-id]")
+    container.querySelectorAll("[data-cron-chave]")
       .forEach((checkbox) => {
         checkbox.addEventListener("change", () => {
-          const diaId = checkbox.dataset.cronDia;
-          const blocoId = checkbox.dataset.cronId;
-          const chave = `${diaId}:${blocoId}`;
+          safeState.cronogramaConcluido[
+            checkbox.dataset.cronChave
+          ] = checkbox.checked;
 
-          safeState.cronogramaConcluido[chave] =
-            checkbox.checked;
-
-          salvarEstado();
+          window.App?.saveState?.();
           render(container, safeState);
         });
       });
@@ -759,7 +699,7 @@
             `${diaId}:${blocoId}`
           ];
 
-          salvarEstado();
+          window.App?.saveState?.();
           render(container, safeState);
         });
       });
@@ -770,5 +710,4 @@
   };
 
   window.renderCronograma = render;
-
 })();
