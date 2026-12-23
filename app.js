@@ -3,6 +3,14 @@
 
   const STORAGE_KEY = "estudei_concurso_state_v1";
 
+  const CONCURSOS_PERMITIDOS = new Set([
+    "saude-fns",
+    "sp-aguas",
+    "trt4",
+    "cetesb",
+    "trf3"
+  ]);
+
   const ABAS = [
     { id: "dashboard", label: "Painel" },
     { id: "concursos", label: "Concursos" },
@@ -19,6 +27,7 @@
       abaAtiva: "dashboard",
       respostas: {},
       respostasBanco: {},
+      filtroQuestoesConcurso: null,
       cronogramaConfig: {
         focoPrincipalId: "saude-fns",
         metaMinutosDia: 90,
@@ -46,9 +55,19 @@
       const parsed = JSON.parse(bruto);
       if (!parsed || typeof parsed !== "object") return padrao;
 
+      const focoSalvo = parsed.cronogramaConfig?.focoPrincipalId;
+      const focoValido = CONCURSOS_PERMITIDOS.has(focoSalvo)
+        ? focoSalvo
+        : "saude-fns";
+
+      const filtroValido = CONCURSOS_PERMITIDOS.has(parsed.filtroQuestoesConcurso)
+        ? parsed.filtroQuestoesConcurso
+        : null;
+
       return {
         ...padrao,
         ...parsed,
+        filtroQuestoesConcurso: filtroValido,
         respostas: {
           ...(parsed.respostas || {})
         },
@@ -59,6 +78,7 @@
         cronogramaConfig: {
           ...padrao.cronogramaConfig,
           ...(parsed.cronogramaConfig || {}),
+          focoPrincipalId: focoValido,
           blocosExtras:
             parsed.cronogramaConfig?.blocosExtras &&
             typeof parsed.cronogramaConfig.blocosExtras === "object"
@@ -114,7 +134,8 @@
   }
 
   function obterConcursos() {
-    return Array.isArray(window.CONCURSOS_ALVO) ? window.CONCURSOS_ALVO : [];
+    const lista = Array.isArray(window.CONCURSOS_ALVO) ? window.CONCURSOS_ALVO : [];
+    return lista.filter((c) => c && CONCURSOS_PERMITIDOS.has(c.id));
   }
 
   function obterBancoQuestoes() {
@@ -374,6 +395,14 @@
     saveState();
     renderApp();
   }
+
+  window.addEventListener("estudei:filtrar-questoes", (evento) => {
+    const concursoId = evento?.detail?.concursoId;
+    if (concursoId && CONCURSOS_PERMITIDOS.has(concursoId)) {
+      state.filtroQuestoesConcurso = concursoId;
+      saveState();
+    }
+  });
 
   window.App = {
     state,
