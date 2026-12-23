@@ -208,20 +208,6 @@
               <strong>Cargo:</strong>
               ${esc(concurso.cargo || "A confirmar")}
             </p>
-
-            ${concurso.inscricao ? `
-              <p class="muted">
-                <strong>Inscrição:</strong>
-                ${esc(concurso.inscricao)}
-              </p>
-            ` : ""}
-
-            ${concurso.statusInscricao ? `
-              <p class="muted">
-                <strong>Status:</strong>
-                ${esc(concurso.statusInscricao)}
-              </p>
-            ` : ""}
           </div>
 
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
