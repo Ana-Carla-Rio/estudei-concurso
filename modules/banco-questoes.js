@@ -1,4 +1,6 @@
 (function () {
+  "use strict";
+
   const banco = [
     {
       id: "q1", disciplina: "Direito Constitucional", banca: "FGV", ano: 2025,
@@ -861,6 +863,209 @@
       ],
       correta: 2,
       comentario: "O RPPS é o regime previdenciário dos titulares de cargos efetivos de cada ente federativo."
+    },
+    {
+      id: "fns402-01", disciplina: "Língua Portuguesa", banca: "Autoral",
+      enunciado: "Assinale a frase correta quanto à concordância verbal.",
+      opcoes: ["Houveram falhas no envio.", "Fazem-se necessárias novas análises.", "Fazem dois anos que o convênio terminou.", "Existe pendências no relatório."],
+      correta: 1,
+      comentario: "O verbo concorda com \"novas análises\". \"Haver\" (existir) e \"fazer\" (tempo) são impessoais."
+    },
+    {
+      id: "fns402-02", disciplina: "Língua Portuguesa", banca: "Autoral",
+      enunciado: "Assinale a frase em que o sinal de crase está correto.",
+      opcoes: ["O prazo começa à partir de hoje.", "A equipe passou à analisar os dados.", "O ofício foi enviado à coordenação.", "Entregou o relatório à ele."],
+      correta: 2,
+      comentario: "Há preposição \"a\" mais artigo \"a\" antes de \"coordenação\"."
+    },
+    {
+      id: "fns402-03", disciplina: "Língua Portuguesa", banca: "Autoral",
+      enunciado: "Em \"Os dados estavam completos; contudo, apresentavam inconsistências\", o termo \"contudo\" expressa:",
+      opcoes: ["causa", "conclusão", "condição", "oposição"],
+      correta: 3,
+      comentario: "\"Contudo\" é conjunção adversativa."
+    },
+    {
+      id: "fns402-04", disciplina: "Língua Portuguesa", banca: "Autoral",
+      enunciado: "Assinale a frase pontuada corretamente.",
+      opcoes: ["Após a análise, o técnico emitiu o parecer.", "O técnico, emitiu o parecer.", "O técnico emitiu, o parecer.", "Após a análise o técnico, emitiu o parecer."],
+      correta: 0,
+      comentario: "O adjunto adverbial deslocado é isolado por vírgula; não se separa sujeito de verbo."
+    },
+    {
+      id: "fns402-05", disciplina: "Raciocínio Lógico", banca: "Autoral",
+      enunciado: "A negação de \"Todos os relatórios foram entregues\" é:",
+      opcoes: ["Nenhum relatório foi entregue.", "Pelo menos um relatório não foi entregue.", "Todos os relatórios não foram entregues.", "Pelo menos um relatório foi entregue."],
+      correta: 1,
+      comentario: "Nega-se \"todos\" com \"pelo menos um não\"."
+    },
+    {
+      id: "fns402-06", disciplina: "Raciocínio Lógico", banca: "Autoral",
+      enunciado: "\"Se o dado é válido, então é registrado\" equivale logicamente a:",
+      opcoes: ["Se o dado é registrado, então é válido.", "Se o dado não é válido, então não é registrado.", "Se o dado não é registrado, então não é válido.", "O dado é válido e não é registrado."],
+      correta: 2,
+      comentario: "Contrapositiva: p → q equivale a ¬q → ¬p."
+    },
+    {
+      id: "fns402-07", disciplina: "Raciocínio Lógico", banca: "Autoral",
+      enunciado: "De 80 instrumentos, 25% têm pendências. Regularizadas 40% delas, quantos instrumentos continuam pendentes?",
+      opcoes: ["8", "20", "32", "12"],
+      correta: 3,
+      comentario: "25% de 80 = 20; 40% de 20 = 8; restam 12."
+    },
+    {
+      id: "fns402-08", disciplina: "Raciocínio Lógico", banca: "Autoral",
+      enunciado: "Qual é o próximo número da sequência 3, 6, 11, 18, 27?",
+      opcoes: ["38", "36", "37", "40"],
+      correta: 0,
+      comentario: "As diferenças são 3, 5, 7, 9 e depois 11."
+    },
+    {
+      id: "fns402-09", disciplina: "Direito Administrativo", banca: "Autoral",
+      enunciado: "A anulação de um ato administrativo decorre de:",
+      opcoes: ["conveniência", "ilegalidade", "oportunidade", "mera mudança de gestor"],
+      correta: 1,
+      comentario: "Anula-se o ato ilegal; revoga-se o ato válido por conveniência ou oportunidade."
+    },
+    {
+      id: "fns402-10", disciplina: "Direito Administrativo", banca: "Autoral",
+      enunciado: "Segundo a Lei nº 9.784/1999, o direito de a Administração anular atos com efeitos favoráveis ao destinatário decai, salvo má-fé, em:",
+      opcoes: ["2 anos", "10 anos", "5 anos", "3 anos"],
+      correta: 2,
+      comentario: "Art. 54 da Lei nº 9.784/1999."
+    },
+    {
+      id: "fns402-11", disciplina: "Direito Administrativo", banca: "Autoral",
+      enunciado: "A tomada de contas especial tem como finalidade:",
+      opcoes: ["substituir o processo penal", "aprovar o orçamento anual", "selecionar fornecedores", "apurar responsabilidade por dano ao erário e obter ressarcimento"],
+      correta: 3,
+      comentario: "Ela apura fatos, identifica responsáveis, quantifica o dano e busca o ressarcimento."
+    },
+    {
+      id: "fns402-12", disciplina: "Direito Administrativo", banca: "Autoral",
+      enunciado: "O atributo que faz presumir que o ato administrativo foi praticado conforme a lei, até prova em contrário, é a:",
+      opcoes: ["presunção de legitimidade", "autoexecutoriedade", "tipicidade", "discricionariedade"],
+      correta: 0,
+      comentario: "A presunção é relativa e admite prova em contrário."
+    },
+    {
+      id: "fns402-13", disciplina: "Direito Constitucional", banca: "Autoral",
+      enunciado: "São princípios expressos no caput do art. 37 da Constituição:",
+      opcoes: ["legalidade, razoabilidade, motivação e eficiência", "legalidade, impessoalidade, moralidade, publicidade e eficiência", "universalidade, equidade e integralidade", "anualidade, unidade e exclusividade"],
+      correta: 1,
+      comentario: "É o conjunto conhecido como LIMPE."
+    },
+    {
+      id: "fns402-14", disciplina: "Direito Constitucional", banca: "Autoral",
+      enunciado: "São diretrizes do SUS previstas no art. 198 da Constituição:",
+      opcoes: ["centralização, contribuição prévia e hierarquia militar", "seletividade, filiação obrigatória e gestão privada", "descentralização, atendimento integral e participação da comunidade", "descentralização, cobrança direta e atendimento curativo"],
+      correta: 2,
+      comentario: "Art. 198, incisos I a III."
+    },
+    {
+      id: "fns402-15", disciplina: "Direito Constitucional", banca: "Autoral",
+      enunciado: "Sobre a assistência à saúde e a iniciativa privada, a Constituição estabelece que ela:",
+      opcoes: ["é proibida", "substitui o SUS nos municípios", "só pode ser exercida por entidades públicas", "é livre e pode participar do SUS de forma complementar"],
+      correta: 3,
+      comentario: "Art. 199, caput e § 1º."
+    },
+    {
+      id: "fns402-16", disciplina: "Direito Constitucional", banca: "Autoral",
+      enunciado: "Quem usa recursos públicos, segundo o art. 70, parágrafo único, da Constituição:",
+      opcoes: ["deve prestar contas, seja pessoa física ou jurídica, pública ou privada", "só presta contas se for servidor", "só presta contas se for órgão público", "é dispensado quando há convênio"],
+      correta: 0,
+      comentario: "O dever alcança quem utilize, arrecade, guarde ou administre recursos públicos."
+    },
+    {
+      id: "fns402-17", disciplina: "Legislação do SUS", banca: "Autoral",
+      enunciado: "Pela Lei nº 8.080/1990, o acesso aos serviços de saúde em todos os níveis de assistência corresponde ao princípio da:",
+      opcoes: ["regionalização", "universalidade", "autonomia", "descentralização"],
+      correta: 1,
+      comentario: "Art. 7º, inciso I."
+    },
+    {
+      id: "fns402-18", disciplina: "Legislação do SUS", banca: "Autoral",
+      enunciado: "Pela Lei nº 8.142/1990, o Conselho de Saúde tem caráter:",
+      opcoes: ["temporário e consultivo", "permanente e apenas consultivo", "permanente e deliberativo", "temporário e judicial"],
+      correta: 2,
+      comentario: "Art. 1º, § 2º."
+    },
+    {
+      id: "fns402-19", disciplina: "Legislação do SUS", banca: "Autoral",
+      enunciado: "Segundo a Lei nº 8.142/1990, a Conferência de Saúde se reúne ordinariamente a cada:",
+      opcoes: ["um ano", "dois anos", "cinco anos", "quatro anos"],
+      correta: 3,
+      comentario: "Art. 1º, § 1º."
+    },
+    {
+      id: "fns402-20", disciplina: "Legislação do SUS", banca: "Autoral",
+      enunciado: "Segundo o Decreto nº 7.508/2011, é Porta de Entrada do SUS:",
+      opcoes: ["a atenção psicossocial", "a assistência farmacêutica", "o transplante", "a internação eletiva"],
+      correta: 0,
+      comentario: "Art. 9º: atenção primária, urgência e emergência, atenção psicossocial e serviços especiais de acesso aberto."
+    },
+    {
+      id: "fns402-21", disciplina: "Legislação do SUS", banca: "Autoral",
+      enunciado: "O Decreto nº 1.232/1994 dispõe sobre:",
+      opcoes: ["a criação da Anvisa", "o repasse regular e automático do Fundo Nacional de Saúde aos fundos estaduais, municipais e do DF", "o regime dos servidores federais", "as licitações da saúde"],
+      correta: 1,
+      comentario: "É o objeto do decreto."
+    },
+    {
+      id: "fns402-22", disciplina: "Legislação do SUS", banca: "Autoral",
+      enunciado: "Pela LC nº 141/2012, os percentuais mínimos de aplicação em saúde de Estados e Municípios são, respectivamente:",
+      opcoes: ["15% e 12%", "10% e 15%", "12% e 15%", "12% e 25%"],
+      correta: 2,
+      comentario: "Arts. 6º e 7º, sobre as bases de cálculo definidas na lei."
+    },
+    {
+      id: "fns402-23", disciplina: "Legislação do SUS", banca: "Autoral",
+      enunciado: "Pela LC nº 141/2012, NÃO é despesa com ações e serviços públicos de saúde:",
+      opcoes: ["a vigilância epidemiológica", "a atenção integral à saúde", "a produção de imunobiológicos pelo SUS", "o pagamento de aposentadorias e pensões"],
+      correta: 3,
+      comentario: "Art. 4º, inciso I."
+    },
+    {
+      id: "fns402-24", disciplina: "Prática do Cargo 402", banca: "Autoral",
+      enunciado: "Um instrumento previa R$ 500 mil e executou R$ 350 mil. A taxa de execução financeira é:",
+      opcoes: ["70%", "35%", "143%", "30%"],
+      correta: 0,
+      comentario: "350 ÷ 500 = 0,70. O número sozinho não mostra o cumprimento das metas físicas."
+    },
+    {
+      id: "fns402-25", disciplina: "Prática do Cargo 402", banca: "Autoral",
+      enunciado: "O mesmo repasse aparece duas vezes na base. O problema de qualidade é de:",
+      opcoes: ["atualidade", "unicidade", "completude", "acessibilidade"],
+      correta: 1,
+      comentario: "Unicidade exige um registro para cada ocorrência."
+    },
+    {
+      id: "fns402-26", disciplina: "Prática do Cargo 402", banca: "Autoral",
+      enunciado: "Uma meta executou 90% do recurso e entregou 40% do previsto. A análise mais adequada é:",
+      opcoes: ["aprovar, pois o recurso foi usado", "rejeitar as contas de imediato", "investigar a diferença entre execução financeira e física", "excluir o indicador"],
+      correta: 2,
+      comentario: "A divergência é um alerta que pede verificação antes de qualquer conclusão."
+    },
+    {
+      id: "fns402-27", disciplina: "Prática do Cargo 402", banca: "Autoral",
+      enunciado: "Qual descrição torna um indicador de monitoramento verificável?",
+      opcoes: ["apenas um nome curto", "opinião do gestor ao fim do ano", "somente o valor repassado", "fórmula, fonte, periodicidade, meta e responsável"],
+      correta: 3,
+      comentario: "Esses elementos permitem repetir e conferir a medição."
+    },
+    {
+      id: "fns402-28", disciplina: "Prática do Cargo 402", banca: "Autoral",
+      enunciado: "Há instrumentos sem a data de prestação de contas na base. A primeira medida adequada é:",
+      opcoes: ["registrar a lacuna e conferi-la na fonte oficial", "preencher com a data de hoje", "apagar os registros", "considerar as contas aprovadas"],
+      correta: 0,
+      comentario: "Não se inventa nem se descarta dado sem verificação."
+    },
+    {
+      id: "fns402-29", disciplina: "Prática do Cargo 402", banca: "Autoral",
+      enunciado: "Um relatório qualitativo de prestações de contas deve, além de contar processos:",
+      opcoes: ["omitir as devoluções", "explicar as causas das pendências e seus efeitos", "listar só os casos aprovados", "trocar evidências por impressões"],
+      correta: 1,
+      comentario: "A análise qualitativa interpreta os números com base em evidências."
     }
   ];
 
@@ -895,47 +1100,14 @@
     })[caractere]);
   }
 
-  const concursosPadrao = [
-    {
-      id: "sp-aguas",
-      orgao: "SP Águas",
-      cargo: "Área Administrativa / Operacional",
-      janelaProva: "31/01/2027 (janela de atenção)",
-      prioridade: "Alta",
-      pesos: [
-        { disciplina: "Direito Administrativo", peso: 30 },
-        { disciplina: "Legislação (LGPD & Licitações)", peso: 25 },
-        { disciplina: "Raciocínio Lógico", peso: 20 },
-        { disciplina: "Governança de TI & Controles", peso: 25 }
-      ]
-    },
-    {
-      id: "cetesb",
-      orgao: "CETESB",
-      cargo: "Analista de TI / Técnico Administrativo",
-      janelaProva: "Acompanhar publicação",
-      prioridade: "Alta",
-      pesos: [
-        { disciplina: "Governança de TI", peso: 30 },
-        { disciplina: "Banco de Dados & SQL", peso: 25 },
-        { disciplina: "Segurança da Informação", peso: 25 },
-        { disciplina: "Direito Constitucional", peso: 20 }
-      ]
-    },
-    {
-      id: "saude-fns",
-      orgao: "Fundo Nacional de Saúde / Ministério da Saúde",
-      cargo: "PSS 001/2026 (Dados e Gestão)",
-      janelaProva: "Acompanhar cronograma oficial",
-      prioridade: "Média-Alta",
-      pesos: [
-        { disciplina: "Banco de Dados & SQL", peso: 30 },
-        { disciplina: "Gestão de Projetos", peso: 25 },
-        { disciplina: "Direito Administrativo", peso: 25 },
-        { disciplina: "Legislação (LGPD)", peso: 20 }
-      ]
-    }
-  ];
+  // Os IDs precisam ser iguais aos de dados-concursos.js
+  const CONCURSOS_PERMITIDOS = new Set([
+    "saude-fns",
+    "sp-aguas",
+    "trt4",
+    "cetesb",
+    "trf3"
+  ]);
 
   const DISCIPLINA_MAP = {
     "Legislação (LGPD & Licitações)": [
@@ -970,18 +1142,19 @@
     return DISCIPLINA_MAP[nomePeso] || [nomePeso];
   }
 
-  function encontrarPesoParaQuestao(concursoAtivo, disciplinaQuestao) {
-    if (!concursoAtivo || !Array.isArray(concursoAtivo.pesos)) {
-      return null;
-    }
-
-    for (const item of concursoAtivo.pesos) {
-      const equivalentes = resolverDisciplinasDoPeso(item.disciplina);
-      if (equivalentes.includes(disciplinaQuestao)) return item;
-    }
-
-    return null;
-  }
+  // Disciplinas por concurso definidas aqui. "Prática do Cargo 402" é um agrupamento
+  // de estudo baseado nas atribuições, não uma disciplina do edital.
+  const DISCIPLINAS_FIXAS = {
+    "saude-fns": [
+      "Língua Portuguesa",
+      "Raciocínio Lógico",
+      "Direito Administrativo",
+      "Legislação (Direito Administrativo)",
+      "Direito Constitucional",
+      "Legislação do SUS",
+      "Prática do Cargo 402"
+    ]
+  };
 
   function normalizarResposta(salva, questao) {
     if (salva === undefined || salva === null) return null;
@@ -1020,25 +1193,28 @@
       safeState.respostasBanco = {};
     }
 
-    const concursos =
-      Array.isArray(window.CONCURSOS_ALVO) &&
-      window.CONCURSOS_ALVO.length
-        ? window.CONCURSOS_ALVO
-        : concursosPadrao;
+    const concursos = (Array.isArray(window.CONCURSOS_ALVO) ? window.CONCURSOS_ALVO : [])
+      .filter((c) => c && CONCURSOS_PERMITIDOS.has(c.id));
 
     const concursoAtivo = concursos.find(
       (c) => c.id === stateLocal.concursoFiltro
     ) || null;
 
-    const disciplinasPermitidas = concursoAtivo
-      ? [
-          ...new Set(
-            (concursoAtivo.pesos || []).flatMap(
+    const existentes = [...new Set(banco.map((q) => q.disciplina))];
+
+    const doConcurso = concursoAtivo
+      ? DISCIPLINAS_FIXAS[concursoAtivo.id] ||
+        (concursoAtivo.disciplinas?.length
+          ? concursoAtivo.disciplinas
+          : (concursoAtivo.pesos || []).flatMap(
               (p) => resolverDisciplinasDoPeso(p.disciplina)
-            )
-          )
-        ]
-      : [...new Set(banco.map((q) => q.disciplina))];
+            ))
+      : existentes;
+
+    // Só aparecem disciplinas que têm questões no banco
+    const disciplinasPermitidas = existentes.filter(
+      (d) => doConcurso.includes(d)
+    );
 
     const disciplinas = ["TODAS", ...disciplinasPermitidas];
 
@@ -1070,9 +1246,9 @@
 
     const salva = q ? normalizarResposta(rawSalva, q) : null;
 
-    const pesoInfo = q
-      ? encontrarPesoParaQuestao(concursoAtivo, q.disciplina)
-      : null;
+    const rotuloBanca = q
+      ? (q.ano ? `${q.banca} · ${q.ano}` : q.banca)
+      : "";
 
     container.innerHTML = `
       <div class="toolbar">
@@ -1112,12 +1288,7 @@
         <article class="card">
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
             <span class="pill pill-lavender">${esc(q.disciplina)}</span>
-            <span class="pill pill-mint">${esc(q.banca)}</span>
-            ${pesoInfo ? `
-              <span class="pill pill-peach">
-                Peso ${esc(pesoInfo.peso)}% (${esc(concursoAtivo.orgao)})
-              </span>
-            ` : ""}
+            <span class="pill pill-mint">${esc(rotuloBanca)}</span>
           </div>
 
           <h2 style="font-size:1.1rem;margin:0 0 12px;white-space:pre-line;">
