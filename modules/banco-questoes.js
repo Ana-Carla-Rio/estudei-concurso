@@ -58,7 +58,7 @@
     {id:"q54",disciplina:"Língua Portuguesa",banca:"Instituto Avalia",ano:2025,enunciado:"Assinale a alternativa em que a substituição da forma verbal mantém o enunciado de acordo com a norma-padrão.",opcoes:["“Temos o dever de nos adaptar” — adaptarmos.","“Essa espécie de calculadora ... carece” — carecem.","“A IA ... ainda está no início” — estão.","“A dependência ... pode levar” — podem.","“Surgem preocupações” — surge."],correta:0,comentario:"A substituição por “adaptarmos” preserva a construção com o infinitivo flexionado: temos o dever de nos adaptarmos."},
     {id:"q55",disciplina:"Língua Portuguesa",banca:"Instituto Avalia",ano:2025,enunciado:"No trecho “É fundamental ter cautela para evitar consequências negativas”, a expressão “para evitar” pode ser substituída, mantendo o sentido básico, por:",opcoes:["Sem.","Pára.","A fim de.","À fim de.","Afim de."],correta:2,comentario:"“Para” e “a fim de” podem expressar finalidade. A grafia correta é “a fim de”, separada e sem crase."},
     {id:"q56",disciplina:"Língua Portuguesa",banca:"Instituto Avalia",ano:2025,enunciado:"No trecho “Inteligir (...) é saber(1) e saber(2) que sabe(3)”, a relação sintática correta é:",opcoes:["As três formas verbais são coordenadas, sem subordinação.","A forma (2) completa a forma (1), com função predicativa.","A forma (1) completa o sentido de “Inteligir”, com função de objeto direto.","A forma (3) completa a forma (2), com função de objeto indireto.","A forma (3) completa a forma (2), com função de objeto direto."],correta:4,comentario:"Na construção “saber que sabe”, a oração introduzida por “que” completa o sentido do verbo saber e exerce função de objeto direto."},
-    {id:"q57",disciplina:"Língua Portuguesa",banca:"Instituto Avalia",ano:2025,enunciado:"No trecho “acredito que temos o dever de nos adaptar, e talvez a IA possa criar novas oportunidades”, em relação às formas verbais destacadas, é correto afirmar que:",opcoes:["Duas formas verbais exprimem ação incerta no presente do subjuntivo.","Apenas uma forma verbal exprime ação incerta no presente do subjuntivo.","Três formas verbais exprimem ação real no presente do indicativo.","Apenas uma forma verbal está no infinitivo.","Uma forma verbal exprime ordem no imperativo."],correta:1,comentario:"A forma “possa” está no presente do subjuntivo e expressa possibilidade. “Acredit(o)” e “temos” estão no indicativo."},
+    {id:"q57",disciplina:"Língua Portuguesa",banca:"Instituto Avalia",ano:2025,enunciado:"No trecho “acredito que temos o dever de nos adaptar, e talvez a IA possa criar novas oportunidades”, em relação às formas verbais destacadas, é correto afirmar que:",opcoes:["Duas formas verbais exprimem ação incerta no presente do subjuntivo.","Apenas uma forma verbal exprime ação incerta no presente do subjuntivo.","Três formas verbais exprimem ação real no presente do indicativo.","Apenas uma forma verbal está no infinitivo.","Uma forma verbal exprime ordem no imperativo."],correta:1,comentario:"A forma “possa” está no presente do subjuntivo e expressa possibilidade. “Acredito” e “temos” estão no indicativo."},
     {id:"q58",disciplina:"Língua Portuguesa",banca:"Instituto Avalia",ano:2025,enunciado:"No trecho “A compreensão dos algoritmos de IA e sua tomada de decisão, conhecida como ‘caixa-preta’, também é uma preocupação, já que a opacidade pode dificultar a responsabilização”, os conectivos destacados expressam, respectivamente:",opcoes:["Adição, causa e permissão.","Repetição, explicação e permissão.","Adversidade, dúvida e possibilidade.","Adição, explicação e capacidade.","Repetição, causa e capacidade."],correta:3,comentario:"“E” expressa adição; “já que” introduz explicação ou causa; “pode” expressa possibilidade/capacidade no contexto."},
     {id:"q59",disciplina:"Língua Portuguesa",banca:"Instituto Avalia",ano:2025,enunciado:"Na tirinha utilizada na prova, a expressão “É que”, presente na fala do segundo quadrinho, tem a função de:",opcoes:["Introduzir um termo com função de sujeito.","Realçar o sentido da oração que introduz.","Introduzir um termo com função de objeto direto.","Fazer com que o verbo “É” concorde com o sujeito “o chefe”.","Ter como complemento o objeto indireto “de um braço direito”."],correta:1,comentario:"A expressão “é que” pode funcionar como expressão expletiva ou de realce, enfatizando o segmento que introduz."},
     {id:"q60",disciplina:"Língua Portuguesa",banca:"Instituto Avalia",ano:2025,enunciado:"O humor da tirinha decorre especialmente do uso de:",opcoes:["Uma expressão figurada no segundo quadrinho: “um braço direito”, que significa alguém que auxilia outra pessoa.","Uma expressão em sentido próprio no último quadrinho, contrastando com “um braço direito”.","Duas expressões figuradas que se completam: “um braço direito” e “um pé no chão”.","Uso exagerado de expressões figuradas como “roubou”, “chefe”, “insubstituível” e “pé no chão”.","Uso exagerado de expressões em sentido próprio."],correta:2,comentario:"O humor é construído pela associação de duas expressões figuradas: “braço direito” e “pé no chão”."},
@@ -85,7 +85,7 @@
     {id:"q81",disciplina:"Direito Administrativo",banca:"Instituto Avalia",ano:2025,enunciado:"O princípio administrativo que determina que a Administração Pública deve adequar os meios aos fins, buscando a melhor relação entre a eficácia da medida e o ônus imposto aos administrados, é denominado:",opcoes:["Razoabilidade.","Segurança jurídica.","Especialidade.","Continuidade do serviço público.","Proporcionalidade."],correta:4,comentario:"O princípio da proporcionalidade exige adequação entre meios e fins, necessidade da medida e equilíbrio entre benefícios e restrições impostas."},
     {id:"q82",disciplina:"Direito Administrativo",banca:"Instituto Avalia",ano:2025,enunciado:"Como são denominados os princípios da Administração Pública que não estão expressamente previstos no art. 37 da Constituição Federal, mas podem ser reconhecidos no ordenamento jurídico?",opcoes:["Princípios explícitos.","Princípios implícitos.","Princípios terciários.","Princípios organizativos.","Princípios comutativos."],correta:1,comentario:"Princípios implícitos não aparecem necessariamente de forma literal no art. 37, mas decorrem do sistema constitucional e administrativo."},
     {id:"q83",disciplina:"Gestão de Projetos",banca:"Instituto Avalia",ano:2025,enunciado:"O planejamento é a função administrativa por meio da qual as atividades são desenhadas e os resultados são fixados. Qual princípio determina que todos os aspectos envolvidos no planejamento devem atuar de maneira interdependente?",opcoes:["Planejamento coordenado.","Planejamento participativo.","Planejamento transitório.","Planejamento integrado.","Planejamento permanente."],correta:3,comentario:"O planejamento integrado considera a interdependência entre as partes da organização e articula os diferentes planos e atividades."},
-    {id:"q84",disciplina:"Gestão de Pessoas",banca:"Instituto Avalia",ano:2025,enunciado:"As políticas de Recursos Humanos devem ter determinada característica, ou seja, devem ser coerentes em sua aplicação em todos os níveis e áreas da organização. Qual é essa característica?",opcoes:["Estabilidade.","Flexibilidade.","Simplicidade.","Consistência.","Generalidade."],correta:3,comentario:"Consistência significa manter coerência na aplicação das políticas de Recursos Humanos em diferentes níveis e áreas."},
+    {id:"q84",disciplina:"Gestão de Pessoas",banca:"Instituto Avalia",ano:2025,enunciado:"As políticas de Recursos Humanos devem ter determinada característica, ou seja, devem ser coerentes em sua aplicação em todos os níveis e áreas da organização. Qual é essa característica?",opcoes:["Estabilidade.","Flexibilidade.","Simplicidade.","Consistência.","Generalidade."],correta:3,comentario:"Consistência significa manter coerência na aplicação das políticas de RH em diferentes níveis e áreas."},
     {id:"q85",disciplina:"Gestão de Pessoas",banca:"Instituto Avalia",ano:2025,enunciado:"Qual modelo de planejamento de Recursos Humanos mapeia entradas, saídas, promoções e transferências de pessoas na organização, para compreender a necessidade histórica de pessoal?",opcoes:["Modelo baseado em segmentos de cargos.","Modelo baseado na procura estimada por produto ou serviço.","Modelo baseado no fluxo de pessoal.","Modelo de planejamento integrado.","Modelo de substituição de postos-chave."],correta:2,comentario:"O modelo baseado no fluxo de pessoal acompanha movimentações como admissões, desligamentos, promoções e transferências."},
     {id:"q86",disciplina:"Gestão de Pessoas",banca:"Instituto Avalia",ano:2025,enunciado:"Segundo a classificação de Katzenbach e Smith, como é denominado o grupo que atende às condições de uma equipe real e possui comprometimento profundo entre seus membros, buscando também o crescimento pessoal de cada um?",opcoes:["Equipe potencial.","Grupo de trabalho.","Equipe de alto desempenho.","Pseudoequipe.","Equipe real."],correta:2,comentario:"Gabarito oficial: C (Equipe de alto desempenho)."},
     {id:"q87",disciplina:"Gestão de Processos",banca:"Instituto Avalia",ano:2025,enunciado:"Os processos que excedem a estrutura dos órgãos públicos e envolvem diversos setores da Administração Pública são denominados, de acordo com o Ministério do Planejamento:",opcoes:["Verticais.","Transversais.","Superiores.","Horizontais.","Inferiores."],correta:1,comentario:"Processos transversais atravessam diferentes unidades ou órgãos e exigem articulação entre setores."},
@@ -120,12 +120,12 @@
     {id:"fns402-21",disciplina:"Legislação do SUS",banca:"Autoral",enunciado:"O Decreto nº 1.232/1994 dispõe sobre:",opcoes:["a criação da Anvisa","o repasse regular e automático do Fundo Nacional de Saúde aos fundos estaduais, municipais e do DF","o regime dos servidores federais","as licitações da saúde"],correta:1,comentario:"É o objeto do decreto. Questão autoral."},
     {id:"fns402-22",disciplina:"Legislação do SUS",banca:"Autoral",enunciado:"Pela LC nº 141/2012, os percentuais mínimos de aplicação em saúde de Estados e Municípios são, respectivamente:",opcoes:["15% e 12%","10% e 15%","12% e 15%","12% e 25%"],correta:2,comentario:"Arts. 6º e 7º, sobre as bases de cálculo definidas na lei. Questão autoral."},
     {id:"fns402-23",disciplina:"Legislação do SUS",banca:"Autoral",enunciado:"Pela LC nº 141/2012, NÃO é despesa com ações e serviços públicos de saúde:",opcoes:["a vigilância epidemiológica","a atenção integral à saúde","a produção de imunobiológicos pelo SUS","o pagamento de aposentadorias e pensões"],correta:3,comentario:"Art. 4º, inciso I. Questão autoral."},
-    {id:"fns402-24",disciplina:"Prática do Cargo 402",banca:"Autoral",enunciado:"Um instrumento previa R$ 500 mil e executou R$ 350 mil. A taxa de execução financeira é:",opcoes:["70%","35%","143%","30%"],correta:0,comentario:"350 ÷ 500 = 0,70. O número sozinho não mostra o cumprimento das metas físicas. Questão autoral baseada nas atribuições do cargo."},
-    {id:"fns402-25",disciplina:"Prática do Cargo 402",banca:"Autoral",enunciado:"O mesmo repasse aparece duas vezes na base. O problema de qualidade é de:",opcoes:["atualidade","unicidade","completude","acessibilidade"],correta:1,comentario:"Unicidade exige um registro para cada ocorrência. Questão autoral baseada nas atribuições do cargo."},
-    {id:"fns402-26",disciplina:"Prática do Cargo 402",banca:"Autoral",enunciado:"Uma meta executou 90% do recurso e entregou 40% do previsto. A análise mais adequada é:",opcoes:["aprovar, pois o recurso foi usado","rejeitar as contas de imediato","investigar a diferença entre execução financeira e física","excluir o indicador"],correta:2,comentario:"A divergência é um alerta que pede verificação antes de qualquer conclusão. Questão autoral baseada nas atribuições do cargo."},
-    {id:"fns402-27",disciplina:"Prática do Cargo 402",banca:"Autoral",enunciado:"Qual descrição torna um indicador de monitoramento verificável?",opcoes:["apenas um nome curto","opinião do gestor ao fim do ano","somente o valor repassado","fórmula, fonte, periodicidade, meta e responsável"],correta:3,comentario:"Esses elementos permitem repetir e conferir a medição. Questão autoral baseada nas atribuições do cargo."},
-    {id:"fns402-28",disciplina:"Prática do Cargo 402",banca:"Autoral",enunciado:"Há instrumentos sem a data de prestação de contas na base. A primeira medida adequada é:",opcoes:["registrar a lacuna e conferi-la na fonte oficial","preencher com a data de hoje","apagar os registros","considerar as contas aprovadas"],correta:0,comentario:"Não se inventa nem se descarta dado sem verificação. Questão autoral baseada nas atribuições do cargo."},
-    {id:"fns402-29",disciplina:"Prática do Cargo 402",banca:"Autoral",enunciado:"Um relatório qualitativo de prestações de contas deve, além de contar processos:",opcoes:["omitir as devoluções","explicar as causas das pendências e seus efeitos","listar só os casos aprovados","trocar evidências por impressões"],correta:1,comentario:"A análise qualitativa interpreta os números com base em evidências. Questão autoral baseada nas atribuições do cargo."}
+    {id:"fns402-24",disciplina:"Prática do Cargo 402",banca:"Autoral",enunciado:"Um instrumento previa R$ 500 mil e executou R$ 350 mil. A taxa de execução financeira é:",opcoes:["70%","35%","143%","30%"],correta:0,comentario:"350 ÷ 500 = 0,70. O número sozinho não mostra o cumprimento das metas físicas. Conteúdo complementar baseado nas atribuições do cargo."},
+    {id:"fns402-25",disciplina:"Prática do Cargo 402",banca:"Autoral",enunciado:"O mesmo repasse aparece duas vezes na base. O problema de qualidade é de:",opcoes:["atualidade","unicidade","completude","acessibilidade"],correta:1,comentario:"Unicidade exige um registro para cada ocorrência. Conteúdo complementar baseado nas atribuições do cargo."},
+    {id:"fns402-26",disciplina:"Prática do Cargo 402",banca:"Autoral",enunciado:"Uma meta executou 90% do recurso e entregou 40% do previsto. A análise mais adequada é:",opcoes:["aprovar, pois o recurso foi usado","rejeitar as contas de imediato","investigar a diferença entre execução financeira e física","excluir o indicador"],correta:2,comentario:"A divergência é um alerta que pede verificação antes de qualquer conclusão. Conteúdo complementar baseado nas atribuições do cargo."},
+    {id:"fns402-27",disciplina:"Prática do Cargo 402",banca:"Autoral",enunciado:"Qual descrição torna um indicador de monitoramento verificável?",opcoes:["apenas um nome curto","opinião do gestor ao fim do ano","somente o valor repassado","fórmula, fonte, periodicidade, meta e responsável"],correta:3,comentario:"Esses elementos permitem repetir e conferir a medição. Conteúdo complementar baseado nas atribuições do cargo."},
+    {id:"fns402-28",disciplina:"Prática do Cargo 402",banca:"Autoral",enunciado:"Há instrumentos sem a data de prestação de contas na base. A primeira medida adequada é:",opcoes:["registrar a lacuna e conferi-la na fonte oficial","preencher com a data de hoje","apagar os registros","considerar as contas aprovadas"],correta:0,comentario:"Não se inventa nem se descarta dado sem verificação. Conteúdo complementar baseado nas atribuições do cargo."},
+    {id:"fns402-29",disciplina:"Prática do Cargo 402",banca:"Autoral",enunciado:"Um relatório qualitativo de prestações de contas deve, além de contar processos:",opcoes:["omitir as devoluções","explicar as causas das pendências e seus efeitos","listar só os casos aprovados","trocar evidências por impressões"],correta:1,comentario:"A análise qualitativa interpreta os números com base em evidências. Conteúdo complementar baseado nas atribuições do cargo."}
   ];
 
   const ids = new Set();
@@ -164,42 +164,6 @@
     "trf3"
   ]);
 
-  const concursosPadrao = [
-    {
-      id: "saude-fns",
-      orgao: "Fundo Nacional de Saúde / Ministério da Saúde",
-      cargo: "PSS 001/2026 — Analista de Dados e Controle de Qualidade (cargo 402)",
-      janelaProva: "Prova prevista: 17/01/2027",
-      prioridade: "Alta"
-    },
-    {
-      id: "sp-aguas",
-      orgao: "SP Águas",
-      cargo: "Área Administrativa / Operacional",
-      janelaProva: "31/01/2027 (janela de atenção)",
-      prioridade: "Alta",
-      pesos: [
-        { disciplina: "Direito Administrativo", peso: 30 },
-        { disciplina: "Legislação (LGPD & Licitações)", peso: 25 },
-        { disciplina: "Raciocínio Lógico", peso: 20 },
-        { disciplina: "Governança de TI & Controles", peso: 25 }
-      ]
-    },
-    {
-      id: "cetesb",
-      orgao: "CETESB",
-      cargo: "Analista de TI / Técnico Administrativo",
-      janelaProva: "Acompanhar publicação",
-      prioridade: "Alta",
-      pesos: [
-        { disciplina: "Governança de TI", peso: 30 },
-        { disciplina: "Banco de Dados & SQL", peso: 25 },
-        { disciplina: "Segurança da Informação", peso: 25 },
-        { disciplina: "Direito Constitucional", peso: 20 }
-      ]
-    }
-  ];
-
   const DISCIPLINA_MAP = {
     "Legislação (LGPD & Licitações)": [
       "Legislação (LGPD)",
@@ -228,35 +192,33 @@
     "Comunicação Organizacional": ["Comunicação Organizacional"],
     "Redação Oficial": ["Redação Oficial"],
     "Língua Portuguesa": ["Língua Portuguesa"],
-    "Legislação do SUS": ["Legislação do SUS"],
-    "Prática do Cargo 402": ["Prática do Cargo 402"]
+    "Legislação do SUS": ["Legislação do SUS"]
   };
 
   function resolverDisciplinasDoPeso(nomePeso) {
     return DISCIPLINA_MAP[nomePeso] || [nomePeso];
   }
 
-  function encontrarPesoParaQuestao(concursoAtivo, disciplinaQuestao) {
-    if (!concursoAtivo || !Array.isArray(concursoAtivo.pesos)) {
-      return null;
-    }
-    for (const item of concursoAtivo.pesos) {
-      const equivalentes = resolverDisciplinasDoPeso(item.disciplina);
-      if (equivalentes.includes(disciplinaQuestao)) return item;
-    }
-    return null;
-  }
+  const DISCIPLINAS_OFICIAIS_CARGO_402 = [
+    "Língua Portuguesa",
+    "Raciocínio Lógico",
+    "Direito Administrativo",
+    "Direito Constitucional",
+    "Legislação do SUS"
+  ];
 
-  const DISCIPLINAS_FIXAS = {
-    "saude-fns": [
-      "Língua Portuguesa",
-      "Raciocínio Lógico",
-      "Direito Administrativo",
-      "Direito Constitucional",
-      "Legislação do SUS",
-      "Prática do Cargo 402"
-    ]
+  const CONTEUDOS_COMPLEMENTARES = new Set(["Prática do Cargo 402"]);
+  const COMPLEMENTARES_POR_CONCURSO = {
+    "saude-fns": ["Prática do Cargo 402"]
   };
+
+  function ehConteudoComplementar(q, concursoAtivo) {
+    if (!q) return false;
+    if (!CONTEUDOS_COMPLEMENTARES.has(q.disciplina)) return false;
+    if (!concursoAtivo) return true;
+    const lista = COMPLEMENTARES_POR_CONCURSO[concursoAtivo.id] || [];
+    return lista.includes(q.disciplina);
+  }
 
   function normalizarResposta(salva, questao) {
     if (salva === undefined || salva === null) return null;
@@ -288,8 +250,7 @@
       safeState.respostasBanco = {};
     }
 
-    const externos = Array.isArray(window.CONCURSOS_ALVO) ? window.CONCURSOS_ALVO : [];
-    const concursos = (externos.length ? externos : concursosPadrao)
+    const concursos = (Array.isArray(window.CONCURSOS_ALVO) ? window.CONCURSOS_ALVO : [])
       .filter((c) => c && CONCURSOS_PERMITIDOS.has(c.id));
 
     const concursoAtivo = concursos.find(
@@ -297,27 +258,53 @@
     ) || null;
 
     const existentes = [...new Set(banco.map((q) => q.disciplina))];
-    const doConcurso = concursoAtivo
-      ? (DISCIPLINAS_FIXAS[concursoAtivo.id] ||
-          (concursoAtivo.pesos || []).flatMap(
-            (p) => resolverDisciplinasDoPeso(p.disciplina)
-          ))
-      : existentes;
 
-    const disciplinasPermitidas = existentes.filter((d) => doConcurso.includes(d));
-    const disciplinas = ["TODAS", ...disciplinasPermitidas];
+    let disciplinasOficiais;
+    let complementaresDisponiveis = [];
 
-    if (!disciplinas.includes(stateLocal.disciplinaFiltro)) {
+    if (concursoAtivo && concursoAtivo.id === "saude-fns") {
+      disciplinasOficiais = existentes.filter((d) =>
+        DISCIPLINAS_OFICIAIS_CARGO_402.includes(d)
+      );
+      complementaresDisponiveis = existentes.filter((d) =>
+        (COMPLEMENTARES_POR_CONCURSO["saude-fns"] || []).includes(d)
+      );
+    } else if (concursoAtivo) {
+      const doConcurso = concursoAtivo.disciplinas?.length
+        ? concursoAtivo.disciplinas
+        : (concursoAtivo.pesos || []).flatMap((p) =>
+            resolverDisciplinasDoPeso(p.disciplina)
+          );
+      disciplinasOficiais = existentes.filter(
+        (d) => doConcurso.includes(d) && !CONTEUDOS_COMPLEMENTARES.has(d)
+      );
+    } else {
+      disciplinasOficiais = existentes.filter((d) => !CONTEUDOS_COMPLEMENTARES.has(d));
+      complementaresDisponiveis = existentes.filter((d) => CONTEUDOS_COMPLEMENTARES.has(d));
+    }
+
+    const disciplinasSelect = [
+      "TODAS",
+      ...disciplinasOficiais,
+      ...complementaresDisponiveis
+    ];
+
+    if (!disciplinasSelect.includes(stateLocal.disciplinaFiltro)) {
       stateLocal.disciplinaFiltro = "TODAS";
     }
 
     const filtradas = banco.filter((q) => {
-      const passaConcurso =
-        !concursoAtivo || disciplinasPermitidas.includes(q.disciplina);
-      const passaDisciplina =
-        stateLocal.disciplinaFiltro === "TODAS" ||
-        q.disciplina === stateLocal.disciplinaFiltro;
-      return passaConcurso && passaDisciplina;
+      const isCompl = ehConteudoComplementar(q, concursoAtivo);
+
+      if (stateLocal.disciplinaFiltro !== "TODAS") {
+        if (q.disciplina !== stateLocal.disciplinaFiltro) return false;
+        if (!concursoAtivo) return true;
+        if (isCompl) return complementaresDisponiveis.includes(q.disciplina);
+        return disciplinasOficiais.includes(q.disciplina);
+      }
+
+      if (!concursoAtivo) return true;
+      return disciplinasOficiais.includes(q.disciplina) || isCompl;
     });
 
     if (stateLocal.indice >= filtradas.length) {
@@ -329,9 +316,9 @@
       ? (safeState.respostasBanco[q.id] ?? safeState.respostas?.[q.id])
       : null;
     const salva = q ? normalizarResposta(rawSalva, q) : null;
-    const pesoInfo = q && concursoAtivo && concursoAtivo.id !== "saude-fns"
-      ? encontrarPesoParaQuestao(concursoAtivo, q.disciplina)
-      : null;
+
+    const isComplQuestao = q ? ehConteudoComplementar(q, concursoAtivo) : false;
+    const rotuloBanca = q ? (q.ano ? `${q.banca} · ${q.ano}` : q.banca) : "";
 
     container.innerHTML = `
       <div class="toolbar">
@@ -347,11 +334,14 @@
         </select>
 
         <select id="filtro-disc" aria-label="Filtrar por disciplina">
-          ${disciplinas.map((d) => `
-            <option value="${esc(d)}" ${d === stateLocal.disciplinaFiltro ? "selected" : ""}>
-              ${esc(d)}
-            </option>
-          `).join("")}
+          ${disciplinasSelect.map((d) => {
+            const sufixo = CONTEUDOS_COMPLEMENTARES.has(d) ? " (Complementar)" : "";
+            return `
+              <option value="${esc(d)}" ${d === stateLocal.disciplinaFiltro ? "selected" : ""}>
+                ${esc(d === "TODAS" ? "TODAS" : d + sufixo)}
+              </option>
+            `;
+          }).join("")}
         </select>
 
         <button class="btn btn-ghost btn-sm" id="q-prev" type="button">Anterior</button>
@@ -366,10 +356,13 @@
         <article class="card">
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
             <span class="pill pill-lavender">${esc(q.disciplina)}</span>
-            <span class="pill pill-mint">${esc(q.banca)}${q.ano ? " — " + esc(q.ano) : ""}</span>
-            ${pesoInfo ? `
-              <span class="pill pill-peach">
-                Peso ${esc(pesoInfo.peso)}% (${esc(concursoAtivo.orgao)})
+            <span class="pill pill-mint">${esc(rotuloBanca)}</span>
+            ${isComplQuestao ? `
+              <span
+                class="pill pill-peach"
+                style="border:1px dashed #c87d55;font-weight:700;"
+              >
+                Complementar · Fora do edital formal
               </span>
             ` : ""}
           </div>
