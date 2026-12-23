@@ -242,6 +242,27 @@
     indice: 0
   };
 
+  let ultimoContainer = null;
+  let ultimoState = null;
+
+  function aplicarFiltroConcurso(concursoId) {
+    if (!concursoId) return;
+    if (concursoId === "TODOS" || CONCURSOS_PERMITIDOS.has(concursoId)) {
+      stateLocal.concursoFiltro = concursoId;
+      stateLocal.disciplinaFiltro = "TODAS";
+      stateLocal.indice = 0;
+    }
+  }
+
+  window.addEventListener("estudei:filtrar-questoes", (evento) => {
+    const concursoId = evento?.detail?.concursoId;
+    if (!concursoId) return;
+    aplicarFiltroConcurso(concursoId);
+    if (ultimoContainer) {
+      render(ultimoContainer, ultimoState);
+    }
+  });
+
   function render(container, state) {
     if (!container) return;
 
@@ -249,6 +270,14 @@
     if (!safeState.respostasBanco) {
       safeState.respostasBanco = {};
     }
+
+    if (safeState.filtroQuestoesConcurso) {
+      aplicarFiltroConcurso(safeState.filtroQuestoesConcurso);
+      delete safeState.filtroQuestoesConcurso;
+    }
+
+    ultimoContainer = container;
+    ultimoState = safeState;
 
     const concursos = (Array.isArray(window.CONCURSOS_ALVO) ? window.CONCURSOS_ALVO : [])
       .filter((c) => c && CONCURSOS_PERMITIDOS.has(c.id));
