@@ -1,4 +1,3 @@
-
 (function () {
   const banco = [
     {
@@ -264,10 +263,10 @@
     },
     {
       id: "q38", disciplina: "Legislação (LGPD)", banca: "FGV", ano: 2026,
-      enunciado: "Com base na LGPD, analise: I. Controladores e operadores podem formular regras de boas práticas e governança. II. Compete à ANPD zelar pela proteção dos dados, fiscalizar e aplicar sanções. III. Na aplicação das sanções, a ANPD desconsidera mecanismos internos de prevenção e medidas corretivas. Está correto o que se afirma em:",
+      enunciado: "Com base na Lei Geral de Proteção de Dados Pessoais – LGPD (Lei nº 13.709/2018), no que diz respeito à segurança e às boas práticas, à fiscalização e à Autoridade Nacional de Proteção de Dados (ANPD), analise: I. Controladores e operadores podem formular regras de boas práticas e governança. II. Compete à ANPD zelar pela proteção dos dados, fiscalizar e aplicar sanções e promover o conhecimento. III. Na aplicação das sanções, a ANPD desconsidera mecanismos internos de prevenção e medidas corretivas. Está correto o que se afirma em:",
       opcoes: ["I, apenas.", "I e II, apenas.", "I e III, apenas.", "II e III, apenas.", "I, II e III."],
       correta: 1,
-      comentario: "I e II estão corretas. A adoção de mecanismos internos de prevenção e medidas corretivas pode ser considerada na aplicação de sanções."
+      comentario: "Gabarito oficial DATAPREV 2026 (Tipo 2, Q38): B (I e II, apenas). A LGPD considera mecanismos internos de prevenção e medidas corretivas na dosimetria."
     },
     {
       id: "q39", disciplina: "Segurança da Informação", banca: "FGV", ano: 2026,
@@ -285,38 +284,583 @@
     },
     {
       id: "q41", disciplina: "Segurança da Informação", banca: "FGV", ano: 2026,
-      enunciado: "Uma VPN deve garantir confidencialidade, integridade, autenticidade, proteção contra replay e ocultação dos endereços IP internos. Qual protocolo e modo IPSec atendem aos requisitos?",
-      opcoes: ["AH, modo túnel", "AH, modo transporte", "ESP, modo túnel", "ESP, modo transporte", "IKEv2 isoladamente, sem AH ou ESP"],
+      enunciado: "Um técnico de segurança da informação foi encarregado de projetar uma VPN entre filial e matriz com garantia de confidencialidade ponta a ponta, proteção anti-replay, integridade, autenticidade e ocultação dos endereços IP internos. Qual protocolo e modo da suíte IPSec atendem aos requisitos?",
+      opcoes: [
+        "Authentication Header (AH), em modo Túnel.",
+        "Authentication Header (AH), em modo Transporte.",
+        "Encapsulating Security Payload (ESP), em modo Túnel.",
+        "Encapsulating Security Payload (ESP), em modo Transporte.",
+        "Internet Key Exchange (IKEv2), operando isoladamente sem uso de AH ou ESP."
+      ],
       correta: 2,
-      comentario: "ESP em modo túnel protege o conteúdo e encapsula o pacote IP original."
+      comentario: "Gabarito oficial DATAPREV 2026 (Tipo 2, Q41): C. ESP em modo Túnel combina cifragem, autenticação/integridade e encapsulamento do pacote IP original."
     },
     {
       id: "q42", disciplina: "Cloud & Arquitetura", banca: "FGV", ano: 2026,
-      enunciado: "Três sistemas serão migrados para nuvem: A utiliza aplicação fornecida pelo provedor; B administra sistema operacional, armazenamento e aplicações; C implanta aplicações próprias em plataforma gerenciada. Os modelos A, B e C são, respectivamente:",
-      opcoes: ["SaaS, PaaS e IaaS", "PaaS, IaaS e SaaS", "IaaS, SaaS e PaaS", "PaaS, SaaS e IaaS", "SaaS, IaaS e PaaS"],
+      enunciado: "Na migração para nuvem da DATAPREV: Sistema A usa aplicação gerenciada pelo provedor; Sistema B tem SO, armazenamento e aplicações administrados pela equipe; Sistema C implanta aplicações em plataforma gerenciada sem administrar SO/servidores. A, B e C correspondem, respectivamente, a:",
+      opcoes: ["SaaS, PaaS e IaaS.", "PaaS, IaaS e SaaS.", "IaaS, SaaS e PaaS.", "PaaS, SaaS e IaaS.", "SaaS, IaaS e PaaS."],
       correta: 4,
-      comentario: "A corresponde a SaaS, B a IaaS e C a PaaS."
+      comentario: "Gabarito oficial DATAPREV 2026 (Tipo 2, Q42): E (SaaS, IaaS e PaaS)."
     },
     {
       id: "q43", disciplina: "Segurança da Informação", banca: "FGV", ano: 2026,
-      enunciado: "Um sistema ficou inacessível após volume anormal de requisições, sem alteração dos dados. Um relatório confidencial foi acessado por destinatários sem permissão, sem modificação do conteúdo. Quais princípios foram violados, respectivamente?",
-      opcoes: ["Integridade e autenticidade", "Confidencialidade e disponibilidade", "Disponibilidade e confidencialidade", "Confidencialidade e integridade", "Disponibilidade e autenticidade"],
+      enunciado: "I. Sistema inacessível por horas após pico de requisições, sem alteração de dados. II. Relatório confidencial acessado por usuários sem permissão, sem modificação. Os incidentes I e II violaram, respectivamente:",
+      opcoes: [
+        "Integridade e autenticidade.",
+        "Confidencialidade e disponibilidade.",
+        "Disponibilidade e confidencialidade.",
+        "Confidencialidade e integridade.",
+        "Disponibilidade e autenticidade."
+      ],
       correta: 2,
-      comentario: "A indisponibilidade do sistema viola disponibilidade; o acesso não autorizado ao relatório viola confidencialidade."
+      comentario: "Gabarito oficial DATAPREV 2026 (Tipo 2, Q43): C (Disponibilidade e confidencialidade)."
     },
     {
       id: "q44", disciplina: "Segurança da Informação", banca: "FGV", ano: 2026,
-      enunciado: "Um sistema utiliza DES para cifrar dados e RSA sobre resumo criptográfico MD5 para assinaturas digitais. Analise: I. DES é vulnerável à força bruta em comparação com AES-128. II. Gerar novo par de chaves RSA elimina riscos de colisão de hash. III. MD5 e SHA-1 mantêm risco de colisões. Está correto o que se afirma em:",
+      enunciado: "Em sistema legado com DES e assinatura RSA sobre MD5, analise: I. DES tem vulnerabilidade crítica a força bruta frente ao AES-128. II. Trocar periodicamente chaves RSA elimina colisões de hash. III. MD5 e SHA-1 mantêm risco de colisão. Está correto o que se afirma em:",
       opcoes: ["I, apenas.", "I e II, apenas.", "I e III, apenas.", "II e III, apenas.", "I, II e III."],
       correta: 2,
-      comentario: "I e III estão corretas. Trocar as chaves RSA não elimina colisões da função hash."
+      comentario: "Gabarito oficial DATAPREV 2026 (Tipo 2, Q44): C (I e III, apenas)."
     },
     {
       id: "q45", disciplina: "Segurança da Informação", banca: "FGV", ano: 2026,
-      enunciado: "Um dispositivo IoT instala atualizações de firmware sem verificar assinatura digital ou integridade do pacote. Segundo o OWASP IoT Top 10 (2018), essa falha é classificada como:",
-      opcoes: ["Insecure Network Services (I2)", "Lack of Secure Update Mechanism (I4)", "Insecure Data Transfer and Storage (I7)", "Lack of Device Management (I8)", "Weak, Guessable, or Hardcoded Passwords (I1)"],
+      enunciado: "Em auditoria de sensores IoT da DATAPREV, o dispositivo instala pacote de atualização de firmware sem verificar assinatura digital nem integridade. Segundo o OWASP IoT Top 10 (2018), a falha é:",
+      opcoes: [
+        "Insecure Network Services (I2).",
+        "Lack of Secure Update Mechanism (I4).",
+        "Insecure Data Transfer and Storage (I7).",
+        "Lack of Device Management (I8).",
+        "Weak, Guessable, or Hardcoded Passwords (I1)."
+      ],
       correta: 1,
-      comentario: "A categoria I4 trata da ausência de mecanismo seguro de atualização, incluindo validação criptográfica do firmware."
+      comentario: "Gabarito oficial DATAPREV 2026 (Tipo 2, Q45): B (Lack of Secure Update Mechanism - I4)."
+    },
+
+    // ITUPEVA — TÉCNICO PREVIDENCIÁRIO / ASSISTENTE ADMINISTRATIVO
+    // Instituto Avalia — Prova Tipo 01 (Questões originais 1 a 50)
+    {
+      id: "q46", disciplina: "Língua Portuguesa", banca: "Instituto Avalia", ano: 2025,
+      enunciado: "Segundo o texto “A era da superinteligência”, de Rafael Nogueira, a expressão Inteligência Artificial é considerada inadequada porque:",
+      opcoes: [
+        "A IA já possui consciência e compreensão genuinamente humanas.",
+        "A IA realiza tarefas que ultrapassam completamente a inteligência humana.",
+        "A IA é apenas uma ferramenta de armazenamento de informações.",
+        "A verdadeira inteligência envolve mais do que calcular e processar dados: envolve perceber e compreender a realidade.",
+        "Os algoritmos utilizados pela IA são impossíveis de serem estudados."
+      ],
+      correta: 3,
+      comentario: "O autor diferencia o processamento computacional da inteligência humana, que envolve consciência, percepção e compreensão."
+    },
+    {
+      id: "q47", disciplina: "Língua Portuguesa", banca: "Instituto Avalia", ano: 2025,
+      enunciado: "Em relação ao mercado de trabalho diante da expansão da Inteligência Artificial, o autor defende que:",
+      opcoes: [
+        "A IA pode provocar mudanças no mercado de trabalho, incluindo a oferta de novas oportunidades.",
+        "A IA não afetará o mercado de trabalho.",
+        "Não existe relação entre IA e mercado de trabalho.",
+        "Todas as profissões serão substituídas pela IA.",
+        "Somente profissionais que dominam algoritmos terão emprego."
+      ],
+      correta: 0,
+      comentario: "O texto afirma que devemos nos adaptar e que a IA talvez possa criar novas oportunidades de trabalho."
+    },
+    {
+      id: "q48", disciplina: "Língua Portuguesa", banca: "Instituto Avalia", ano: 2025,
+      enunciado: "No trecho sobre a “caixa-preta” da Inteligência Artificial, o autor afirma que a opacidade dos algoritmos:",
+      opcoes: [
+        "Permite identificar facilmente os responsáveis pelas decisões.",
+        "Garante transparência total aos processos automatizados.",
+        "Pode dificultar a responsabilização pelas decisões tomadas.",
+        "Impede qualquer utilização da IA em atividades profissionais.",
+        "Significa que os algoritmos não armazenam informações."
+      ],
+      correta: 2,
+      comentario: "A falta de transparência sobre o funcionamento e as decisões dos algoritmos pode dificultar a identificação de responsabilidades."
+    },
+    {
+      id: "q49", disciplina: "Língua Portuguesa", banca: "Instituto Avalia", ano: 2025,
+      enunciado: "De acordo com o terceiro parágrafo do texto, a vigilância excessiva e a ameaça à liberdade individual podem ocorrer:",
+      opcoes: [
+        "Assim que os problemas de privacidade forem solucionados.",
+        "Independentemente das questões relacionadas à segurança de dados.",
+        "Sem qualquer relação com o avanço tecnológico.",
+        "De forma inversamente proporcional ao avanço da IA.",
+        "De forma diretamente proporcional ao avanço tecnológico da Inteligência Artificial."
+      ],
+      correta: 4,
+      comentario: "O texto relaciona o avanço dessas tecnologias ao surgimento de preocupações com privacidade, segurança e manipulação do comportamento."
+    },
+    {
+      id: "q50", disciplina: "Língua Portuguesa", banca: "Instituto Avalia", ano: 2025,
+      enunciado: "No texto, a Era da Superinteligência é apresentada como algo:",
+      opcoes: [
+        "Positivo, com possíveis benefícios, mas que exige cautela diante dos riscos.",
+        "Negativo e necessariamente nocivo à humanidade.",
+        "Positivo, sem qualquer possibilidade de consequências prejudiciais.",
+        "Impossível de avaliar sob qualquer perspectiva.",
+        "Que nunca poderá acontecer."
+      ],
+      correta: 0,
+      comentario: "O autor reconhece os benefícios da tecnologia, mas alerta para os riscos do uso indiscriminado e defende que ela preserve a essência humana."
+    },
+    {
+      id: "q51", disciplina: "Língua Portuguesa", banca: "Instituto Avalia", ano: 2025,
+      enunciado: "O conteúdo apresentado pelo autor no último parágrafo do texto constitui um argumento:",
+      opcoes: [
+        "Contrário à inteligência humana.",
+        "Irônico, pois afirma o contrário do que pretende dizer.",
+        "Contraditório em relação ao restante do texto.",
+        "Desfavorável a qualquer avanço tecnológico.",
+        "Favorável à Inteligência Artificial, apesar dos riscos anteriormente apresentados."
+      ],
+      correta: 4,
+      comentario: "O último parágrafo apresenta aplicações positivas da IA na medicina, nas finanças, na educação e na cultura."
+    },
+    {
+      id: "q52", disciplina: "Língua Portuguesa", banca: "Instituto Avalia", ano: 2025,
+      enunciado: "Assinale a alternativa em que a palavra entre parênteses é sinônima da palavra destacada no trecho correspondente.",
+      opcoes: [
+        "“Essa distinção é crucial” (evitável).",
+        "“Usada sem discernimento” (critério).",
+        "“Uso indiscriminado” (ordenado).",
+        "“Ter cautela” (imprudência).",
+        "“Vigilância excessiva” (insuficiente)."
+      ],
+      correta: 1,
+      comentario: "Discernimento pode ser entendido como capacidade de julgamento ou critério. As demais substituições não preservam o sentido."
+    },
+    {
+      id: "q53", disciplina: "Língua Portuguesa", banca: "Instituto Avalia", ano: 2025,
+      enunciado: "A reescrita correta do trecho “há sérios riscos associados ao seu uso indiscriminado” é:",
+      opcoes: [
+        "Haviam sérios riscos associados ao seu uso indiscriminado.",
+        "Teem sérios riscos associados ao seu uso indiscriminado.",
+        "Houveram sérios riscos associados ao seu uso indiscriminado.",
+        "Existem sérios riscos associados ao seu uso indiscriminado.",
+        "Existe sérios riscos associados ao seu uso indiscriminado."
+      ],
+      correta: 3,
+      comentario: "O verbo existir concorda com o sujeito plural “sérios riscos”. A forma correta é “existem sérios riscos”."
+    },
+    {
+      id: "q54", disciplina: "Língua Portuguesa", banca: "Instituto Avalia", ano: 2025,
+      enunciado: "Assinale a alternativa em que a substituição da forma verbal mantém o enunciado de acordo com a norma-padrão.",
+      opcoes: [
+        "“Temos o dever de nos adaptar” — adaptarmos.",
+        "“Essa espécie de calculadora ... carece” — carecem.",
+        "“A IA ... ainda está no início” — estão.",
+        "“A dependência ... pode levar” — podem.",
+        "“Surgem preocupações” — surge."
+      ],
+      correta: 0,
+      comentario: "A substituição por “adaptarmos” preserva a construção com o infinitivo flexionado: temos o dever de nos adaptarmos."
+    },
+    {
+      id: "q55", disciplina: "Língua Portuguesa", banca: "Instituto Avalia", ano: 2025,
+      enunciado: "No trecho “É fundamental ter cautela para evitar consequências negativas”, a expressão “para evitar” pode ser substituída, mantendo o sentido básico, por:",
+      opcoes: ["Sem.", "Pára.", "A fim de.", "À fim de.", "Afim de."],
+      correta: 2,
+      comentario: "“Para” e “a fim de” podem expressar finalidade. A grafia correta é “a fim de”, separada e sem crase."
+    },
+    {
+      id: "q56", disciplina: "Língua Portuguesa", banca: "Instituto Avalia", ano: 2025,
+      enunciado: "No trecho “Inteligir (...) é saber(1) e saber(2) que sabe(3)”, a relação sintática correta é:",
+      opcoes: [
+        "As três formas verbais são coordenadas, sem subordinação.",
+        "A forma (2) completa a forma (1), com função predicativa.",
+        "A forma (1) completa o sentido de “Inteligir”, com função de objeto direto.",
+        "A forma (3) completa a forma (2), com função de objeto indireto.",
+        "A forma (3) completa a forma (2), com função de objeto direto."
+      ],
+      correta: 4,
+      comentario: "Na construção “saber que sabe”, a oração introduzida por “que” completa o sentido do verbo saber e exerce função de objeto direto."
+    },
+    {
+      id: "q57", disciplina: "Língua Portuguesa", banca: "Instituto Avalia", ano: 2025,
+      enunciado: "No trecho “acredito que temos o dever de nos adaptar, e talvez a IA possa criar novas oportunidades”, em relação às formas verbais destacadas, é correto afirmar que:",
+      opcoes: [
+        "Duas formas verbais exprimem ação incerta no presente do subjuntivo.",
+        "Apenas uma forma verbal exprime ação incerta no presente do subjuntivo.",
+        "Três formas verbais exprimem ação real no presente do indicativo.",
+        "Apenas uma forma verbal está no infinitivo.",
+        "Uma forma verbal exprime ordem no imperativo."
+      ],
+      correta: 1,
+      comentario: "A forma “possa” está no presente do subjuntivo e expressa possibilidade. “Acredit(o)” e “temos” estão no indicativo."
+    },
+    {
+      id: "q58", disciplina: "Língua Portuguesa", banca: "Instituto Avalia", ano: 2025,
+      enunciado: "No trecho “A compreensão dos algoritmos de IA e sua tomada de decisão, conhecida como ‘caixa-preta’, também é uma preocupação, já que a opacidade pode dificultar a responsabilização”, os conectivos destacados expressam, respectivamente:",
+      opcoes: [
+        "Adição, causa e permissão.",
+        "Repetição, explicação e permissão.",
+        "Adversidade, dúvida e possibilidade.",
+        "Adição, explicação e capacidade.",
+        "Repetição, causa e capacidade."
+      ],
+      correta: 3,
+      comentario: "“E” expressa adição; “já que” introduz explicação ou causa; “pode” expressa possibilidade/capacidade no contexto."
+    },
+    {
+      id: "q59", disciplina: "Língua Portuguesa", banca: "Instituto Avalia", ano: 2025,
+      enunciado: "Na tirinha utilizada na prova, a expressão “É que”, presente na fala do segundo quadrinho, tem a função de:",
+      opcoes: [
+        "Introduzir um termo com função de sujeito.",
+        "Realçar o sentido da oração que introduz.",
+        "Introduzir um termo com função de objeto direto.",
+        "Fazer com que o verbo “É” concorde com o sujeito “o chefe”.",
+        "Ter como complemento o objeto indireto “de um braço direito”."
+      ],
+      correta: 1,
+      comentario: "A expressão “é que” pode funcionar como expressão expletiva ou de realce, enfatizando o segmento que introduz."
+    },
+    {
+      id: "q60", disciplina: "Língua Portuguesa", banca: "Instituto Avalia", ano: 2025,
+      enunciado: "O humor da tirinha decorre especialmente do uso de:",
+      opcoes: [
+        "Uma expressão figurada no segundo quadrinho: “um braço direito”, que significa alguém que auxilia outra pessoa.",
+        "Uma expressão em sentido próprio no último quadrinho, contrastando com “um braço direito”.",
+        "Duas expressões figuradas que se completam: “um braço direito” e “um pé no chão”.",
+        "Uso exagerado de expressões figuradas como “roubou”, “chefe”, “insubstituível” e “pé no chão”.",
+        "Uso exagerado de expressões em sentido próprio."
+      ],
+      correta: 2,
+      comentario: "O humor é construído pela associação de duas expressões figuradas: “braço direito” e “pé no chão”."
+    },
+    {
+      id: "q61", disciplina: "Raciocínio Lógico", banca: "Instituto Avalia", ano: 2025,
+      enunciado: "Seja y um número inteiro tal que, quando somado a 18, o resultado é 65. O valor de y é:",
+      opcoes: ["41", "43", "45", "47", "49"],
+      correta: 3,
+      comentario: "Temos y + 18 = 65. Logo, y = 65 − 18 = 47."
+    },
+    {
+      id: "q62", disciplina: "Raciocínio Lógico", banca: "Instituto Avalia", ano: 2025,
+      enunciado: "Se 6 assistentes administrativos precisam de 16 dias para concluir uma atividade, quantos assistentes, com a mesma eficiência, serão necessários para concluir a mesma atividade em 12 dias?",
+      opcoes: ["6", "8", "10", "12", "16"],
+      correta: 1,
+      comentario: "Grandezas inversamente proporcionais: 6 × 16 = x × 12. Portanto, x = 96 ÷ 12 = 8 assistentes."
+    },
+    {
+      id: "q63", disciplina: "Raciocínio Lógico", banca: "Instituto Avalia", ano: 2025,
+      enunciado: "A soma das idades de Carlos e Milton é 40 anos. Milton tem 4 anos a menos que Carlos. Qual é a idade de Milton?",
+      opcoes: ["18 anos", "20 anos", "23 anos", "25 anos", "28 anos"],
+      correta: 0,
+      comentario: "Se Carlos tem x anos, Milton tem x − 4. Então x + x − 4 = 40; x = 22 e Milton tem 18 anos."
+    },
+    {
+      id: "q64", disciplina: "Raciocínio Lógico", banca: "Instituto Avalia", ano: 2025,
+      enunciado: "Uma empresa recebeu R$ 5.000 por 20 dias de prestação de um serviço de limpeza. Mantido o mesmo valor diário, quantos dias são necessários para receber R$ 7.500?",
+      opcoes: ["23 dias", "25 dias", "28 dias", "30 dias", "33 dias"],
+      correta: 3,
+      comentario: "O valor diário é R$ 5.000 ÷ 20 = R$ 250. Para receber R$ 7.500: 7.500 ÷ 250 = 30 dias."
+    },
+    {
+      id: "q65", disciplina: "Raciocínio Lógico", banca: "Instituto Avalia", ano: 2025,
+      enunciado: "Em um grupo de 30 pessoas, 7 trabalham no período matutino, 3/5 trabalham no período vespertino e as demais trabalham no período noturno. Quantas pessoas trabalham à noite?",
+      opcoes: ["1 pessoa", "3 pessoas", "5 pessoas", "7 pessoas", "9 pessoas"],
+      correta: 2,
+      comentario: "3/5 de 30 = 18 pessoas à tarde. Somando 7 + 18 = 25; restam 5 pessoas no período noturno."
+    },
+    {
+      id: "q66", disciplina: "Raciocínio Lógico", banca: "Instituto Avalia", ano: 2025,
+      enunciado: "Doze assistentes administrativos atendem 16 segurados em 4 horas. Mantida a mesma eficiência, quantos segurados serão atendidos por 15 assistentes em 8 horas?",
+      opcoes: ["90", "40", "80", "60", "50"],
+      correta: 1,
+      comentario: "Regra de três composta: 16 × (15/12) × (8/4) = 40 segurados (gabarito oficial: B)."
+    },
+    {
+      id: "q67", disciplina: "Raciocínio Lógico", banca: "Instituto Avalia", ano: 2025,
+      enunciado: "Uma folha de pagamento totaliza R$ 56.000. Se 1/8 desse valor corresponde ao pagamento de horas extras, qual é o valor das horas extras?",
+      opcoes: ["R$ 13.000", "R$ 11.500", "R$ 10.000", "R$ 8.500", "R$ 7.000"],
+      correta: 4,
+      comentario: "R$ 56.000 ÷ 8 = R$ 7.000."
+    },
+    {
+      id: "q68", disciplina: "Raciocínio Lógico", banca: "Instituto Avalia", ano: 2025,
+      enunciado: "A probabilidade de um assistente administrativo ser convocado é 3/5 e a de um analista previdenciário ser convocado é 2/9. Considerando eventos independentes, qual é a probabilidade de o assistente ser convocado e o analista não ser convocado?",
+      opcoes: ["7/9", "2/15", "7/15", "1/2", "9/15"],
+      correta: 2,
+      comentario: "P = 3/5 × (1 − 2/9) = 3/5 × 7/9 = 21/45 = 7/15."
+    },
+    {
+      id: "q69", disciplina: "Raciocínio Lógico", banca: "Instituto Avalia", ano: 2025,
+      enunciado: "Ao resolver a expressão numérica (√4 × √9)² + (√100 ÷ 2), o resultado é:",
+      opcoes: ["63", "41", "43", "51", "33"],
+      correta: 1,
+      comentario: "(2 × 3)² + (10 ÷ 2) = 36 + 5 = 41 (gabarito oficial: B)."
+    },
+    {
+      id: "q70", disciplina: "Raciocínio Lógico", banca: "Instituto Avalia", ano: 2025,
+      enunciado: "Com base na tabela de balança comercial de 2015 a 2024 apresentada na prova, assinale a afirmação correta.",
+      opcoes: [
+        "As importações diminuíram de 2015 para 2016, de 2019 para 2020 e de 2023 para 2024.",
+        "As exportações diminuíram de 2015 para 2016 e de 2022 para 2023.",
+        "As importações aumentaram ano após ano de 2018 a 2020.",
+        "Saldo positivo significa que as importações são maiores que as exportações.",
+        "As exportações aumentaram ano após ano de 2020 a 2023."
+      ],
+      correta: 4,
+      comentario: "Pelos valores da tabela, as exportações cresceram de 2020 para 2021, 2022 e 2023."
+    },
+    {
+      id: "q71", disciplina: "Informática", banca: "Instituto Avalia", ano: 2025,
+      enunciado: "Um usuário do OneDrive armazena documentos importantes na nuvem e deseja protegê-los contra acessos não autorizados. Qual é a melhor prática de segurança?",
+      opcoes: [
+        "Ativar a Pasta Cofre Pessoal no OneDrive, garantindo uma camada extra de segurança para arquivos sensíveis.",
+        "Usar apenas uma senha forte na conta Microsoft.",
+        "Desativar a sincronização automática.",
+        "Criar múltiplas contas do OneDrive e distribuir os arquivos entre elas.",
+        "Usar o OneDrive apenas para arquivos públicos."
+      ],
+      correta: 0,
+      comentario: "A Pasta Cofre Pessoal oferece uma camada adicional de proteção, com verificação de identidade para acessar arquivos sensíveis."
+    },
+    {
+      id: "q72", disciplina: "Informática", banca: "Instituto Avalia", ano: 2025,
+      enunciado: "Uma organização deseja proteger informações no Microsoft Teams, permitindo acesso apenas a usuários autorizados e controlando permissões de edição e visualização. Qual prática é mais adequada?",
+      opcoes: [
+        "Criar canais públicos em todas as equipes.",
+        "Utilizar canais privados para grupos específicos, restringindo o acesso a usuários selecionados.",
+        "Permitir que qualquer usuário externo entre nos canais sem autorização.",
+        "Desativar a criptografia para melhorar o desempenho.",
+        "Compartilhar arquivos apenas por e-mail."
+      ],
+      correta: 1,
+      comentario: "Canais privados permitem restringir a participação a membros selecionados, ajudando a controlar o acesso às informações."
+    },
+    {
+      id: "q73", disciplina: "Informática", banca: "Instituto Avalia", ano: 2025,
+      enunciado: "No contexto da navegação na internet, qual alternativa descreve corretamente um link absoluto?",
+      opcoes: [
+        "Um link que leva para um local dentro da mesma página.",
+        "Um link que utiliza uma URL completa, incluindo protocolo, domínio e caminho do recurso.",
+        "Um link para outra página do mesmo site, sem especificar o domínio.",
+        "Um link temporário que expira após determinado período.",
+        "Um link acessível somente por usuários autenticados."
+      ],
+      correta: 1,
+      comentario: "Um endereço absoluto contém a URL completa, normalmente incluindo protocolo, domínio e caminho do recurso."
+    },
+    {
+      id: "q74", disciplina: "Informática", banca: "Instituto Avalia", ano: 2025,
+      enunciado: "Qual é a função principal da fonte de alimentação de um computador?",
+      opcoes: [
+        "Converter a corrente alternada da rede elétrica em corrente contínua utilizada pelos componentes internos.",
+        "Regular a temperatura interna do gabinete.",
+        "Armazenar dados temporariamente para acesso rápido pela CPU.",
+        "Gerenciar as conexões de rede.",
+        "Controlar operações de leitura e escrita em discos rígidos e SSDs."
+      ],
+      correta: 0,
+      comentario: "A fonte converte a energia elétrica da rede em tensões contínuas adequadas ao funcionamento dos componentes do computador."
+    },
+    {
+      id: "q75", disciplina: "Informática", banca: "Instituto Avalia", ano: 2025,
+      enunciado: "No Microsoft Word, as quebras são utilizadas para estruturar documentos. Assinale a alternativa que NÃO corresponde a um tipo de quebra existente no Word.",
+      opcoes: ["Quebra de página.", "Quebra de seção.", "Quebra de linha.", "Quebra de parágrafo.", "Quebra de planilha."],
+      correta: 4,
+      comentario: "O Word possui recursos como quebra de página, quebra de seção e quebra de linha. Quebra de planilha não é um tipo de quebra de documento do Word."
+    },
+    {
+      id: "q76", disciplina: "Legislação (Direito Administrativo)", banca: "Instituto Avalia", ano: 2025,
+      enunciado: "De acordo com a Lei Complementar nº 387/2015 do Município de Itupeva/SP, sobre os tipos de nomeação para cargos públicos, assinale a alternativa correta.",
+      opcoes: [
+        "A nomeação em caráter efetivo pode ser realizada para cargos de livre provimento, sem concurso público.",
+        "A nomeação em comissão exige concurso público, independentemente da natureza do cargo.",
+        "Na substituição por período igual ou superior a 15 dias consecutivos, o substituto perceberá a diferença de vencimentos entre as duas situações.",
+        "A nomeação em comissão aplica-se a cargos identificados em lei como de livre provimento; a nomeação efetiva exige aprovação prévia em concurso público.",
+        "A nomeação em substituição refere-se exclusivamente ao impedimento temporário de servidor efetivo."
+      ],
+      correta: 3,
+      comentario: "A nomeação em comissão é destinada aos cargos definidos em lei como de livre provimento. A investidura em cargo efetivo depende de aprovação prévia em concurso público."
+    },
+    {
+      id: "q77", disciplina: "Legislação (Previdenciária)", banca: "Instituto Avalia", ano: 2025,
+      enunciado: "Com base na Lei Complementar nº 388/2015, que trata dos segurados obrigatórios do Itupeva Previdência, assinale a alternativa correta.",
+      opcoes: [
+        "São segurados os servidores efetivos após o estágio probatório e os inativos e pensionistas da Administração Pública direta, autárquica e fundacional dos Poderes Executivo e Legislativo municipais.",
+        "São segurados os servidores efetivos após o estágio probatório, inativos, pensionistas, prefeito, vice-prefeito e vereadores, mesmo sem vínculo efetivo.",
+        "Todos os servidores municipais, inclusive comissionados, são segurados obrigatórios.",
+        "São segurados os servidores que migrarem para o regime por opção formal, os nomeados para cargo efetivo e os inativos e pensionistas da Administração municipal.",
+        "São segurados os comissionados e todos os que reingressarem no serviço público após 1999."
+      ],
+      correta: 3,
+      comentario: "A alternativa D corresponde ao enquadramento indicado no gabarito oficial da prova."
+    },
+    {
+      id: "q78", disciplina: "Legislação (Previdenciária)", banca: "Instituto Avalia", ano: 2025,
+      enunciado: "Maria, servidora pública do Município de Itupeva/SP, solicitou seu desligamento do serviço público por motivos particulares. Conforme a Lei Complementar nº 388/2015, ela poderá continuar como segurada do RPPS municipal?",
+      opcoes: [
+        "Não. Maria perderá a qualidade de segurada ao se desligar do serviço público municipal.",
+        "Não. Perderá a qualidade de segurada, mas terá direito à devolução de todas as contribuições recolhidas.",
+        "Sim. Uma vez segurada, sua vinculação ao regime será vitalícia.",
+        "Não perderá a qualidade de segurada, mas a perda será aplicada exclusivamente aos dependentes.",
+        "Maria poderá decidir livremente se deseja continuar segurada no regime."
+      ],
+      correta: 0,
+      comentario: "Gabarito oficial: A. Ao desligar-se do cargo efetivo municipal, cessa a condição de segurada ativa do RPPS."
+    },
+    {
+      id: "q79", disciplina: "Legislação (LGPD)", banca: "Instituto Avalia", ano: 2025,
+      enunciado: "A Lei Geral de Proteção de Dados Pessoais (LGPD) dispõe sobre o tratamento de dados pessoais por pessoas naturais ou jurídicas, de direito público ou privado, com o objetivo principal de:",
+      opcoes: [
+        "Promover o livre comércio de dados pessoais para fins publicitários.",
+        "Regular dados biométricos exclusivamente para órgãos de segurança pública.",
+        "Garantir a livre circulação de dados pessoais entre empresas, sem restrições.",
+        "Proteger os direitos fundamentais de liberdade e privacidade e o livre desenvolvimento da personalidade da pessoa natural.",
+        "Incentivar a criação de bancos de dados públicos detalhados sobre todos os cidadãos."
+      ],
+      correta: 3,
+      comentario: "O art. 1º da LGPD estabelece como objetivo proteger os direitos fundamentais de liberdade e privacidade e o livre desenvolvimento da personalidade da pessoa natural."
+    },
+    {
+      id: "q80", disciplina: "Legislação (Previdenciária)", banca: "Instituto Avalia", ano: 2025,
+      enunciado: "De acordo com a Lei Complementar nº 388/2015, quem são os beneficiários considerados dependentes de segundo grau do segurado?",
+      opcoes: [
+        "Apenas cônjuges e filhos até 16 anos.",
+        "Pais e irmãos inválidos, desde que comprovada a dependência econômica.",
+        "Filhos maiores de idade e cônjuges.",
+        "Irmãos menores de 21 anos e pais de segurados aposentados.",
+        "Somente os pais, independentemente de comprovação de dependência econômica."
+      ],
+      correta: 1,
+      comentario: "A alternativa B é a indicada no gabarito oficial."
+    },
+    {
+      id: "q81", disciplina: "Direito Administrativo", banca: "Instituto Avalia", ano: 2025,
+      enunciado: "O princípio administrativo que determina que a Administração Pública deve adequar os meios aos fins, buscando a melhor relação entre a eficácia da medida e o ônus imposto aos administrados, é denominado:",
+      opcoes: ["Razoabilidade.", "Segurança jurídica.", "Especialidade.", "Continuidade do serviço público.", "Proporcionalidade."],
+      correta: 4,
+      comentario: "O princípio da proporcionalidade exige adequação entre meios e fins, necessidade da medida e equilíbrio entre benefícios e restrições impostas."
+    },
+    {
+      id: "q82", disciplina: "Direito Administrativo", banca: "Instituto Avalia", ano: 2025,
+      enunciado: "Como são denominados os princípios da Administração Pública que não estão expressamente previstos no art. 37 da Constituição Federal, mas podem ser reconhecidos no ordenamento jurídico?",
+      opcoes: ["Princípios explícitos.", "Princípios implícitos.", "Princípios terciários.", "Princípios organizativos.", "Princípios comutativos."],
+      correta: 1,
+      comentario: "Princípios implícitos não aparecem necessariamente de forma literal no art. 37, mas decorrem do sistema constitucional e administrativo."
+    },
+    {
+      id: "q83", disciplina: "Gestão de Projetos", banca: "Instituto Avalia", ano: 2025,
+      enunciado: "O planejamento é a função administrativa por meio da qual as atividades são desenhadas e os resultados são fixados. Qual princípio determina que todos os aspectos envolvidos no planejamento devem atuar de maneira interdependente?",
+      opcoes: ["Planejamento coordenado.", "Planejamento participativo.", "Planejamento transitório.", "Planejamento integrado.", "Planejamento permanente."],
+      correta: 3,
+      comentario: "O planejamento integrado considera a interdependência entre as partes da organização e articula os diferentes planos e atividades."
+    },
+    {
+      id: "q84", disciplina: "Gestão de Pessoas", banca: "Instituto Avalia", ano: 2025,
+      enunciado: "As políticas de Recursos Humanos devem ter determinada característica, ou seja, devem ser coerentes em sua aplicação em todos os níveis e áreas da organização. Qual é essa característica?",
+      opcoes: ["Estabilidade.", "Flexibilidade.", "Simplicidade.", "Consistência.", "Generalidade."],
+      correta: 3,
+      comentario: "Consistência significa manter coerência na aplicação das políticas de Recursos Humanos em diferentes níveis e áreas."
+    },
+    {
+      id: "q85", disciplina: "Gestão de Pessoas", banca: "Instituto Avalia", ano: 2025,
+      enunciado: "Qual modelo de planejamento de Recursos Humanos mapeia entradas, saídas, promoções e transferências de pessoas na organização, para compreender a necessidade histórica de pessoal?",
+      opcoes: [
+        "Modelo baseado em segmentos de cargos.",
+        "Modelo baseado na procura estimada por produto ou serviço.",
+        "Modelo baseado no fluxo de pessoal.",
+        "Modelo de planejamento integrado.",
+        "Modelo de substituição de postos-chave."
+      ],
+      correta: 2,
+      comentario: "O modelo baseado no fluxo de pessoal acompanha movimentações como admissões, desligamentos, promoções e transferências."
+    },
+    {
+      id: "q86", disciplina: "Gestão de Pessoas", banca: "Instituto Avalia", ano: 2025,
+      enunciado: "Segundo a classificação de Katzenbach e Smith, como é denominado o grupo que atende às condições de uma equipe real e possui comprometimento profundo entre seus membros, buscando também o crescimento pessoal de cada um?",
+      opcoes: ["Equipe potencial.", "Grupo de trabalho.", "Equipe de alto desempenho.", "Pseudoequipe.", "Equipe real."],
+      correta: 2,
+      comentario: "Gabarito oficial: C (Equipe de alto desempenho)."
+    },
+    {
+      id: "q87", disciplina: "Gestão de Processos", banca: "Instituto Avalia", ano: 2025,
+      enunciado: "Os processos que excedem a estrutura dos órgãos públicos e envolvem diversos setores da Administração Pública são denominados, de acordo com o Ministério do Planejamento:",
+      opcoes: ["Verticais.", "Transversais.", "Superiores.", "Horizontais.", "Inferiores."],
+      correta: 1,
+      comentario: "Processos transversais atravessam diferentes unidades ou órgãos e exigem articulação entre setores."
+    },
+    {
+      id: "q88", disciplina: "Gestão de Pessoas", banca: "Instituto Avalia", ano: 2025,
+      enunciado: "Qual é a habilidade de lidar com o próprio comportamento, que exige autoconhecimento, controle emocional, automotivação e reconhecimento dos sentimentos?",
+      opcoes: ["Inteligência intrapessoal.", "Inteligência emocional.", "Inteligência setorial.", "Inteligência interpessoal.", "Inteligência motora."],
+      correta: 0,
+      comentario: "A inteligência intrapessoal está relacionada ao autoconhecimento e à compreensão dos próprios sentimentos e comportamentos."
+    },
+    {
+      id: "q89", disciplina: "Comunicação Organizacional", banca: "Instituto Avalia", ano: 2025,
+      enunciado: "No processo de comunicação organizacional, a circunstância ou estrutura pela qual as mensagens são passadas do emissor ao receptor é denominada:",
+      opcoes: ["Objetivo.", "Meio.", "Canal.", "Estímulo.", "Situação."],
+      correta: 2,
+      comentario: "O canal de comunicação é o meio pelo qual a mensagem é transmitida do emissor ao receptor."
+    },
+    {
+      id: "q90", disciplina: "Redação Oficial", banca: "Instituto Avalia", ano: 2025,
+      enunciado: "Na redação oficial, a articulação da linguagem comum ou técnica para a perfeita compreensão da ideia, com escolha de palavras que não produzam duplo sentido, é denominada:",
+      opcoes: ["Objetividade.", "Concisão.", "Padronização.", "Precisão.", "Coesão."],
+      correta: 3,
+      comentario: "Precisão é a escolha adequada de palavras e expressões para transmitir a mensagem de forma clara e sem ambiguidades."
+    },
+    {
+      id: "q91", disciplina: "Direito Constitucional", banca: "Instituto Avalia", ano: 2025,
+      enunciado: "O direito à liberdade é garantido pela Constituição Federal de 1988. Qual alternativa melhor descreve esse direito?",
+      opcoes: [
+        "É absoluto e pode ser exercido sem qualquer limitação.",
+        "Pode ser restringido em qualquer circunstância, conforme decisão governamental.",
+        "É condicionado apenas à moralidade pública.",
+        "É garantido, mas pode sofrer restrições previstas em lei e em situações excepcionais, considerando a proteção de outros direitos.",
+        "Pode ser retirado de qualquer indivíduo a qualquer momento, desde que exista decisão judicial."
+      ],
+      correta: 3,
+      comentario: "Os direitos fundamentais não são absolutos. Seu exercício deve respeitar a Constituição, a legislação e os direitos de outras pessoas."
+    },
+    {
+      id: "q92", disciplina: "Direito Constitucional", banca: "Instituto Avalia", ano: 2025,
+      enunciado: "Sobre a organização do Estado brasileiro e a separação dos Poderes, assinale a alternativa correta.",
+      opcoes: [
+        "O Brasil adota a forma de Estado unitário, com concentração de poder na esfera federal.",
+        "O Brasil adota o sistema presidencialista, com eleição direta do presidente e separação entre os Poderes Executivo, Legislativo e Judiciário.",
+        "O sistema de governo brasileiro é parlamentarista.",
+        "A separação dos Poderes não é absoluta, existindo mecanismos constitucionais de controles e funções atípicas.",
+        "O Brasil adota a forma de governo monárquica."
+      ],
+      correta: 1,
+      comentario: "O Brasil é uma República Federativa e adota o presidencialismo. A separação dos Poderes convive com mecanismos de freios e contrapesos."
+    },
+    {
+      id: "q93", disciplina: "Direito Administrativo", banca: "Instituto Avalia", ano: 2025,
+      enunciado: "No Direito Administrativo, o princípio segundo o qual o agente público e a Administração Pública só podem agir quando houver autorização legal é denominado:",
+      opcoes: ["Razoabilidade.", "Supremacia do interesse público.", "Legalidade.", "Eficiência.", "Motivação."],
+      correta: 2,
+      comentario: "O princípio da legalidade determina que a Administração Pública atue conforme a lei e o ordenamento jurídico."
+    },
+    {
+      id: "q94", disciplina: "Direito Administrativo", banca: "Instituto Avalia", ano: 2025,
+      enunciado: "Sobre a improbidade administrativa, assinale a alternativa correta.",
+      opcoes: [
+        "A improbidade administrativa abrange somente o enriquecimento ilícito.",
+        "Constitui ato de improbidade que cause lesão ao erário qualquer ação ou omissão dolosa que provoque, de forma efetiva e comprovada, perda patrimonial, desvio, apropriação, malbaratamento ou dilapidação de bens ou haveres das entidades protegidas.",
+        "A improbidade só ocorre quando há prejuízo direto e imediato ao patrimônio público.",
+        "A improbidade está restrita a agentes públicos de nível superior.",
+        "O agente público pode praticar atos ilícitos se alegar intenção de beneficiar o interesse público."
+      ],
+      correta: 1,
+      comentario: "A Lei nº 8.429/1992, após as alterações da Lei nº 14.230/2021, exige dolo e perda patrimonial efetiva e comprovada para lesão ao erário."
+    },
+    {
+      id: "q95", disciplina: "Legislação (Previdenciária)", banca: "Instituto Avalia", ano: 2025,
+      enunciado: "Sobre o Regime Próprio de Previdência Social (RPPS), assinale a alternativa correta.",
+      opcoes: [
+        "O RPPS é destinado exclusivamente aos servidores federais.",
+        "O RPPS é mantido somente por contribuições dos servidores, sem participação do ente público.",
+        "O RPPS deve assegurar benefícios previdenciários aos servidores públicos titulares de cargo efetivo, conforme as regras legais, sendo de responsabilidade do respectivo ente federativo.",
+        "O RPPS é facultativo, permitindo ao servidor escolher entre RPPS e RGPS.",
+        "O RPPS é financiado exclusivamente pelo Governo Federal."
+      ],
+      correta: 2,
+      comentario: "O RPPS é o regime previdenciário dos titulares de cargos efetivos de cada ente federativo."
     }
   ];
 
@@ -396,18 +940,30 @@
   const DISCIPLINA_MAP = {
     "Legislação (LGPD & Licitações)": [
       "Legislação (LGPD)",
-      "Legislação (Licitações)"
+      "Legislação (Licitações)",
+      "Legislação (Direito Digital)"
     ],
     "Governança de TI & Controles": ["Governança de TI"],
     "Governança de TI": ["Governança de TI"],
     "Direito Constitucional": ["Direito Constitucional"],
-    "Direito Administrativo": ["Direito Administrativo"],
+    "Direito Administrativo": [
+      "Direito Administrativo",
+      "Legislação (Direito Administrativo)"
+    ],
     "Raciocínio Lógico": ["Raciocínio Lógico"],
     "Banco de Dados & SQL": ["Banco de Dados & SQL"],
     "Segurança da Informação": ["Segurança da Informação"],
     "Gestão de Projetos": ["Gestão de Projetos"],
     "Legislação (LGPD)": ["Legislação (LGPD)"],
-    "Legislação (Licitações)": ["Legislação (Licitações)"]
+    "Legislação (Licitações)": ["Legislação (Licitações)"],
+    "Inteligência Artificial": ["Inteligência Artificial"],
+    "Atualidades": ["Atualidades"],
+    "Informática": ["Informática"],
+    "Legislação (Previdenciária)": ["Legislação (Previdenciária)"],
+    "Gestão de Pessoas": ["Gestão de Pessoas"],
+    "Gestão de Processos": ["Gestão de Processos"],
+    "Comunicação Organizacional": ["Comunicação Organizacional"],
+    "Redação Oficial": ["Redação Oficial"]
   };
 
   function resolverDisciplinasDoPeso(nomePeso) {
@@ -437,10 +993,7 @@
       };
     }
 
-    if (
-      typeof salva === "object" &&
-      typeof salva.escolhida === "number"
-    ) {
+    if (typeof salva === "object" && typeof salva.escolhida === "number") {
       return {
         escolhida: salva.escolhida,
         correta: typeof salva.correta === "boolean"
@@ -512,10 +1065,7 @@
     const q = filtradas[stateLocal.indice];
 
     const rawSalva = q
-      ? (
-          safeState.respostasBanco[q.id] ??
-          safeState.respostas?.[q.id]
-        )
+      ? (safeState.respostasBanco[q.id] ?? safeState.respostas?.[q.id])
       : null;
 
     const salva = q ? normalizarResposta(rawSalva, q) : null;
@@ -570,7 +1120,7 @@
             ` : ""}
           </div>
 
-          <h2 style="font-size:1.1rem;margin:0 0 12px;">
+          <h2 style="font-size:1.1rem;margin:0 0 12px;white-space:pre-line;">
             ${esc(q.enunciado)}
           </h2>
 
