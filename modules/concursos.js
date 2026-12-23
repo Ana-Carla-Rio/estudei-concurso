@@ -12,6 +12,22 @@
     });
   }
 
+  function dataParaNumero(data) {
+    if (!data || !/^\d{2}\/\d{2}\/\d{4}$/.test(data)) {
+      return Number.MAX_SAFE_INTEGER;
+    }
+
+    const partes = data.split("/");
+    return Number(partes[2] + partes[1] + partes[0]);
+  }
+
+  function ordenarConcursos(concursos) {
+    return [...concursos].sort(function (a, b) {
+      return dataParaNumero(a.janelaProva) -
+        dataParaNumero(b.janelaProva);
+    });
+  }
+
   function normalizarResposta(raw, questao) {
     if (raw === undefined || raw === null) return null;
 
@@ -72,9 +88,7 @@
 
       feitas++;
 
-      if (resposta.correta) {
-        acertos++;
-      }
+      if (resposta.correta) acertos++;
     });
 
     return {
@@ -114,11 +128,7 @@
       <section style="margin:16px 0;">
         <h3>Editais e documentos oficiais</h3>
 
-        <div style="
-          display:flex;
-          flex-direction:column;
-          gap:9px;
-        ">
+        <div style="display:flex;flex-direction:column;gap:9px;">
           ${documentos.map(function (documento) {
             if (!documento.url) return "";
 
@@ -153,6 +163,48 @@
                 >
                   Abrir documento ↗
                 </a>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      </section>
+    `;
+  }
+
+  function renderCargos(concurso) {
+    const cargos = Array.isArray(concurso.cargos)
+      ? concurso.cargos
+      : [];
+
+    if (!cargos.length) return "";
+
+    return `
+      <section style="margin:14px 0;">
+        <h3>Cargos acompanhados</h3>
+
+        <div style="display:grid;gap:8px;">
+          ${cargos.map(function (cargo) {
+            return `
+              <div style="
+                padding:11px;
+                border:1px solid var(--border-soft);
+                border-radius:var(--radius-sm);
+              ">
+                <strong>${esc(cargo.cargo || "Cargo")}</strong>
+
+                ${cargo.escolaridade ? `
+                  <div class="muted">
+                    ${esc(cargo.escolaridade)}
+                  </div>
+                ` : ""}
+
+                ${cargo.dataProva ? `
+                  <div style="margin-top:5px;">
+                    <span class="pill pill-sky">
+                      Prova: ${esc(cargo.dataProva)}
+                    </span>
+                  </div>
+                ` : ""}
               </div>
             `;
           }).join("")}
@@ -216,7 +268,7 @@
             </span>
 
             <span class="pill pill-sky">
-              ${esc(concurso.janelaProva || "Data a confirmar")}
+              Prova: ${esc(concurso.janelaProva || "Data a confirmar")}
             </span>
 
             <span class="pill pill-peach">
@@ -224,6 +276,8 @@
             </span>
           </div>
         </div>
+
+        ${renderCargos(concurso)}
 
         <p class="muted">
           <strong>Foco atual:</strong>
@@ -297,16 +351,10 @@
 
           ${aulas.length ? `
             <div style="display:grid;gap:9px;">
-
               ${aulas.map(function (aula, indice) {
                 const idAula = aula.id || "aula-" + indice;
-
-                const chave =
-                  concurso.id + ":" + idAula;
-
-                const emPreparacao =
-                  aulaEmPreparacao(aula);
-
+                const chave = concurso.id + ":" + idAula;
+                const emPreparacao = aulaEmPreparacao(aula);
                 const marcada =
                   !emPreparacao &&
                   Boolean(state.aulasConcluidas[chave]);
@@ -359,7 +407,6 @@
                   </label>
                 `;
               }).join("")}
-
             </div>
           ` : `
             <p class="muted">
@@ -370,7 +417,6 @@
         </section>
 
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-
           ${detalhe
             ? `
               <button
@@ -391,7 +437,6 @@
               </button>
             `
           }
-
         </div>
 
       </article>
@@ -415,9 +460,12 @@
     localState.container = container;
     localState.state = safeState;
 
-    const concursos = Array.isArray(window.CONCURSOS_ALVO)
-      ? window.CONCURSOS_ALVO
-      : [];
+    const concursosOriginais =
+      Array.isArray(window.CONCURSOS_ALVO)
+        ? window.CONCURSOS_ALVO
+        : [];
+
+    const concursos = ordenarConcursos(concursosOriginais);
 
     if (!concursos.length) {
       container.innerHTML = `
@@ -465,7 +513,8 @@
           <h2>Meus concursos</h2>
 
           <p class="muted">
-            Acompanhe suas aulas, disciplinas e desempenho.
+            Concursos organizados pela data da prova,
+            da mais próxima para a mais distante.
           </p>
 
           <span class="pill pill-lavender">
