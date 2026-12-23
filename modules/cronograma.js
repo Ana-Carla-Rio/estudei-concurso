@@ -12,18 +12,19 @@
     { id: "dom", label: "Domingo" }
   ];
 
+  // Grade organizada pela proximidade das provas.
   const GRADE_BASE = {
     seg: [
       {
         id: "b1",
-        disciplina: "Direito Administrativo",
-        tipo: "Lei seca + questões",
+        disciplina: "Banco de Dados & SQL",
+        tipo: "SUS — teoria e prática de consultas",
         minutos: 50
       },
       {
         id: "b2",
-        disciplina: "Legislação (Licitações)",
-        tipo: "Revisão ativa",
+        disciplina: "Gestão de Projetos",
+        tipo: "SUS — EAP/WBS, escopo e questões",
         minutos: 40
       }
     ],
@@ -31,14 +32,14 @@
     ter: [
       {
         id: "b1",
-        disciplina: "Governança de TI",
-        tipo: "ITIL 4 & COBIT",
+        disciplina: "Direito Administrativo",
+        tipo: "SUS — teoria, legislação e questões",
         minutos: 50
       },
       {
         id: "b2",
-        disciplina: "Banco de Dados & SQL",
-        tipo: "Prática de consultas",
+        disciplina: "Legislação (LGPD)",
+        tipo: "SUS — aplicação no Poder Público",
         minutos: 40
       }
     ],
@@ -46,29 +47,29 @@
     qua: [
       {
         id: "b1",
-        disciplina: "Legislação (LGPD)",
-        tipo: "Princípios + questões",
-        minutos: 45
+        disciplina: "Banco de Dados & SQL",
+        tipo: "SUS — exercícios e revisão",
+        minutos: 50
       },
       {
         id: "b2",
-        disciplina: "Raciocínio Lógico",
-        tipo: "Equivalências e negações",
-        minutos: 45
+        disciplina: "Gestão de Projetos",
+        tipo: "SUS — revisão ativa",
+        minutos: 40
       }
     ],
 
     qui: [
       {
         id: "b1",
-        disciplina: "Direito Constitucional",
-        tipo: "Arts. 5º, 6º e 37",
+        disciplina: "Direito Administrativo",
+        tipo: "SUS — lei seca e questões",
         minutos: 50
       },
       {
         id: "b2",
-        disciplina: "Segurança da Informação",
-        tipo: "Controles e MFA",
+        disciplina: "Legislação (LGPD)",
+        tipo: "SUS — princípios e questões",
         minutos: 40
       }
     ],
@@ -76,15 +77,15 @@
     sex: [
       {
         id: "b1",
-        disciplina: "Gestão de Projetos",
-        tipo: "EAP/WBS + revisão",
+        disciplina: "Revisão de Erros",
+        tipo: "SUS — caderno de erros",
         minutos: 45
       },
       {
         id: "b2",
-        disciplina: "Revisão de Erros",
-        tipo: "Caderno do banco",
-        minutos: 45
+        disciplina: "Flashcards",
+        tipo: "Revisão espaçada do SUS",
+        minutos: 30
       }
     ],
 
@@ -92,30 +93,36 @@
       {
         id: "b1",
         disciplina: "Simulado Cronometrado",
-        tipo: "10 a 20 questões",
+        tipo: "SUS — simulado do cargo 402",
         minutos: 60
       },
       {
         id: "b2",
-        disciplina: "Flashcards",
-        tipo: "Repetição espaçada",
-        minutos: 30
+        disciplina: "Revisão de Erros",
+        tipo: "Correção e análise do simulado",
+        minutos: 40
       }
     ],
 
     dom: [
       {
         id: "b1",
-        disciplina: "Aulas em atraso",
-        tipo: "Fechamento da semana",
-        minutos: 50
+        disciplina: "Governança de TI",
+        tipo: "Preparação compartilhada — SP Águas e TRT-4",
+        minutos: 40
+      },
+      {
+        id: "b2",
+        disciplina: "Banco de Dados & SQL",
+        tipo: "Questões de revisão — SP Águas e TRT-4",
+        minutos: 40
       }
     ]
   };
 
   const localUi = {
     diaAtivo: "TODOS",
-    novoDisciplina: "Direito Administrativo",
+    novoDisciplina: "Banco de Dados & SQL",
     novoTipo: "Revisão + questões",
     novoMinutos: 40
   };
@@ -137,18 +144,28 @@
       !safeState.cronogramaConfig ||
       typeof safeState.cronogramaConfig !== "object"
     ) {
-      safeState.cronogramaConfig = {
-        focoPrincipalId: "sp-aguas",
-        metaMinutosDia: 90,
-        blocosExtras: {}
-      };
+      safeState.cronogramaConfig = {};
     }
 
-    if (
-      !safeState.cronogramaConfig.blocosExtras ||
-      typeof safeState.cronogramaConfig.blocosExtras !== "object"
-    ) {
-      safeState.cronogramaConfig.blocosExtras = {};
+    const config = safeState.cronogramaConfig;
+
+    if (!config.blocosExtras ||
+        typeof config.blocosExtras !== "object") {
+      config.blocosExtras = {};
+    }
+
+    // Atualiza o foco padrão uma única vez.
+    if (config.versaoGrade !== 2) {
+      config.focoPrincipalId = "saude-fns";
+      config.versaoGrade = 2;
+    }
+
+    if (!config.focoPrincipalId) {
+      config.focoPrincipalId = "saude-fns";
+    }
+
+    if (!config.metaMinutosDia) {
+      config.metaMinutosDia = 90;
     }
 
     if (
@@ -270,7 +287,17 @@
         );
 
     container.innerHTML = `
-      <!-- INDICADORES -->
+      <section class="card" style="margin-bottom:16px;">
+        <h2>Plano de estudos por data de prova</h2>
+
+        <p class="muted">
+          A prioridade inicial é o Ministério da Saúde,
+          cargo 402, com prova prevista para 17/01/2027.
+          Depois, o planejamento contempla SP Águas,
+          TRT-4 e CETESB.
+        </p>
+      </section>
+
       <div class="grid-kpi" style="margin-bottom:16px;">
 
         <div class="card card-pastel-mint">
@@ -301,10 +328,7 @@
         <div class="card card-pastel-peach">
           <div class="kpi-label">Concurso em foco</div>
 
-          <div
-            class="kpi-value"
-            style="font-size:1.1rem;"
-          >
+          <div class="kpi-value" style="font-size:1.1rem;">
             ${focoAtual
               ? escaparHTML(focoAtual.orgao)
               : "Geral"}
@@ -313,7 +337,6 @@
 
       </div>
 
-      <!-- CONFIGURAÇÕES -->
       <article class="card" style="margin-bottom:16px;">
 
         <div
@@ -396,7 +419,6 @@
 
         </div>
 
-        <!-- ADICIONAR BLOCO -->
         <div
           class="toolbar"
           style="margin-top:12px;flex-wrap:wrap;"
@@ -460,10 +482,8 @@
           </button>
 
         </div>
-
       </article>
 
-      <!-- GRADE SEMANAL -->
       <div
         class="schedule-grid"
         style="
@@ -503,9 +523,7 @@
               >
 
                 <div>
-                  <h2
-                    style="margin:0;font-size:1.05rem;"
-                  >
+                  <h2 style="margin:0;font-size:1.05rem;">
                     ${dia.label}
                   </h2>
 
@@ -626,7 +644,6 @@
       </div>
     `;
 
-    // ALTERAR CONCURSO EM FOCO
     container.querySelector("#cron-foco")
       ?.addEventListener("change", (evento) => {
         safeState.cronogramaConfig.focoPrincipalId =
@@ -636,14 +653,12 @@
         render(container, safeState);
       });
 
-    // FILTRAR DIA
     container.querySelector("#cron-dia")
       ?.addEventListener("change", (evento) => {
         localUi.diaAtivo = evento.target.value;
         render(container, safeState);
       });
 
-    // LIMPAR MARCAÇÕES
     container.querySelector("#cron-reset-checks")
       ?.addEventListener("click", () => {
         const confirmar = window.confirm(
@@ -658,7 +673,6 @@
         render(container, safeState);
       });
 
-    // ADICIONAR BLOCO
     container.querySelector("#cron-add-btn")
       ?.addEventListener("click", () => {
         const diaId =
@@ -671,10 +685,9 @@
           container.querySelector("#cron-add-tipo")?.value || ""
         ).trim();
 
-        const campoMinutos =
-          container.querySelector("#cron-add-min");
-
-        const minutos = Number(campoMinutos?.value);
+        const minutos = Number(
+          container.querySelector("#cron-add-min")?.value
+        );
 
         if (!tipo) {
           window.alert("Informe o tipo de estudo.");
@@ -715,7 +728,6 @@
         render(container, safeState);
       });
 
-    // MARCAR BLOCO COMO CONCLUÍDO
     container.querySelectorAll("[data-cron-id]")
       .forEach((checkbox) => {
         checkbox.addEventListener("change", () => {
@@ -731,7 +743,6 @@
         });
       });
 
-    // REMOVER BLOCO EXTRA
     container.querySelectorAll("[data-rem-id]")
       .forEach((botao) => {
         botao.addEventListener("click", () => {
@@ -744,9 +755,9 @@
           safeState.cronogramaConfig.blocosExtras[diaId] =
             lista.filter((bloco) => bloco.id !== blocoId);
 
-          const chave = `${diaId}:${blocoId}`;
-
-          delete safeState.cronogramaConcluido[chave];
+          delete safeState.cronogramaConcluido[
+            `${diaId}:${blocoId}`
+          ];
 
           salvarEstado();
           render(container, safeState);
