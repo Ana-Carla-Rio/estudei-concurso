@@ -8,7 +8,7 @@
     {
       id: "portugues",
       nome: "Português",
-      concursos: ["sp-aguas", "cetesb", "trf3", "trt4", "saude-fns", "saude-admin", "tjsp"],
+      concursos: ["sp-aguas", "cetesb", "trf3", "trt4", "saude-fns", "saude-admin"],
       topicos: [
         {
           id: "pt-interpretacao",
@@ -32,7 +32,7 @@
     {
       id: "direito-administrativo",
       nome: "Direito Administrativo",
-      concursos: ["sp-aguas", "trf3", "trt4", "saude-fns", "saude-admin", "tjsp"],
+      concursos: ["sp-aguas", "trf3", "trt4", "saude-fns", "saude-admin"],
       topicos: [
         {
           id: "da-atos-autotutela",
@@ -54,7 +54,7 @@
     {
       id: "legislacao-lgpd-licitacoes",
       nome: "Legislação (LGPD & Licitações)",
-      concursos: ["sp-aguas", "saude-fns", "saude-admin", "tjsp"],
+      concursos: ["sp-aguas", "saude-fns", "saude-admin"],
       topicos: [
         {
           id: "leg-14133-pregao",
@@ -111,7 +111,7 @@
     {
       id: "raciocinio-logico",
       nome: "Raciocínio Lógico",
-      concursos: ["sp-aguas", "trt4", "tjsp"],
+      concursos: ["sp-aguas", "trt4"],
       topicos: [
         {
           id: "rl-equivalencias",
@@ -154,8 +154,6 @@
     });
 
     if (concurso) return concurso.orgao;
-
-    if (id === "tjsp") return "TJSP (cadastro pendente)";
 
     return id;
   }
