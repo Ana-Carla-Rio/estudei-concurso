@@ -1,3 +1,4 @@
+
 (function () {
   const banco = [
     {
@@ -306,19 +307,6 @@
         { disciplina: "Direito Administrativo", peso: 25 },
         { disciplina: "Legislação (LGPD)", peso: 20 }
       ]
-    },
-    {
-      id: "tjsp",
-      orgao: "TJSP",
-      cargo: "Oficial de Justiça",
-      janelaProva: "Acompanhar edital",
-      prioridade: "Média",
-      pesos: [
-        { disciplina: "Direito Constitucional", peso: 35 },
-        { disciplina: "Direito Administrativo", peso: 30 },
-        { disciplina: "Raciocínio Lógico", peso: 20 },
-        { disciplina: "Legislação (LGPD)", peso: 15 }
-      ]
     }
   ];
 
@@ -537,7 +525,7 @@
             </span>
 
             <span class="pill pill-mint">
-              ${esc(q.banca)} · ${esc(q.ano)}
+              ${esc(q.banca)}
             </span>
 
             ${
