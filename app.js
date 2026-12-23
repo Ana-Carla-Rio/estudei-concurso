@@ -1,534 +1,390 @@
+(function () {
+  "use strict";
 
-const STORAGE_KEY = "estudei_concurso_state_v1";
+  const STORAGE_KEY = "estudei_concurso_state_v1";
 
-// =========================================
-// ESTADO PADRÃO DA APLICAÇÃO
-// =========================================
+  const ABAS = [
+    { id: "dashboard", label: "Painel" },
+    { id: "concursos", label: "Concursos" },
+    { id: "questoes", label: "Questões" },
+    { id: "cronograma", label: "Cronograma" },
+    { id: "simulados", label: "Simulados" },
+    { id: "flashcards", label: "Flashcards" },
+    { id: "pomodoro", label: "Pomodoro" },
+    { id: "biblioteca", label: "Biblioteca" }
+  ];
 
-const DEFAULT_STATE = {
-  respostas: {},
-  simulados: [],
-
-  pomodoros: 0,
-  pomodoroCiclos: 0,
-  pomodoroHistorico: [],
-  minutosFoco: 0,
-
-  diasAtivos: [],
-
-  concursos: [],
-  aulasConcluidas: {},
-
-  materiasConcluidas: {},
-
-  // Progresso dos conteúdos da Biblioteca
-  bibliotecaConcluidos: {},
-
-  // Respostas dos exercícios da Biblioteca
-  bibliotecaExercicios: {},
-
-  cronograma: {
-    Segunda: [
-      {
-        titulo: "Direito Constitucional - Art. 5º e 6º",
-        feito: false
+  function criarEstadoPadrao() {
+    return {
+      abaAtiva: "dashboard",
+      respostas: {},
+      respostasBanco: {},
+      cronogramaConfig: {
+        focoPrincipalId: "saude-fns",
+        metaMinutosDia: 90,
+        blocosExtras: {},
+        versaoGrade: 3
+      },
+      cronogramaConcluido: {},
+      aulasConcluidas: {},
+      flashcardsRevisados: {},
+      pomodoro: {
+        minutosFoco: 25,
+        minutosPausa: 5,
+        ciclosConcluidos: 0
       }
-    ],
-
-    Terça: [
-      {
-        titulo: "Governança de TI - ITIL 4",
-        feito: false
-      }
-    ],
-
-    Quarta: [
-      {
-        titulo: "Direito Administrativo - Atos",
-        feito: false
-      }
-    ],
-
-    Quinta: [
-      {
-        titulo: "Raciocínio Lógico - Condicional",
-        feito: false
-      }
-    ],
-
-    Sexta: [
-      {
-        titulo: "Revisão de Flashcards + Questões",
-        feito: false
-      }
-    ],
-
-    Sábado: [
-      {
-        titulo: "Simulado Cronometrado",
-        feito: false
-      }
-    ]
-  },
-
-  flashcardsProgresso: {},
-  flashcardsCustom: [],
-  flashcardsRevisados: {}
-};
-
-// =========================================
-// METADADOS DAS TELAS
-// =========================================
-
-const VIEW_META = {
-  progresso: {
-    title: "Progresso",
-    subtitle: "Visão geral do desempenho, ciclos e metas semanais."
-  },
-
-  concursos: {
-    title: "Concursos",
-    subtitle: "Acompanhe concursos, bancas, cargos, editais e disciplinas."
-  },
-
-  materias: {
-    title: "Matérias",
-    subtitle: "Conteúdo programático e progresso compartilhado entre concursos."
-  },
-
-  biblioteca: {
-    title: "Biblioteca de Estudos",
-    subtitle: "Conteúdos compartilhados, preparação específica e documentos oficiais."
-  },
-
-  questoes: {
-    title: "Questões",
-    subtitle: "Resolva questões filtradas por disciplina e confira comentários."
-  },
-
-  simulados: {
-    title: "Simulados",
-    subtitle: "Treino cronometrado com relatório final por matéria."
-  },
-
-  cronograma: {
-    title: "Cronograma",
-    subtitle: "Organize blocos semanais e marque o que já concluiu."
-  },
-
-  flashcards: {
-    title: "Flashcards",
-    subtitle: "Memorização ativa com virada de cartão e dificuldade."
-  },
-
-  pomodoro: {
-    title: "Pomodoro",
-    subtitle: "Ciclos de foco com registro automático no seu progresso."
+    };
   }
-};
 
-// =========================================
-// FUNÇÃO AUXILIAR PARA VALIDAR OBJETOS
-// =========================================
+  function carregarEstado() {
+    const padrao = criarEstadoPadrao();
 
-function isPlainObject(valor) {
-  return (
-    valor !== null &&
-    typeof valor === "object" &&
-    !Array.isArray(valor)
-  );
-}
-
-// =========================================
-// APLICAÇÃO PRINCIPAL
-// =========================================
-
-window.App = {
-
-  state: null,
-
-  _toastTimer: null,
-
-  // =======================================
-  // CARREGAR DADOS
-  // =======================================
-
-  loadState() {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
+      const bruto = window.localStorage.getItem(STORAGE_KEY);
+      if (!bruto) return padrao;
 
-      const parsed = raw ? JSON.parse(raw) : {};
+      const parsed = JSON.parse(bruto);
+      if (!parsed || typeof parsed !== "object") return padrao;
 
-      const dados = isPlainObject(parsed)
-        ? parsed
-        : {};
-
-      this.state = {
-        ...DEFAULT_STATE,
-        ...dados,
-
-        // QUESTÕES
-        respostas: isPlainObject(dados.respostas)
-          ? dados.respostas
-          : {},
-
-        // SIMULADOS
-        simulados: Array.isArray(dados.simulados)
-          ? dados.simulados
-          : [],
-
-        // DIAS ATIVOS
-        diasAtivos: Array.isArray(dados.diasAtivos)
-          ? dados.diasAtivos
-          : [],
-
-        // CONCURSOS
-        concursos: Array.isArray(dados.concursos)
-          ? dados.concursos
-          : [],
-
-        // AULAS CONCLUÍDAS
-        aulasConcluidas: isPlainObject(dados.aulasConcluidas)
-          ? dados.aulasConcluidas
-          : {},
-
-        // MATÉRIAS CONCLUÍDAS
-        materiasConcluidas: isPlainObject(dados.materiasConcluidas)
-          ? dados.materiasConcluidas
-          : {},
-
-        // PROGRESSO DA BIBLIOTECA
-        bibliotecaConcluidos:
-          isPlainObject(dados.bibliotecaConcluidos)
-            ? dados.bibliotecaConcluidos
-            : {},
-
-        // RESPOSTAS DOS EXERCÍCIOS DA BIBLIOTECA
-        bibliotecaExercicios:
-          isPlainObject(dados.bibliotecaExercicios)
-            ? dados.bibliotecaExercicios
-            : {},
-
-        // POMODORO
-        pomodoros: Number(dados.pomodoros) || 0,
-
-        pomodoroCiclos:
-          Number(dados.pomodoroCiclos ?? dados.pomodoros) || 0,
-
-        pomodoroHistorico:
-          Array.isArray(dados.pomodoroHistorico)
-            ? dados.pomodoroHistorico
-            : [],
-
-        minutosFoco: Number(dados.minutosFoco) || 0,
-
-        // CRONOGRAMA
-        cronograma: {
-          ...DEFAULT_STATE.cronograma,
-
-          ...(isPlainObject(dados.cronograma)
-            ? dados.cronograma
-            : {})
+      return {
+        ...padrao,
+        ...parsed,
+        respostas: {
+          ...(parsed.respostas || {})
         },
-
-        // FLASHCARDS
-        flashcardsProgresso:
-          isPlainObject(dados.flashcardsProgresso)
-            ? dados.flashcardsProgresso
+        respostasBanco: {
+          ...(parsed.respostas || {}),
+          ...(parsed.respostasBanco || {})
+        },
+        cronogramaConfig: {
+          ...padrao.cronogramaConfig,
+          ...(parsed.cronogramaConfig || {}),
+          blocosExtras:
+            parsed.cronogramaConfig?.blocosExtras &&
+            typeof parsed.cronogramaConfig.blocosExtras === "object"
+              ? parsed.cronogramaConfig.blocosExtras
+              : {}
+        },
+        cronogramaConcluido:
+          parsed.cronogramaConcluido &&
+          typeof parsed.cronogramaConcluido === "object"
+            ? parsed.cronogramaConcluido
             : {},
-
-        flashcardsCustom:
-          Array.isArray(dados.flashcardsCustom)
-            ? dados.flashcardsCustom
-            : [],
-
+        aulasConcluidas:
+          parsed.aulasConcluidas &&
+          typeof parsed.aulasConcluidas === "object"
+            ? parsed.aulasConcluidas
+            : {},
         flashcardsRevisados:
-          isPlainObject(dados.flashcardsRevisados)
-            ? dados.flashcardsRevisados
-            : {}
+          parsed.flashcardsRevisados &&
+          typeof parsed.flashcardsRevisados === "object"
+            ? parsed.flashcardsRevisados
+            : {},
+        pomodoro: {
+          ...padrao.pomodoro,
+          ...(parsed.pomodoro || {})
+        }
       };
-
-      this.state.pomodoros = this.state.pomodoroCiclos;
-
     } catch (erro) {
-      console.error(
-        "Erro ao carregar os dados:",
-        erro
-      );
-
-      this.state = JSON.parse(
-        JSON.stringify(DEFAULT_STATE)
-      );
+      console.error("Erro ao carregar os dados salvos:", erro);
+      return padrao;
     }
+  }
 
-    this.touchToday();
+  const state = carregarEstado();
 
-    return this.state;
-  },
-
-  // =======================================
-  // SALVAR DADOS
-  // =======================================
-
-  saveState() {
+  function saveState() {
     try {
-      if (!this.state) return false;
-
-      this.state.pomodoros =
-        Number(this.state.pomodoroCiclos) || 0;
-
-      localStorage.setItem(
-        STORAGE_KEY,
-        JSON.stringify(this.state)
-      );
-
-      this.updateTopbar();
-
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       return true;
-
     } catch (erro) {
-      console.error(
-        "Erro ao salvar os dados:",
-        erro
-      );
-
-      this.toast(
-        "Não foi possível salvar os dados."
-      );
-
+      console.error("Erro ao salvar os dados:", erro);
       return false;
     }
-  },
+  }
 
-  // =======================================
-  // REGISTRAR DIA ATIVO
-  // =======================================
+  function esc(valor) {
+    return String(valor ?? "").replace(/[&<>"']/g, (caractere) => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    })[caractere]);
+  }
 
-  touchToday() {
-    const now = new Date();
+  function obterConcursos() {
+    return Array.isArray(window.CONCURSOS_ALVO) ? window.CONCURSOS_ALVO : [];
+  }
 
-    const today =
-      `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+  function obterBancoQuestoes() {
+    return Array.isArray(window.BANCO_QUESTOES) ? window.BANCO_QUESTOES : [];
+  }
 
-    if (!this.state.diasAtivos.includes(today)) {
-      this.state.diasAtivos.push(today);
-    }
-  },
-
-  // =======================================
-  // NOTIFICAÇÕES
-  // =======================================
-
-  toast(msg) {
-    const el = document.getElementById("toast");
-
-    if (!el) return;
-
-    el.textContent = msg;
-    el.hidden = false;
-
-    clearTimeout(this._toastTimer);
-
-    this._toastTimer = setTimeout(() => {
-      el.hidden = true;
-    }, 2400);
-  },
-
-  // =======================================
-  // ATUALIZAR CABEÇALHO
-  // =======================================
-
-  updateTopbar() {
-    if (!this.state) return;
-
-    const streak = document.getElementById("pill-streak");
-
-    const pomodoros = document.getElementById("pill-pomodoros");
-
-    if (streak) {
-      streak.textContent =
-        `${this.state.diasAtivos.length} dias ativos`;
-    }
-
-    if (pomodoros) {
-      pomodoros.textContent =
-        `${this.state.pomodoroCiclos || 0} ciclos Pomodoro`;
-    }
-  },
-
-  // =======================================
-  // NAVEGAÇÃO ENTRE TELAS
-  // =======================================
-
-  switchView(viewName) {
-    if (!VIEW_META[viewName]) {
-      console.warn(
-        "Tela não encontrada:",
-        viewName
-      );
-
-      return;
-    }
-
-    document.querySelectorAll(".nav-btn[data-view]")
-      .forEach((btn) => {
-        const active = btn.dataset.view === viewName;
-
-        btn.classList.toggle(
-          "is-active",
-          active
-        );
-
-        btn.setAttribute(
-          "aria-selected",
-          String(active)
-        );
-      });
-
-    document.querySelectorAll(".view")
-      .forEach((sec) => {
-        const active = sec.id === `view-${viewName}`;
-
-        sec.hidden = !active;
-
-        sec.classList.toggle(
-          "is-active",
-          active
-        );
-      });
-
-    const meta = VIEW_META[viewName];
-
-    const title = document.getElementById("view-title");
-
-    const subtitle = document.getElementById("view-subtitle");
-
-    if (title) {
-      title.textContent = meta.title;
-    }
-
-    if (subtitle) {
-      subtitle.textContent = meta.subtitle;
-    }
-
-    this.renderView(viewName);
-  },
-
-  // =======================================
-  // CARREGAR MÓDULO DA TELA
-  // =======================================
-
-  renderView(viewName) {
-    const map = {
-      progresso: window.ModuloProgresso,
-
-      concursos: window.ModuloConcursos,
-
-      materias: window.ModuloMaterias,
-
-      biblioteca: window.ModuloBiblioteca,
-
-      questoes: window.ModuloQuestoes,
-
-      simulados: window.ModuloSimulados,
-
-      cronograma: window.ModuloCronograma,
-
-      flashcards: window.ModuloFlashcards,
-
-      pomodoro: window.ModuloPomodoro
+  function obterMapaRespostas() {
+    return {
+      ...(state.respostas || {}),
+      ...(state.respostasBanco || {})
     };
+  }
 
-    const modulo = map[viewName];
+  function calcularEstatisticasQuestoes() {
+    const banco = obterBancoQuestoes();
+    const mapa = obterMapaRespostas();
 
-    const container =
-      document.getElementById(`view-${viewName}`);
+    let respondidas = 0;
+    let corretas = 0;
 
-    if (!container) {
-      console.error(
-        `Container da tela "${viewName}" não encontrado.`
-      );
+    banco.forEach((questao) => {
+      const registro = mapa[questao.id];
+      if (registro === undefined || registro === null) return;
 
+      let respostaCorreta = false;
+      let respostaValida = false;
+
+      if (typeof registro === "number") {
+        respostaValida = true;
+        respostaCorreta = registro === questao.correta;
+      } else if (
+        typeof registro === "object" &&
+        typeof registro.escolhida === "number"
+      ) {
+        respostaValida = true;
+        respostaCorreta =
+          typeof registro.correta === "boolean"
+            ? registro.correta
+            : registro.escolhida === questao.correta;
+      }
+
+      if (respostaValida) {
+        respondidas += 1;
+        if (respostaCorreta) corretas += 1;
+      }
+    });
+
+    const aproveitamento = respondidas
+      ? Math.round((corretas / respondidas) * 100)
+      : 0;
+
+    return {
+      total: banco.length,
+      respondidas,
+      corretas,
+      incorretas: respondidas - corretas,
+      aproveitamento
+    };
+  }
+
+  function renderDashboard(container) {
+    const concursos = obterConcursos();
+    const stats = calcularEstatisticasQuestoes();
+    const foco =
+      concursos.find((c) => c.id === state.cronogramaConfig.focoPrincipalId) ||
+      concursos[0] ||
+      null;
+
+    container.innerHTML = `
+      <section class="card" style="margin-bottom:16px;">
+        <h2>Estudei Concurso</h2>
+        <p class="muted">
+          Foco principal: Ministério da Saúde / Fundo Nacional de Saúde,
+          PSS 001/2026 — Cargo 402. Prova prevista para 17/01/2027.
+        </p>
+        <p class="muted">
+          Acompanhe seus estudos, resolva questões, revise conteúdos
+          e monitore seu progresso em cada concurso.
+        </p>
+      </section>
+
+      <div class="grid-kpi" style="margin-bottom:16px;">
+        <div class="card card-pastel-mint">
+          <div class="kpi-label">Questões respondidas</div>
+          <div class="kpi-value">${stats.respondidas} / ${stats.total}</div>
+        </div>
+        <div class="card card-pastel-sky">
+          <div class="kpi-label">Aproveitamento</div>
+          <div class="kpi-value">${stats.aproveitamento}%</div>
+        </div>
+        <div class="card card-pastel-peach">
+          <div class="kpi-label">Concurso em foco</div>
+          <div class="kpi-value" style="font-size:1.05rem;">
+            ${esc(foco ? foco.sigla || foco.orgao : "MS / FNS")}
+          </div>
+        </div>
+      </div>
+
+      <section class="card">
+        <h3 style="margin-top:0;">Resumo do desempenho</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;">
+          <div>
+            <div class="kpi-label">Total de questões</div>
+            <strong>${stats.total}</strong>
+          </div>
+          <div>
+            <div class="kpi-label">Corretas</div>
+            <strong>${stats.corretas}</strong>
+          </div>
+          <div>
+            <div class="kpi-label">Incorretas</div>
+            <strong>${stats.incorretas}</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" style="margin-top:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <h3 style="margin:0;">Concursos acompanhados</h3>
+          <button type="button" class="btn btn-mint btn-sm" id="dashboard-ver-concursos">
+            Ver concursos
+          </button>
+        </div>
+        <div style="display:grid;gap:10px;margin-top:14px;">
+          ${
+            concursos.length
+              ? concursos.map((concurso) => `
+                <div style="padding:10px 12px;border:1px solid var(--border-soft);border-radius:var(--radius-sm);">
+                  <strong>${esc(concurso.orgao)}</strong>
+                  <div class="muted" style="font-size:0.88rem;">
+                    ${esc(concurso.cargo || "")}
+                    ${concurso.janelaProva ? ` · Prova prevista: ${esc(concurso.janelaProva)}` : ""}
+                  </div>
+                </div>
+              `).join("")
+              : `<p class="muted">Nenhum concurso cadastrado. Verifique o arquivo de dados dos concursos.</p>`
+          }
+        </div>
+      </section>
+    `;
+
+    container.querySelector("#dashboard-ver-concursos")?.addEventListener("click", () => {
+      setTab("concursos");
+    });
+  }
+
+  function renderSecaoSimples(container, titulo, descricao) {
+    container.innerHTML = `
+      <section class="card">
+        <h2>${esc(titulo)}</h2>
+        <p class="muted">${esc(descricao)}</p>
+      </section>
+    `;
+  }
+
+  function renderConcursos(container) {
+    const modulo = window.ModuloConcursos;
+    if (typeof modulo?.render === "function") {
+      modulo.render(container, state);
       return;
     }
+    renderSecaoSimples(container, "Concursos", "O módulo de concursos não foi carregado.");
+  }
 
-    if (
-      !modulo ||
-      typeof modulo.render !== "function"
-    ) {
-      container.innerHTML = `
-        <div class="card">
-          <h2>Módulo indisponível</h2>
-
-          <p>
-            Não foi possível carregar este módulo.
-            Verifique se o arquivo JavaScript correspondente
-            está incluído no index.html.
-          </p>
-        </div>
-      `;
-
-      console.error(
-        `Módulo "${viewName}" não carregado.`
-      );
-
+  function renderQuestoes(container) {
+    const modulo = window.ModuloQuestoes || { render: window.renderBancoQuestoes };
+    if (typeof modulo.render === "function") {
+      modulo.render(container, state);
       return;
     }
+    renderSecaoSimples(container, "Questões", "O módulo de questões não foi carregado.");
+  }
 
-    try {
-      modulo.render(
-        container,
-        this.state
-      );
-
-    } catch (erro) {
-      console.error(
-        `Erro ao renderizar ${viewName}:`,
-        erro
-      );
-
-      container.innerHTML = `
-        <div class="card">
-          <h2>Erro ao carregar a tela</h2>
-
-          <p>
-            Ocorreu um problema ao abrir este módulo.
-            Consulte o console do navegador para verificar
-            o erro.
-          </p>
-        </div>
-      `;
+  function renderCronograma(container) {
+    const modulo = window.ModuloCronograma || { render: window.renderCronograma };
+    if (typeof modulo.render === "function") {
+      modulo.render(container, state);
+      return;
     }
-  },
+    renderSecaoSimples(container, "Cronograma", "O módulo de cronograma não foi carregado.");
+  }
 
-  // =======================================
-  // INICIALIZAÇÃO
-  // =======================================
+  function renderApp() {
+    const navEl = document.querySelector("#app-nav") || document.querySelector("nav.tabs");
+    const mainEl = document.querySelector("#app-view") || document.querySelector("main#conteudo");
 
-  init() {
-    this.loadState();
+    if (navEl) {
+      navEl.innerHTML = ABAS.map((aba) => `
+        <button
+          type="button"
+          class="btn btn-sm ${state.abaAtiva === aba.id ? "btn-mint" : "btn-ghost"}"
+          data-aba="${aba.id}"
+          aria-current="${state.abaAtiva === aba.id ? "page" : "false"}"
+        >
+          ${esc(aba.label)}
+        </button>
+      `).join("");
 
-    this.updateTopbar();
-
-    document.querySelectorAll(".nav-btn[data-view]")
-      .forEach((btn) => {
-        btn.addEventListener("click", () => {
-          this.switchView(btn.dataset.view);
+      navEl.querySelectorAll("[data-aba]").forEach((botao) => {
+        botao.addEventListener("click", () => {
+          setTab(botao.dataset.aba);
         });
       });
+    }
 
-    this.switchView("progresso");
+    if (!mainEl) return;
 
-    console.log(
-      "Estudei Concurso inicializado com sucesso."
-    );
+    switch (state.abaAtiva) {
+      case "concursos":
+        renderConcursos(mainEl);
+        break;
+      case "questoes":
+        renderQuestoes(mainEl);
+        break;
+      case "cronograma":
+        renderCronograma(mainEl);
+        break;
+      case "simulados":
+        if (typeof window.ModuloSimulados?.render === "function") {
+          window.ModuloSimulados.render(mainEl, state);
+        } else {
+          renderSecaoSimples(mainEl, "Simulados", "Use o banco de questões para treinar por disciplina ou montar seu simulado.");
+        }
+        break;
+      case "flashcards":
+        if (typeof window.ModuloFlashcards?.render === "function") {
+          window.ModuloFlashcards.render(mainEl, state);
+        } else {
+          renderSecaoSimples(mainEl, "Flashcards", "Área de revisão espaçada dos conteúdos estudados.");
+        }
+        break;
+      case "pomodoro":
+        if (typeof window.ModuloPomodoro?.render === "function") {
+          window.ModuloPomodoro.render(mainEl, state);
+        } else {
+          renderSecaoSimples(mainEl, "Pomodoro", "Organize seus ciclos de foco e pausas.");
+        }
+        break;
+      case "biblioteca":
+        if (typeof window.ModuloBiblioteca?.render === "function") {
+          window.ModuloBiblioteca.render(mainEl, state);
+        } else {
+          renderSecaoSimples(mainEl, "Biblioteca", "Materiais de apoio, apostilas e legislação.");
+        }
+        break;
+      case "dashboard":
+      default:
+        state.abaAtiva = "dashboard";
+        renderDashboard(mainEl);
+        break;
+    }
   }
-};
 
-// =========================================
-// EXECUTAR A APLICAÇÃO
-// =========================================
+  function setTab(abaId) {
+    if (!ABAS.some((aba) => aba.id === abaId)) return;
+    state.abaAtiva = abaId;
+    saveState();
+    renderApp();
+  }
 
-document.addEventListener("DOMContentLoaded", () => {
-  window.App.init();
-});
+  window.App = {
+    state,
+    saveState,
+    setTab,
+    render: renderApp
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", renderApp);
+  } else {
+    renderApp();
+  }
+})();
