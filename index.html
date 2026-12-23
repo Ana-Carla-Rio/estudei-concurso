@@ -1,316 +1,185 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estudei Concurso</title>
+  <style>
+    :root {
+      --bg-canvas: #fdf7fb;
+      --bg-surface: #ffffff;
+      --border-soft: #ead8ea;
+      --text-main: #2b2133;
+      --text-muted: #675873;
+      --pastel-rose: #f6cfe3;
+      --pastel-lavender: #dfd4f7;
+      --pastel-sky: #cfe4f9;
+      --pastel-mint: #d7f0e6;
+      --pastel-peach: #fae0cf;
+      --accent-bi: #b565a7;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+    }
 
-  <meta
-    name="description"
-    content="Estudei Concurso — plataforma de organização e preparação para concursos públicos."
-  >
+    * { box-sizing: border-box; }
 
-  <meta name="theme-color" content="#f7f7fb">
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, #fdf5fa 0%, #f4f6fc 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+    }
 
-  <title>Estudei Concurso - Painel de Estudos</title>
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
 
-  <!-- ÍCONE DO SITE -->
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=1">
+    header.site-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+    }
 
-  <!-- FONTES -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    .site-title { margin: 0; font-size: 1.35rem; }
+    .site-sub { margin: 2px 0 0; font-size: 0.9rem; color: var(--text-muted); }
 
-  <link
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
-  >
+    #app-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
 
-  <!-- ESTILOS -->
-  <link rel="stylesheet" href="styles.css?v=3">
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .card-pastel-mint { background: var(--pastel-mint); }
+    .card-pastel-sky { background: var(--pastel-sky); }
+    .card-pastel-peach { background: var(--pastel-peach); }
+
+    .grid-kpi {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .kpi-label { font-size: 0.82rem; color: var(--text-muted); font-weight: 600; }
+    .kpi-value { font-size: 1.6rem; font-weight: 700; margin-top: 4px; }
+    .muted { color: var(--text-muted); }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    select, input[type="text"], input[type="number"] {
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-soft);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-size: 0.92rem;
+    }
+
+    .btn {
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text-main);
+      background: var(--bg-surface);
+    }
+
+    .btn-sm { padding: 6px 11px; font-size: 0.84rem; }
+    .btn-ghost { background: var(--bg-canvas); }
+    .btn-mint {
+      background: linear-gradient(135deg, var(--pastel-rose), var(--pastel-lavender), var(--pastel-sky));
+      border-color: #d7bce6;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .pill-sky { background: var(--pastel-sky); }
+    .pill-lavender { background: var(--pastel-lavender); }
+    .pill-mint { background: var(--pastel-rose); }
+    .pill-peach { background: var(--pastel-peach); }
+
+    .progress-track {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.65);
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent-bi);
+      transition: width 0.25s ease;
+    }
+
+    .option-list { display: grid; gap: 8px; }
+
+    .option-btn {
+      text-align: left;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-soft);
+      background: var(--bg-canvas);
+      color: var(--text-main);
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    .option-btn.is-correct { background: var(--pastel-mint); border-color: #7cc4a8; font-weight: 600; }
+    .option-btn.is-wrong { background: var(--pastel-rose); border-color: #d982ad; }
+  </style>
 </head>
-
 <body>
-
-  <div class="app-shell">
-
-    <!-- MENU LATERAL -->
-    <aside class="sidebar">
-
-      <div class="brand">
-        <span class="brand-mark">EC</span>
-
-        <div>
-          <strong class="brand-name">Estudei Concurso</strong>
-          <span class="brand-sub">Seu painel de estudos</span>
-        </div>
+  <div class="wrap">
+    <header class="site-header">
+      <div>
+        <h1 class="site-title">Estudei Concurso</h1>
+        <p class="site-sub">Foco inicial: MS / FNS — PSS 001/2026 (Cargo 402) · Demais alvos: SP Águas, TRT-4, CETESB e TRF-3</p>
       </div>
+    </header>
 
-      <!-- NAVEGAÇÃO -->
-      <nav
-        class="nav-list"
-        role="tablist"
-        aria-label="Menu principal"
-      >
-
-        <button
-          class="nav-btn is-active"
-          data-view="progresso"
-          role="tab"
-          aria-selected="true"
-          type="button"
-        >
-          Progresso
-        </button>
-
-        <button
-          class="nav-btn"
-          data-view="concursos"
-          role="tab"
-          aria-selected="false"
-          type="button"
-        >
-          Concursos
-        </button>
-
-        <button
-          class="nav-btn"
-          data-view="materias"
-          role="tab"
-          aria-selected="false"
-          type="button"
-        >
-          Matérias
-        </button>
-
-        <button
-          class="nav-btn"
-          data-view="biblioteca"
-          role="tab"
-          aria-selected="false"
-          type="button"
-        >
-          Biblioteca
-        </button>
-
-        <button
-          class="nav-btn"
-          data-view="questoes"
-          role="tab"
-          aria-selected="false"
-          type="button"
-        >
-          Questões
-        </button>
-
-        <button
-          class="nav-btn"
-          data-view="simulados"
-          role="tab"
-          aria-selected="false"
-          type="button"
-        >
-          Simulados
-        </button>
-
-        <button
-          class="nav-btn"
-          data-view="cronograma"
-          role="tab"
-          aria-selected="false"
-          type="button"
-        >
-          Cronograma
-        </button>
-
-        <button
-          class="nav-btn"
-          data-view="flashcards"
-          role="tab"
-          aria-selected="false"
-          type="button"
-        >
-          Flashcards
-        </button>
-
-        <button
-          class="nav-btn"
-          data-view="pomodoro"
-          role="tab"
-          aria-selected="false"
-          type="button"
-        >
-          Pomodoro
-        </button>
-
-        <a
-          href="metodos-estudo.html"
-          class="nav-btn nav-external"
-        >
-          Métodos de Estudo
-        </a>
-
-      </nav>
-
-    </aside>
-
-    <!-- CONTEÚDO PRINCIPAL -->
-    <main class="main-content">
-
-      <!-- CABEÇALHO -->
-      <header class="topbar">
-
-        <div>
-          <h1 id="view-title">Progresso</h1>
-
-          <p id="view-subtitle" class="muted">
-            Visão geral do desempenho, ciclos e metas semanais.
-          </p>
-        </div>
-
-        <div class="topbar-meta">
-
-          <span
-            class="pill pill-lavender"
-            id="pill-streak"
-          >
-            0 dias ativos
-          </span>
-
-          <span
-            class="pill pill-mint"
-            id="pill-pomodoros"
-          >
-            0 ciclos Pomodoro
-          </span>
-
-        </div>
-
-      </header>
-
-      <!-- TELAS DOS MÓDULOS -->
-
-      <section
-        id="view-progresso"
-        class="view is-active"
-      ></section>
-
-      <section
-        id="view-concursos"
-        class="view"
-        hidden
-      ></section>
-
-      <section
-        id="view-materias"
-        class="view"
-        hidden
-      ></section>
-
-      <section
-        id="view-biblioteca"
-        class="view"
-        hidden
-      ></section>
-
-      <section
-        id="view-questoes"
-        class="view"
-        hidden
-      ></section>
-
-      <section
-        id="view-simulados"
-        class="view"
-        hidden
-      ></section>
-
-      <section
-        id="view-cronograma"
-        class="view"
-        hidden
-      ></section>
-
-      <section
-        id="view-flashcards"
-        class="view"
-        hidden
-      ></section>
-
-      <section
-        id="view-pomodoro"
-        class="view"
-        hidden
-      ></section>
-
-    </main>
-
+    <nav id="app-nav" aria-label="Navegação principal"></nav>
+    <main id="app-view"></main>
   </div>
 
-  <!-- NOTIFICAÇÕES -->
-  <div
-    id="toast"
-    class="toast"
-    role="status"
-    aria-live="polite"
-    hidden
-  ></div>
-
-  <!-- ========================================= -->
-  <!-- CARREGAMENTO DOS MÓDULOS -->
-  <!-- ========================================= -->
-
-  <!-- 1. DADOS DOS CONCURSOS -->
-  <script src="modules/dados-concursos.js?v=3"></script>
-
-  <!-- 2. MATÉRIAS -->
-  <script src="modules/materias.js?v=1"></script>
-
-  <!-- 3. APOSTILAS SP ÁGUAS -->
-  <script src="modules/apostilas-sp-aguas.js?v=2"></script>
-
-  <!-- 4. CIÊNCIA DE DADOS -->
-  <script src="modules/apostila-ciencia-dados.js?v=2"></script>
-
-  <!-- 5. BUSINESS INTELLIGENCE E GOVERNANÇA -->
-  <script src="modules/apostila-bi-governanca.js?v=2"></script>
-
-  <!-- 6. INFRAESTRUTURA, INTEGRAÇÃO E SEGURANÇA -->
-  <script src="modules/apostila-infraestrutura-ti.js?v=2"></script>
-
-  <!-- 7. FUNDAMENTOS DO ESTADO, DIREITO ADMINISTRATIVO E ÉTICA -->
-  <script src="modules/apostila-fundamentos-estado.js?v=2"></script>
-
-  <!-- 8. TRANSFORMAÇÃO E MENTALIDADE DIGITAL -->
-  <script src="modules/apostila-transformacao-digital.js?v=1"></script>
-
-  <!-- 9. BIBLIOTECA -->
-  <script src="modules/biblioteca.js?v=3"></script>
-
-  <!-- 10. BANCO DE QUESTÕES -->
-  <script src="modules/banco-questoes.js?v=2"></script>
-
-  <!-- 11. SIMULADOS -->
-  <script src="modules/simulados.js?v=2"></script>
-
-  <!-- 12. CONCURSOS -->
-  <script src="modules/concursos.js?v=7"></script>
-
-  <!-- 13. PROGRESSO -->
-  <script src="modules/progresso.js?v=1"></script>
-
-  <!-- 14. CRONOGRAMA -->
-  <script src="modules/cronograma.js?v=2"></script>
-
-  <!-- 15. FLASHCARDS -->
-  <script src="modules/flashcards.js?v=1"></script>
-
-  <!-- 16. POMODORO -->
-  <script src="modules/pomodoro.js?v=1"></script>
-
-  <!-- 17. APLICAÇÃO PRINCIPAL -->
-  <script src="app.js?v=6"></script>
-
+  <script src="modules/dados-concursos.js"></script>
+  <script src="modules/concursos.js"></script>
+  <script src="modules/banco-questoes.js"></script>
+  <script src="modules/cronograma.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
