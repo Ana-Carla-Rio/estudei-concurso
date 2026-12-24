@@ -1,841 +1,389 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estudei Concurso</title>
 
-(function () {
-  "use strict";
-
-  const DISCIPLINA_MAP = {
-    "Legislação (LGPD & Licitações)": [
-      "Legislação (LGPD)",
-      "Legislação (Licitações)"
-    ],
-    "Governança de TI & Controles": ["Governança de TI"],
-    "Governança de TI": ["Governança de TI"],
-    "Direito Constitucional": ["Direito Constitucional"],
-    "Direito Administrativo": ["Direito Administrativo"],
-    "Raciocínio Lógico": ["Raciocínio Lógico"],
-    "Banco de Dados & SQL": ["Banco de Dados & SQL"],
-    "Segurança da Informação": ["Segurança da Informação"],
-    "Gestão de Projetos": ["Gestão de Projetos"],
-    "Legislação (LGPD)": ["Legislação (LGPD)"],
-    "Legislação (Licitações)": ["Legislação (Licitações)"]
-  };
-
-  const sessao = {
-    concursoId: "TODOS",
-    quantidade: 10,
-    minutos: 20,
-    emAndamento: false,
-    finalizado: false,
-    questoes: [],
-    indice: 0,
-    respostas: {},
-    segundosRestantes: 0,
-    timerId: null,
-    finalizando: false
-  };
-
-  function resolverDisciplinas(nome) {
-    return DISCIPLINA_MAP[nome] || [nome];
-  }
-
-  function escaparHTML(valor) {
-    return String(valor ?? "").replace(/[&<>"']/g, (caractere) => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#039;"
-    })[caractere]);
-  }
-
-  function embaralhar(lista) {
-    const copia = [...lista];
-
-    for (let i = copia.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [copia[i], copia[j]] = [copia[j], copia[i]];
+  <style>
+    :root {
+      --bg-canvas: #fdf7fb;
+      --bg-surface: #ffffff;
+      --border-soft: #ead8ea;
+      --text-main: #2b2133;
+      --text-muted: #675873;
+      --pastel-rose: #f6cfe3;
+      --pastel-lavender: #dfd4f7;
+      --pastel-sky: #cfe4f9;
+      --pastel-mint: #d7f0e6;
+      --pastel-peach: #fae0cf;
+      --accent-bi: #b565a7;
+      --radius-sm: 10px;
+      --radius-md: 16px;
     }
 
-    return copia;
-  }
-
-  function formatarTempo(segundos) {
-    const total = Math.max(0, Number(segundos) || 0);
-    const minutos = String(Math.floor(total / 60)).padStart(2, "0");
-    const segundosRestantes = String(total % 60).padStart(2, "0");
-
-    return `${minutos}:${segundosRestantes}`;
-  }
-
-  function pararTimer() {
-    if (sessao.timerId !== null) {
-      clearInterval(sessao.timerId);
-      sessao.timerId = null;
-    }
-  }
-
-  function obterEstado(state) {
-    return state || window.App?.state || {};
-  }
-
-  function obterConcursos() {
-    return Array.isArray(window.CONCURSOS_ALVO)
-      ? window.CONCURSOS_ALVO
-      : [];
-  }
-
-  function obterBanco() {
-    return Array.isArray(window.BANCO_QUESTOES)
-      ? window.BANCO_QUESTOES.filter((q) =>
-          q &&
-          q.id !== undefined &&
-          Array.isArray(q.opcoes) &&
-          typeof q.correta === "number"
-        )
-      : [];
-  }
-
-  function salvarEstado() {
-    window.App?.saveState?.();
-  }
-
-  function calcularResumo(concursoAtivo) {
-    const total = sessao.questoes.length;
-
-    let acertos = 0;
-    let erros = 0;
-    let emBranco = 0;
-
-    const porDisciplina = {};
-
-    sessao.questoes.forEach((questao) => {
-      const disciplina = questao.disciplina || "Sem disciplina";
-
-      if (!porDisciplina[disciplina]) {
-        porDisciplina[disciplina] = {
-          acertos: 0,
-          erros: 0,
-          emBranco: 0,
-          total: 0
-        };
-      }
-
-      const resultado = porDisciplina[disciplina];
-      resultado.total++;
-
-      const escolha = sessao.respostas[questao.id];
-
-      if (typeof escolha !== "number") {
-        emBranco++;
-        resultado.emBranco++;
-      } else if (escolha === questao.correta) {
-        acertos++;
-        resultado.acertos++;
-      } else {
-        erros++;
-        resultado.erros++;
-      }
-    });
-
-    const aproveitamento = total
-      ? Math.round((acertos / total) * 100)
-      : 0;
-
-    const nota = total
-      ? ((acertos / total) * 10).toFixed(1)
-      : "0.0";
-
-    let scorePonderado = null;
-
-    if (
-      concursoAtivo &&
-      Array.isArray(concursoAtivo.pesos) &&
-      concursoAtivo.pesos.length
-    ) {
-      let soma = 0;
-      let pesosUsados = 0;
-
-      concursoAtivo.pesos.forEach((peso) => {
-        const disciplinas = resolverDisciplinas(peso.disciplina);
-
-        let acertosDisciplina = 0;
-        let totalDisciplina = 0;
-
-        disciplinas.forEach((nome) => {
-          const dados = porDisciplina[nome];
-
-          if (dados) {
-            acertosDisciplina += dados.acertos;
-            totalDisciplina += dados.total;
-          }
-        });
-
-        if (totalDisciplina > 0) {
-          soma +=
-            (acertosDisciplina / totalDisciplina) *
-            100 *
-            Number(peso.peso || 0);
-
-          pesosUsados += Number(peso.peso || 0);
-        }
-      });
-
-      if (pesosUsados > 0) {
-        scorePonderado = Math.round(soma / pesosUsados);
-      }
+    *, *::before, *::after {
+      box-sizing: border-box;
     }
 
-    return {
-      total,
-      acertos,
-      erros,
-      emBranco,
-      aproveitamento,
-      nota,
-      scorePonderado,
-      porDisciplina
-    };
-  }
-
-  function salvarEFinalizar(container, state) {
-    if (sessao.finalizado || sessao.finalizando) return;
-
-    sessao.finalizando = true;
-    pararTimer();
-
-    sessao.emAndamento = false;
-    sessao.finalizado = true;
-
-    const safeState = obterEstado(state);
-    const concursos = obterConcursos();
-
-    const concursoAtivo = concursos.find(
-      (c) => c.id === sessao.concursoId
-    ) || null;
-
-    const resumo = calcularResumo(concursoAtivo);
-
-    if (!safeState.respostas || typeof safeState.respostas !== "object") {
-      safeState.respostas = {};
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: linear-gradient(180deg, #fdf5fa, #f4f6fc);
+      color: var(--text-main);
+      min-height: 100vh;
     }
 
-    sessao.questoes.forEach((questao) => {
-      const escolha = sessao.respostas[questao.id];
-
-      if (typeof escolha === "number") {
-        safeState.respostas[questao.id] = {
-          escolhida: escolha,
-          correta: escolha === questao.correta
-        };
-      }
-    });
-
-    if (!Array.isArray(safeState.simulados)) {
-      safeState.simulados = [];
+    .layout {
+      display: grid;
+      grid-template-columns: 235px minmax(0, 1fr);
+      min-height: 100vh;
     }
 
-    safeState.simulados.unshift({
-      id: `sim-${Date.now()}`,
-      data: new Date().toLocaleString("pt-BR"),
-      concursoId: sessao.concursoId,
-      concursoNome: concursoAtivo
-        ? concursoAtivo.orgao
-        : "Todos os concursos",
-      total: resumo.total,
-      acertos: resumo.acertos,
-      erros: resumo.erros,
-      emBranco: resumo.emBranco,
-      nota: resumo.nota,
-      aproveitamento: resumo.aproveitamento,
-      scorePonderado: resumo.scorePonderado
-    });
+    .sidebar {
+      background: rgba(255, 255, 255, 0.94);
+      border-right: 1px solid var(--border-soft);
+      padding: 24px 15px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
 
-    safeState.simulados = safeState.simulados.slice(0, 30);
+    .brand {
+      padding: 8px 10px 22px;
+      border-bottom: 1px solid var(--border-soft);
+      margin-bottom: 20px;
+    }
 
-    salvarEstado();
+    .brand h1 {
+      font-size: 1.2rem;
+      margin: 0;
+    }
 
-    sessao.finalizando = false;
-    render(container, safeState);
-  }
+    .brand p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin: 5px 0 0;
+    }
 
-  function iniciar(container, state) {
-    pararTimer();
+    .menu-label {
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 0 10px;
+      margin: 20px 0 9px;
+    }
 
-    const safeState = obterEstado(state);
-    const banco = obterBanco();
-    const concursos = obterConcursos();
+    #app-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
 
-    const concursoAtivo = concursos.find(
-      (c) => c.id === sessao.concursoId
-    ) || null;
+    #app-nav .btn {
+      width: 100%;
+      text-align: left;
+      padding: 12px 13px;
+      font-size: 0.91rem;
+      border-radius: 11px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
 
-    let elegiveis = banco;
+    #app-nav .btn:hover {
+      background: var(--bg-canvas);
+      border-color: var(--border-soft);
+    }
 
-    if (
-      concursoAtivo &&
-      Array.isArray(concursoAtivo.pesos) &&
-      concursoAtivo.pesos.length
-    ) {
-      const permitidas = [
-        ...new Set(
-          concursoAtivo.pesos.flatMap((p) =>
-            resolverDisciplinas(p.disciplina)
-          )
-        )
-      ];
-
-      elegiveis = banco.filter((questao) =>
-        permitidas.includes(questao.disciplina)
+    #app-nav .btn-mint {
+      background: linear-gradient(
+        135deg,
+        var(--pastel-rose),
+        var(--pastel-lavender),
+        var(--pastel-sky)
       );
-
-      if (!elegiveis.length) {
-        container.innerHTML = `
-          <article class="card">
-            <h2>Questões não encontradas</h2>
-            <p>
-              Ainda não existem questões cadastradas para as
-              disciplinas deste concurso.
-            </p>
-            <button class="btn btn-ghost" id="sim-voltar">
-              Voltar
-            </button>
-          </article>
-        `;
-
-        container.querySelector("#sim-voltar")?.addEventListener(
-          "click",
-          () => render(container, safeState)
-        );
-
-        return;
-      }
+      border-color: #d7bce6;
+      font-weight: 700;
     }
 
-    if (!elegiveis.length) {
-      container.innerHTML = `
-        <article class="card">
-          Nenhuma questão disponível no banco de questões.
-        </article>
-      `;
-      return;
+    .content-area {
+      min-width: 0;
+      overflow-x: hidden;
+      padding: 24px;
     }
 
-    const quantidade = Math.max(
-      1,
-      Math.min(Number(sessao.quantidade) || 10, elegiveis.length)
-    );
+    header.site-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 17px 20px;
+      margin-bottom: 20px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+    }
 
-    sessao.questoes = embaralhar(elegiveis).slice(0, quantidade);
-    sessao.indice = 0;
-    sessao.respostas = {};
-    sessao.emAndamento = true;
-    sessao.finalizado = false;
-    sessao.finalizando = false;
-    sessao.segundosRestantes =
-      Math.max(1, Number(sessao.minutos) || 20) * 60;
+    .site-title {
+      margin: 0;
+      font-size: 1.35rem;
+    }
 
-    render(container, safeState);
+    .site-sub {
+      margin: 4px 0 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
 
-    sessao.timerId = setInterval(() => {
-      if (!sessao.emAndamento) {
-        pararTimer();
-        return;
-      }
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
 
-      sessao.segundosRestantes--;
+    .card-pastel-mint {
+      background: var(--pastel-mint);
+    }
 
-      const timer = container.querySelector("#sim-timer");
+    .card-pastel-sky {
+      background: var(--pastel-sky);
+    }
 
-      if (timer) {
-        timer.textContent = formatarTempo(sessao.segundosRestantes);
-      }
+    .card-pastel-peach {
+      background: var(--pastel-peach);
+    }
 
-      if (sessao.segundosRestantes <= 0) {
-        salvarEFinalizar(container, safeState);
-      }
-    }, 1000);
-  }
+    .grid-kpi {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
 
-  function renderQuestao(container, state) {
-    const questao = sessao.questoes[sessao.indice];
+    .kpi-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
 
-    if (!questao) return;
+    .kpi-value {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-top: 4px;
+    }
 
-    const escolha = sessao.respostas[questao.id];
-    const respondidas = Object.keys(sessao.respostas).length;
+    .muted {
+      color: var(--text-muted);
+    }
 
-    container.innerHTML = `
-      <div class="toolbar"
-        style="justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
 
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <span class="pill pill-lavender">
-            Questão ${sessao.indice + 1}/${sessao.questoes.length}
-          </span>
+    select,
+    input[type="text"],
+    input[type="number"],
+    input[type="time"],
+    textarea {
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-soft);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-size: 0.92rem;
+    }
 
-          <span class="pill pill-sky">
-            ${respondidas} respondida(s)
-          </span>
+    .btn {
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text-main);
+      background: var(--bg-surface);
+    }
 
-          <span class="pill pill-peach" id="sim-timer">
-            ${formatarTempo(sessao.segundosRestantes)}
-          </span>
-        </div>
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.84rem;
+    }
 
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button class="btn btn-ghost btn-sm"
-            id="sim-prev" type="button">
-            Anterior
-          </button>
+    .btn-ghost {
+      background: var(--bg-canvas);
+    }
 
-          <button class="btn btn-ghost btn-sm"
-            id="sim-next" type="button">
-            Próxima
-          </button>
-
-          <button class="btn btn-mint btn-sm"
-            id="sim-finish" type="button">
-            Finalizar e corrigir
-          </button>
-        </div>
-      </div>
-
-      <article class="card">
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-          <span class="pill pill-lavender">
-            ${escaparHTML(questao.disciplina)}
-          </span>
-
-          <span class="pill pill-mint">
-            ${escaparHTML(questao.banca)} · ${escaparHTML(questao.ano)}
-          </span>
-        </div>
-
-        <h2 style="font-size:1.1rem;margin:0 0 12px;">
-          ${escaparHTML(questao.enunciado)}
-        </h2>
-
-        <div class="option-list">
-          ${questao.opcoes.map((opcao, indice) => `
-            <button
-              class="option-btn ${escolha === indice ? "is-selected" : ""}"
-              data-op="${indice}"
-              type="button">
-              ${String.fromCharCode(65 + indice)}.
-              ${escaparHTML(opcao)}
-            </button>
-          `).join("")}
-        </div>
-      </article>
-
-      <div class="toolbar" style="justify-content:space-between;">
-        <span class="muted">
-          Você pode voltar às questões antes de finalizar.
-        </span>
-
-        <span class="muted">
-          Tempo restante: ${formatarTempo(sessao.segundosRestantes)}
-        </span>
-      </div>
-    `;
-
-    container.querySelector("#sim-prev")?.addEventListener("click", () => {
-      sessao.indice = Math.max(0, sessao.indice - 1);
-      render(container, state);
-    });
-
-    container.querySelector("#sim-next")?.addEventListener("click", () => {
-      sessao.indice = Math.min(
-        sessao.questoes.length - 1,
-        sessao.indice + 1
+    .btn-mint {
+      background: linear-gradient(
+        135deg,
+        var(--pastel-rose),
+        var(--pastel-lavender),
+        var(--pastel-sky)
       );
-
-      render(container, state);
-    });
-
-    container.querySelector("#sim-finish")?.addEventListener("click", () => {
-      const respondidas = Object.keys(sessao.respostas).length;
-      const faltando = sessao.questoes.length - respondidas;
-
-      if (
-        faltando > 0 &&
-        !window.confirm(
-          `Você deixou ${faltando} questão(ões) em branco. Deseja finalizar?`
-        )
-      ) {
-        return;
-      }
-
-      salvarEFinalizar(container, state);
-    });
-
-    container.querySelectorAll("[data-op]").forEach((botao) => {
-      botao.addEventListener("click", () => {
-        sessao.respostas[questao.id] = Number(botao.dataset.op);
-        render(container, state);
-      });
-    });
-  }
-
-  function renderResultado(container, state) {
-    const concursos = obterConcursos();
-
-    const concursoAtivo = concursos.find(
-      (c) => c.id === sessao.concursoId
-    ) || null;
-
-    const resumo = calcularResumo(concursoAtivo);
-
-    const disciplinas = Object.entries(resumo.porDisciplina);
-
-    container.innerHTML = `
-      <div class="grid-kpi" style="margin-bottom:16px;">
-
-        <div class="card card-pastel-mint">
-          <div class="kpi-label">Nota</div>
-          <div class="kpi-value">${resumo.nota} / 10</div>
-        </div>
-
-        <div class="card card-pastel-sky">
-          <div class="kpi-label">Aproveitamento</div>
-          <div class="kpi-value">${resumo.aproveitamento}%</div>
-        </div>
-
-        <div class="card card-pastel-peach">
-          <div class="kpi-label">Acertos / Erros</div>
-          <div class="kpi-value">${resumo.acertos} / ${resumo.erros}</div>
-        </div>
-
-        <div class="card card-pastel-lavender">
-          <div class="kpi-label">
-            ${resumo.scorePonderado !== null ? "Nota ponderada" : "Em branco"}
-          </div>
-
-          <div class="kpi-value">
-            ${resumo.scorePonderado !== null
-              ? `${resumo.scorePonderado}%`
-              : resumo.emBranco}
-          </div>
-        </div>
-      </div>
-
-      <article class="card" style="margin-bottom:16px;">
-        <h2 style="font-size:1.1rem;margin:0 0 12px;">
-          Desempenho por disciplina
-        </h2>
-
-        <div style="display:grid;gap:12px;">
-          ${disciplinas.map(([disciplina, dados]) => {
-            const percentual = dados.total
-              ? Math.round((dados.acertos / dados.total) * 100)
-              : 0;
-
-            return `
-              <div>
-                <div style="
-                  display:flex;
-                  justify-content:space-between;
-                  gap:8px;
-                  flex-wrap:wrap;
-                  margin-bottom:5px;
-                ">
-                  <strong>${escaparHTML(disciplina)}</strong>
-
-                  <span class="pill ${
-                    percentual < 70 ? "pill-peach" : "pill-mint"
-                  }">
-                    ${dados.acertos}/${dados.total} (${percentual}%)
-                  </span>
-                </div>
-
-                <div class="progress-track">
-                  <div class="progress-fill"
-                    style="width:${percentual}%">
-                  </div>
-                </div>
-              </div>
-            `;
-          }).join("")}
-        </div>
-      </article>
-
-      <div class="toolbar" style="margin-bottom:16px;">
-        <button class="btn btn-mint" id="sim-novo" type="button">
-          Fazer novo simulado
-        </button>
-      </div>
-
-      <h2 style="font-size:1.15rem;margin-bottom:12px;">
-        Correção das questões
-      </h2>
-
-      <div style="display:grid;gap:12px;">
-        ${sessao.questoes.map((questao, indice) => {
-          const escolha = sessao.respostas[questao.id];
-          const respondeu = typeof escolha === "number";
-          const acertou = respondeu && escolha === questao.correta;
-
-          return `
-            <article class="card">
-              <div style="
-                display:flex;
-                justify-content:space-between;
-                gap:8px;
-                flex-wrap:wrap;
-                margin-bottom:8px;
-              ">
-                <strong>
-                  Questão ${indice + 1} ·
-                  ${escaparHTML(questao.disciplina)}
-                </strong>
-
-                <span class="pill ${
-                  acertou ? "pill-mint" : "pill-peach"
-                }">
-                  ${acertou ? "Acerto" : respondeu ? "Erro" : "Em branco"}
-                </span>
-              </div>
-
-              <p>${escaparHTML(questao.enunciado)}</p>
-
-              <p class="muted">
-                <strong>Sua resposta:</strong>
-                ${
-                  respondeu
-                    ? escaparHTML(questao.opcoes[escolha])
-                    : "Não respondida"
-                }
-              </p>
-
-              <p class="muted">
-                <strong>Gabarito:</strong>
-                ${escaparHTML(questao.opcoes[questao.correta])}
-              </p>
-
-              <p class="muted">
-                <strong>Comentário:</strong>
-                ${escaparHTML(questao.comentario || "Sem comentário cadastrado.")}
-              </p>
-            </article>
-          `;
-        }).join("")}
-      </div>
-    `;
-
-    container.querySelector("#sim-novo")?.addEventListener("click", () => {
-      sessao.finalizado = false;
-      sessao.emAndamento = false;
-      sessao.finalizando = false;
-      sessao.questoes = [];
-      sessao.respostas = {};
-
-      render(container, state);
-    });
-  }
-
-  function renderConfiguracao(container, state) {
-    const banco = obterBanco();
-    const concursos = obterConcursos();
-
-    const safeState = obterEstado(state);
-
-    const historico = Array.isArray(safeState.simulados)
-      ? safeState.simulados
-      : [];
-
-    container.innerHTML = `
-      <article class="card" style="margin-bottom:16px;">
-        <h2 style="font-size:1.15rem;margin:0 0 12px;">
-          Configurar simulado
-        </h2>
-
-        <div class="toolbar"
-          style="margin-bottom:12px;flex-wrap:wrap;">
-
-          <select id="sim-concurso" aria-label="Escolher concurso">
-            <option value="TODOS"
-              ${sessao.concursoId === "TODOS" ? "selected" : ""}>
-              Todos os concursos (${banco.length} questões)
-            </option>
-
-            ${concursos.map((concurso) => `
-              <option
-                value="${escaparHTML(concurso.id)}"
-                ${concurso.id === sessao.concursoId ? "selected" : ""}>
-                ${escaparHTML(concurso.orgao)}
-              </option>
-            `).join("")}
-          </select>
-
-          <select id="sim-qtd" aria-label="Quantidade de questões">
-            ${[5, 10, 15, 20].map((numero) => `
-              <option value="${numero}"
-                ${sessao.quantidade === numero ? "selected" : ""}>
-                ${numero} questões
-              </option>
-            `).join("")}
-          </select>
-
-          <select id="sim-tempo" aria-label="Tempo do simulado">
-            ${[10, 20, 30, 45].map((minutos) => `
-              <option value="${minutos}"
-                ${sessao.minutos === minutos ? "selected" : ""}>
-                ${minutos} minutos
-              </option>
-            `).join("")}
-          </select>
-
-          <button class="btn btn-mint" id="sim-start" type="button">
-            Iniciar simulado
-          </button>
-        </div>
-
-        <p class="muted" style="margin:0;">
-          Banco atual: <strong>${banco.length} questões</strong>.
-          As questões serão selecionadas aleatoriamente.
-          Ao finalizar, o sistema fará a correção e salvará o resultado.
-        </p>
-      </article>
-
-      <article class="card">
-        <div style="
-          display:flex;
-          justify-content:space-between;
-          align-items:center;
-          gap:8px;
-          margin-bottom:12px;
-          flex-wrap:wrap;
-        ">
-          <h2 style="font-size:1.1rem;margin:0;">
-            Histórico de simulados (${historico.length})
-          </h2>
-
-          ${historico.length
-            ? `<button class="btn btn-ghost btn-sm"
-                id="sim-limpar-hist" type="button">
-                Limpar histórico
-              </button>`
-            : ""}
-        </div>
-
-        ${
-          historico.length
-            ? `
-              <div style="display:grid;gap:10px;">
-                ${historico.map((item) => `
-                  <div style="
-                    display:flex;
-                    justify-content:space-between;
-                    align-items:center;
-                    gap:12px;
-                    padding:10px 12px;
-                    border:1px solid var(--border-soft);
-                    border-radius:var(--radius-sm);
-                    background:var(--bg-canvas);
-                    flex-wrap:wrap;
-                  ">
-                    <div>
-                      <strong>${escaparHTML(item.concursoNome)}</strong>
-
-                      <div class="muted" style="font-size:0.85rem;">
-                        ${escaparHTML(item.data)} ·
-                        ${item.acertos}/${item.total} acertos ·
-                        ${item.erros} erros ·
-                        ${item.emBranco} em branco
-                      </div>
-                    </div>
-
-                    <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                      <span class="pill pill-sky">
-                        Nota ${escaparHTML(item.nota)}
-                      </span>
-
-                      <span class="pill pill-mint">
-                        ${item.aproveitamento}%
-                      </span>
-
-                      ${
-                        item.scorePonderado !== null
-                          ? `<span class="pill pill-lavender">
-                              Ponderado ${item.scorePonderado}%
-                            </span>`
-                          : ""
-                      }
-                    </div>
-                  </div>
-                `).join("")}
-              </div>
-            `
-            : `
-              <p class="muted" style="margin:0;">
-                Nenhum simulado concluído ainda.
-              </p>
-            `
-        }
-      </article>
-    `;
-
-    container.querySelector("#sim-concurso")?.addEventListener(
-      "change",
-      (evento) => {
-        sessao.concursoId = evento.target.value;
-      }
-    );
-
-    container.querySelector("#sim-qtd")?.addEventListener(
-      "change",
-      (evento) => {
-        sessao.quantidade = Number(evento.target.value);
-      }
-    );
-
-    container.querySelector("#sim-tempo")?.addEventListener(
-      "change",
-      (evento) => {
-        sessao.minutos = Number(evento.target.value);
-      }
-    );
-
-    container.querySelector("#sim-start")?.addEventListener(
-      "click",
-      () => iniciar(container, safeState)
-    );
-
-    container.querySelector("#sim-limpar-hist")?.addEventListener(
-      "click",
-      () => {
-        if (!window.confirm("Deseja apagar todo o histórico de simulados?")) {
-          return;
-        }
-
-        safeState.simulados = [];
-        salvarEstado();
-        render(container, safeState);
-      }
-    );
-  }
-
-  function render(container, state) {
-    if (!container) return;
-
-    const safeState = obterEstado(state);
-
-    if (sessao.emAndamento && sessao.questoes.length) {
-      renderQuestao(container, safeState);
-      return;
+      border-color: #d7bce6;
     }
 
-    if (sessao.finalizado && sessao.questoes.length) {
-      renderResultado(container, safeState);
-      return;
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-main);
     }
 
-    renderConfiguracao(container, safeState);
-  }
+    .pill-sky { background: var(--pastel-sky); }
+    .pill-lavender { background: var(--pastel-lavender); }
+    .pill-mint { background: var(--pastel-rose); }
+    .pill-peach { background: var(--pastel-peach); }
 
-  window.ModuloSimulados = {
-    render
-  };
+    .progress-track {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.65);
+      overflow: hidden;
+      margin-top: 8px;
+    }
 
-  window.renderSimulados = render;
+    .progress-fill {
+      height: 100%;
+      background: var(--accent-bi);
+      transition: width 0.25s ease;
+    }
 
-})();
+    .option-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .option-btn {
+      text-align: left;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-soft);
+      background: var(--bg-canvas);
+      color: var(--text-main);
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    .option-btn.is-correct {
+      background: var(--pastel-mint);
+      border-color: #7cc4a8;
+      font-weight: 600;
+    }
+
+    .option-btn.is-wrong {
+      background: var(--pastel-rose);
+      border-color: #d982ad;
+    }
+
+    @media (max-width: 700px) {
+      .layout {
+        grid-template-columns: 145px minmax(0, 1fr);
+      }
+
+      .sidebar {
+        padding: 15px 8px;
+      }
+
+      .brand {
+        padding-left: 5px;
+        padding-right: 5px;
+      }
+
+      .brand h1 {
+        font-size: 1rem;
+      }
+
+      #app-nav .btn {
+        font-size: 0.78rem;
+        padding: 10px 8px;
+      }
+
+      .content-area {
+        padding: 12px;
+      }
+
+      header.site-header {
+        padding: 13px;
+      }
+
+      .site-title {
+        font-size: 1.1rem;
+      }
+
+      .site-sub {
+        font-size: 0.76rem;
+      }
+
+      .card {
+        padding: 13px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .layout {
+        grid-template-columns: 120px minmax(0, 1fr);
+      }
+
+      #app-nav .btn {
+        font-size: 0.72rem;
+        padding: 9px 6px;
+      }
+
+      .content-area {
+        padding: 8px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <h1>Estudei Concurso</h1>
+        <p>Seu espaço de preparação</p>
+      </div>
+
+      <div class="menu-label">MENU PRINCIPAL</div>
+
+      <nav id="app-nav" aria-label="Navegação principal"></nav>
+    </aside>
+
+    <div class="content-area">
+      <header class="site-header">
+        <div>
+          <h1 class="site-title">Estudei Concurso</h1>
+          <p class="site-sub">
+            Foco inicial: MS / FNS — PSS 001/2026 (Cargo 402)
+            · Demais alvos: SP Águas, TRT-4, CETESB e TRF-3
+          </p>
+        </div>
+      </header>
+
+      <main id="app-view"></main>
+    </div>
+  </div>
+
+  <script src="modules/dados-concursos.js"></script>
+  <script src="modules/concursos.js"></script>
+  <script src="modules/banco-questoes.js"></script>
+  <script src="modules/cronograma.js"></script>
+  <script src="modules/simulados.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
