@@ -1,82 +1,299 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Estudei Concurso - Painel de Estudos</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="theme-color" content="#f7f5fb">
+  <meta name="description" content="Estudei Concurso — sua plataforma de organização e preparação para concursos públicos.">
+
+  <title>Estudei Concurso | Painel de Estudos</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- CSS na raiz do projeto -->
+  <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
+
   <div class="app-shell">
-    <aside class="sidebar" aria-label="Navegacao principal">
+
+    <!-- MENU LATERAL -->
+    <aside class="sidebar" aria-label="Menu principal">
+
       <div class="brand">
-        <span class="brand-mark" aria-hidden="true">EC</span>
-        <div>
+        <div class="brand-mark">EC</div>
+
+        <div class="brand-info">
           <strong class="brand-name">Estudei Concurso</strong>
-          <span class="brand-sub">MS / FNS - Cargo 402</span>
+          <span class="brand-subtitle">Sua jornada começa aqui</span>
         </div>
       </div>
 
+      <!-- FOCO PRINCIPAL -->
       <div class="sidebar-focus">
-        <span class="kpi-label">Foco ativo</span>
-        <strong id="sidebar-foco-nome">MS / FNS - PSS 001/2026</strong>
-        <small id="sidebar-foco-prova" class="muted">Prova: 17/01/2027</small>
+        <span class="focus-label">SEU FOCO ATUAL</span>
+
+        <strong id="sidebar-foco-nome">
+          MS / FNS - PSS 001/2026
+        </strong>
+
+        <span id="sidebar-foco-prova" class="focus-date">
+          Prova: 17/01/2027
+        </span>
       </div>
 
-      <nav class="nav-list" role="tablist">
-        <button class="nav-btn is-active" data-view="progresso" role="tab" aria-selected="true">Progresso</button>
-        <button class="nav-btn" data-view="questoes" role="tab" aria-selected="false">Questoes</button>
-        <button class="nav-btn" data-view="simulados" role="tab" aria-selected="false">Simulados</button>
-        <button class="nav-btn" data-view="cronograma" role="tab" aria-selected="false">Cronograma</button>
-        <button class="nav-btn" data-view="flashcards" role="tab" aria-selected="false">Flashcards</button>
-        <button class="nav-btn" data-view="pomodoro" role="tab" aria-selected="false">Pomodoro</button>
+      <!-- NAVEGAÇÃO -->
+      <div class="nav-section-label">MENU PRINCIPAL</div>
+
+      <nav class="nav-list" role="tablist" aria-label="Seções de estudo">
+
+        <button
+          class="nav-btn is-active"
+          data-view="progresso"
+          role="tab"
+          aria-selected="true"
+          type="button"
+        >
+          <span class="nav-icon" aria-hidden="true">▦</span>
+          <span>Visão geral</span>
+        </button>
+
+        <button
+          class="nav-btn"
+          data-view="questoes"
+          role="tab"
+          aria-selected="false"
+          type="button"
+        >
+          <span class="nav-icon" aria-hidden="true">☷</span>
+          <span>Questões</span>
+        </button>
+
+        <button
+          class="nav-btn"
+          data-view="simulados"
+          role="tab"
+          aria-selected="false"
+          type="button"
+        >
+          <span class="nav-icon" aria-hidden="true">▤</span>
+          <span>Simulados</span>
+        </button>
+
+        <button
+          class="nav-btn"
+          data-view="cronograma"
+          role="tab"
+          aria-selected="false"
+          type="button"
+        >
+          <span class="nav-icon" aria-hidden="true">▦</span>
+          <span>Cronograma</span>
+        </button>
+
+        <button
+          class="nav-btn"
+          data-view="flashcards"
+          role="tab"
+          aria-selected="false"
+          type="button"
+        >
+          <span class="nav-icon" aria-hidden="true">▧</span>
+          <span>Flashcards</span>
+        </button>
+
+        <button
+          class="nav-btn"
+          data-view="pomodoro"
+          role="tab"
+          aria-selected="false"
+          type="button"
+        >
+          <span class="nav-icon" aria-hidden="true">◷</span>
+          <span>Pomodoro</span>
+        </button>
+
       </nav>
 
-      <div class="sidebar-footer">
-        <button id="btn-export-data" class="btn btn-ghost btn-sm" type="button">Exportar JSON</button>
-        <label class="btn btn-ghost btn-sm file-label">
-          Importar JSON
-          <input id="input-import-data" type="file" accept="application/json" hidden />
+      <!-- RODAPÉ DO MENU -->
+      <div class="sidebar-bottom">
+
+        <div class="sidebar-tools-title">SEUS DADOS</div>
+
+        <button
+          id="btn-export-data"
+          class="sidebar-tool-btn"
+          type="button"
+        >
+          <span aria-hidden="true">↓</span>
+          Exportar backup
+        </button>
+
+        <label class="sidebar-tool-btn file-label">
+          <span aria-hidden="true">↑</span>
+          Importar backup
+
+          <input
+            id="input-import-data"
+            type="file"
+            accept="application/json"
+            hidden
+          >
         </label>
-        <button id="btn-reset-demo" class="btn btn-ghost btn-sm" type="button">Resetar estado</button>
+
+        <button
+          id="btn-reset-demo"
+          class="sidebar-tool-btn reset-btn"
+          type="button"
+        >
+          <span aria-hidden="true">↻</span>
+          Restaurar dados
+        </button>
+
+        <div class="sidebar-version">
+          ESTUDEI CONCURSO · VERSÃO 2.0
+        </div>
+
       </div>
+
     </aside>
 
+    <!-- ÁREA PRINCIPAL -->
     <main class="main-content">
+
+      <!-- CABEÇALHO -->
       <header class="topbar">
-        <div>
-          <h1 id="view-title">Progresso</h1>
-          <p id="view-subtitle" class="muted">Visao geral do desempenho, ciclos e metas semanais.</p>
+
+        <div class="topbar-heading">
+          <span class="eyebrow">PAINEL DE ESTUDOS</span>
+
+          <h1 id="view-title">Visão geral</h1>
+
+          <p id="view-subtitle">
+            Acompanhe seu desempenho e organize sua preparação.
+          </p>
         </div>
+
         <div class="topbar-meta">
-          <span class="pill pill-lavender" id="pill-streak">0 dias ativos</span>
-          <span class="pill pill-rose" id="pill-pomodoros">0 ciclos Pomodoro</span>
-          <span class="pill pill-sky" id="pill-accuracy">0% acerto</span>
+
+          <div class="topbar-stat" id="pill-streak">
+            0 dias ativos
+          </div>
+
+          <div class="topbar-stat" id="pill-pomodoros">
+            0 ciclos Pomodoro
+          </div>
+
+          <div class="topbar-stat" id="pill-accuracy">
+            0% acerto
+          </div>
+
         </div>
+
       </header>
 
-      <section id="view-progresso" class="view is-active" aria-labelledby="view-title"></section>
-      <section id="view-questoes" class="view" hidden></section>
-      <section id="view-simulados" class="view" hidden></section>
-      <section id="view-cronograma" class="view" hidden></section>
-      <section id="view-flashcards" class="view" hidden></section>
-      <section id="view-pomodoro" class="view" hidden></section>
+      <!-- CONTEÚDO: PROGRESSO -->
+      <section
+        id="view-progresso"
+        class="view is-active"
+        role="tabpanel"
+        aria-labelledby="view-title"
+      ></section>
+
+      <!-- CONTEÚDO: QUESTÕES -->
+      <section
+        id="view-questoes"
+        class="view"
+        role="tabpanel"
+        hidden
+      ></section>
+
+      <!-- CONTEÚDO: SIMULADOS -->
+      <section
+        id="view-simulados"
+        class="view"
+        role="tabpanel"
+        hidden
+      ></section>
+
+      <!-- CONTEÚDO: CRONOGRAMA -->
+      <section
+        id="view-cronograma"
+        class="view"
+        role="tabpanel"
+        hidden
+      ></section>
+
+      <!-- CONTEÚDO: FLASHCARDS -->
+      <section
+        id="view-flashcards"
+        class="view"
+        role="tabpanel"
+        hidden
+      ></section>
+
+      <!-- CONTEÚDO: POMODORO -->
+      <section
+        id="view-pomodoro"
+        class="view"
+        role="tabpanel"
+        hidden
+      ></section>
+
+      <footer class="main-footer">
+        <span>Estudei Concurso</span>
+        <span>Organização, constância e aprovação.</span>
+      </footer>
+
     </main>
+
   </div>
 
-  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <!-- NOTIFICAÇÕES -->
+  <div
+    id="toast"
+    class="toast"
+    role="status"
+    aria-live="polite"
+    hidden
+  ></div>
 
-  <script src="data/banco-questoes.js"></script>
-  <script src="data/flashcards-iniciais.js"></script>
-  <script src="modulos/progresso.js"></script>
-  <script src="modulos/questoes.js"></script>
-  <script src="modulos/simulados.js"></script>
-  <script src="modulos/cronograma.js"></script>
-  <script src="modulos/flashcards.js"></script>
-  <script src="modulos/pomodoro.js"></script>
+  <!-- ==========================================
+       ARQUIVOS JAVASCRIPT
+       Todos os caminhos seguem a estrutura atual.
+       ========================================== -->
+
+  <!-- Dados e configurações -->
+  <script src="modules/dados-concursos.js"></script>
+  <script src="modules/concursos.js"></script>
+  <script src="modules/materias.js"></script>
+
+  <!-- Banco de questões -->
+  <script src="modules/banco-questoes.js"></script>
+
+  <!-- Conteúdos e materiais -->
+  <script src="modules/biblioteca.js"></script>
+  <script src="modules/apostilas-sp-aguas.js"></script>
+  <script src="modules/apostila-bi-governanca.js"></script>
+  <script src="modules/apostila-ciencia-dados.js"></script>
+  <script src="modules/apostila-fundamentos-estado.js"></script>
+  <script src="modules/apostila-infraestrutura-ti.js"></script>
+  <script src="modules/apostila-transformacao-digital.js"></script>
+
+  <!-- Funcionalidades principais -->
+  <script src="modules/progresso.js"></script>
+  <script src="modules/simulados.js"></script>
+  <script src="modules/cronograma.js"></script>
+  <script src="modules/flashcards.js"></script>
+  <script src="modules/pomodoro.js"></script>
+
+  <!-- Aplicação principal: sempre por último -->
   <script src="app.js"></script>
+
 </body>
 </html>
