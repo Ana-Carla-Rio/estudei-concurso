@@ -1,141 +1,46 @@
-const STORAGE_KEY = "estudei_concurso_state_v1";
+const $ = (id) => document.getElementById(id);
+const STORAGE_KEY = "estudei-concurso-v1";
+const initialState = { answered: 0, correct: 0, focusMinutes: 0, mocks: 0, schedule: [] };
+let state = loadState();
+function loadState(){ try{return {...initialState,...JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}")}}catch{return {...initialState}} }
+function saveState(){ localStorage.setItem(STORAGE_KEY,JSON.stringify(state)); updateStats(); }
+const questions = [
+ {subject:"Português",text:"Assinale a alternativa em que todas as palavras estão grafadas corretamente.",options:["Exceção, privilégio, análise.","Excessão, previlégio, análise.","Exceção, previlégio, análize.","Excessão, privilégio, análize."],answer:0,explanation:"As formas corretas são exceção, privilégio e análise."},
+ {subject:"Matemática",text:"Quanto é 20% de 150?",options:["15","20","30","35"],answer:2,explanation:"20% = 0,20. Então, 0,20 × 150 = 30."},
+ {subject:"Raciocínio lógico",text:"Qual é o próximo número da sequência: 2, 4, 8, 16, ...?",options:["18","24","30","32"],answer:3,explanation:"Cada termo é o dobro do anterior. Portanto, 16 × 2 = 32."},
+ {subject:"Informática",text:"Qual componente é responsável por executar instruções em um computador?",options:["Monitor","Processador (CPU)","Teclado","Impressora"],answer:1,explanation:"A CPU executa instruções e coordena operações do computador."},
+ {subject:"Português",text:"Na frase “Os candidatos estudaram bastante”, o sujeito é:",options:["Oculto","Indeterminado","Os candidatos","Bastante"],answer:2,explanation:"“Os candidatos” é o sujeito simples da oração."}
+];
+let questionIndex=0, questionAnswered=false;
+function renderQuestion(){const q=questions[questionIndex];$("questionSubject").textContent=q.subject;$("questionCounter").textContent=`Questão ${questionIndex+1} de ${questions.length}`;$("questionText").textContent=q.text;$("questionFeedback").textContent="";questionAnswered=false;$("answerOptions").innerHTML="";q.options.forEach((opt,i)=>{const b=document.createElement("button");b.className="option";b.textContent=String.fromCharCode(65+i)+") "+opt;b.onclick=()=>answerQuestion(i);$("answerOptions").append(b)});}
+function answerQuestion(i){if(questionAnswered)return;questionAnswered=true;const q=questions[questionIndex];[...$("answerOptions").children].forEach((b,n)=>{b.disabled=true;if(n===q.answer)b.classList.add("correct");else if(n===i)b.classList.add("wrong")});const ok=i===q.answer;state.answered++;if(ok)state.correct++;saveState();$("questionFeedback").textContent=(ok?"Resposta correta! ":"Não foi dessa vez. ")+q.explanation;}
+$("nextQuestion").onclick=()=>{questionIndex=(questionIndex+1)%questions.length;renderQuestion()};$("resetQuestion").onclick=renderQuestion;
 
-const DEFAULT_STATE = {
-  respostas: {}, // questaoId -> { escolhida, correta }
-  simulados: [], // { data, acertos, total, percentual }
-  pomodoros: 0,
-  minutosFoco: 0,
-  diasAtivos: [new Date().toISOString().slice(0, 10)],
-  cronograma: {
-    Segunda: [{ titulo: "Direito Constitucional - Art. 5º e 6º", feito: false }],
-    Terça: [{ titulo: "Governança de TI - ITIL 4", feito: false }],
-    Quarta: [{ titulo: "Direito Administrativo - Atos", feito: false }],
-    Quinta: [{ titulo: "Raciocínio Lógico - Condicional", feito: false }],
-    Sexta: [{ titulo: "Revisão de Flashcards + Questões", feito: false }],
-    Sábado: [{ titulo: "Simulado Cronometrado", feito: false }]
-  },
-  flashcardsRevisados: {}
-};
+let mockIndex=0,mockCorrect=0,mockActive=false;
+$("startMock").onclick=()=>{mockIndex=0;mockCorrect=0;mockActive=true;$("mockArea").classList.remove("hidden");$("startMock").classList.add("hidden");renderMock()};
+function renderMock(){const q=questions[mockIndex];$("mockStatus").textContent=`Questão ${mockIndex+1} de ${questions.length}`;$("mockArea").innerHTML=`<div class="question-meta">${q.subject}</div><h3>${q.text}</h3><div class="options-list">${q.options.map((o,i)=>`<button class="option" data-answer="${i}">${String.fromCharCode(65+i)}) ${o}</button>`).join("")}</div><div class="feedback" id="mockFeedback"></div>`;$("mockArea").querySelectorAll("[data-answer]").forEach(b=>b.onclick=()=>{if(!mockActive)return;const chosen=Number(b.dataset.answer);const ok=chosen===q.answer;if(ok)mockCorrect++;mockActive=false;$("mockArea").querySelectorAll("button").forEach((x,i)=>{x.disabled=true;if(i===q.answer)x.classList.add("correct");else if(i===chosen)x.classList.add("wrong")});$("mockFeedback").textContent=(ok?"Correto! ":"Resposta: ")+q.explanation;const next=document.createElement("button");next.className="button primary";next.style.marginTop="15px";next.textContent=mockIndex===questions.length-1?"Ver resultado":"Próxima questão";next.onclick=()=>{mockIndex++;if(mockIndex<questions.length){mockActive=true;renderMock()}else finishMock()};$("mockArea").append(next)})}
+function finishMock(){state.mocks++;state.answered+=questions.length;state.correct+=mockCorrect;saveState();$("mockStatus").textContent=`Simulado concluído: ${mockCorrect} de ${questions.length} acertos (${Math.round(mockCorrect/questions.length*100)}%).`;$("mockArea").innerHTML=`<h3>Resultado: ${mockCorrect}/${questions.length}</h3><p>Continue praticando para evoluir!</p><button class="button primary" id="againMock">Refazer simulado</button>`;$("againMock").onclick=$("startMock").onclick;$("startMock").classList.remove("hidden");$("startMock").textContent="Refazer simulado";}
 
-const VIEW_META = {
-  progresso: { title: "Progresso", subtitle: "Visão geral do desempenho, ciclos e metas semanais." },
-  questoes: { title: "Questões", subtitle: "Resolva questões filtradas por disciplina e confira comentários." },
-  simulados: { title: "Simulados", subtitle: "Treino cronometrado com relatório final por matéria." },
-  cronograma: { title: "Cronograma", subtitle: "Organize blocos semanais e marque o que já concluiu." },
-  flashcards: { title: "Flashcards", subtitle: "Memorização ativa com virada de cartão e dificuldade." },
-  pomodoro: { title: "Pomodoro", subtitle: "Ciclos de foco com registro automático no seu progresso." }
-};
+const days=["Segunda-feira","Terça-feira","Quarta-feira","Quinta-feira","Sexta-feira","Sábado","Domingo"];
+function renderSchedule(){const list=$("scheduleList");list.innerHTML="";const sorted=[...state.schedule].sort((a,b)=>days.indexOf(a.day)-days.indexOf(b.day)||a.time.localeCompare(b.time));$("scheduleCount").textContent=`${sorted.length} ${sorted.length===1?"bloco":"blocos"}`;if(!sorted.length)list.innerHTML='<div class="empty-state">Nenhum estudo cadastrado ainda. Adicione seu primeiro bloco acima.</div>';sorted.forEach(item=>{const el=document.createElement("div");el.className="schedule-item";el.innerHTML=`<span class="schedule-time">${item.time}</span><div><strong></strong><small></small></div><button class="delete-btn" aria-label="Excluir estudo">×</button>`;el.querySelector("strong").textContent=item.subject;el.querySelector("small").textContent=item.day;el.querySelector("button").onclick=()=>{state.schedule=state.schedule.filter(x=>x.id!==item.id);saveState();renderSchedule()};list.append(el)});const home=$("homeSchedule");home.innerHTML="";sorted.slice(0,3).forEach(item=>{const el=document.createElement("div");el.className="schedule-item";el.innerHTML=`<span class="schedule-time">${item.time}</span><div><strong></strong><small></small></div>`;el.querySelector("strong").textContent=item.subject;el.querySelector("small").textContent=item.day;home.append(el)});if(!sorted.length)home.innerHTML='<div class="empty-state">Seu cronograma aparecerá aqui.</div>';}
+$("scheduleForm").onsubmit=e=>{e.preventDefault();state.schedule.push({id:Date.now(),subject:$("scheduleSubject").value.trim(),day:$("scheduleDay").value,time:$("scheduleTime").value});saveState();renderSchedule();e.target.reset();$("scheduleTime").value="19:00"};
 
-window.App = {
-  state: null,
+const cards=[{s:"PORTUGUÊS",q:"O que é uma oração?",a:"É um enunciado que se organiza em torno de um verbo ou locução verbal."},{s:"MATEMÁTICA",q:"Como calcular porcentagem?",a:"Converta a porcentagem em decimal e multiplique pelo valor. Ex.: 15% de 200 = 0,15 × 200 = 30."},{s:"INFORMÁTICA",q:"O que é um sistema operacional?",a:"É o software que gerencia os recursos do computador e permite a interação com o usuário e os programas."},{s:"RACIOCÍNIO LÓGICO",q:"O que é uma proposição?",a:"É uma sentença declarativa à qual se pode atribuir um valor lógico: verdadeiro ou falso."}];
+let flashIndex=0,flashBack=false;
+function renderFlash(){const c=cards[flashIndex];$("flashSubject").textContent=c.s;$("flashFront").textContent=flashBack?c.a:c.q;$("flashHint").textContent=flashBack?"RESPOSTA":"PERGUNTA";$("flashCounter").textContent=`${flashIndex+1} / ${cards.length}`;$("flashcard").classList.toggle("flipped",flashBack)}
+$("flashcard").onclick=()=>{flashBack=!flashBack;renderFlash()};$("flashcard").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("flashcard").click()}};$("nextFlash").onclick=()=>{flashIndex=(flashIndex+1)%cards.length;flashBack=false;renderFlash()};$("prevFlash").onclick=()=>{flashIndex=(flashIndex-1+cards.length)%cards.length;flashBack=false;renderFlash()};
 
-  loadState() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      const parsed = raw ? JSON.parse(raw) : {};
-      this.state = {
-        ...DEFAULT_STATE,
-        ...parsed,
-        cronograma: { ...DEFAULT_STATE.cronograma, ...(parsed.cronograma || {}) }
-      };
-    } catch {
-      this.state = structuredClone(DEFAULT_STATE);
-    }
-    this.touchToday();
-    return this.state;
-  },
+let duration=25*60,remaining=duration,timer=null;
+function updateTimer(){$("timerDisplay").textContent=`${String(Math.floor(remaining/60)).padStart(2,"0")}:${String(remaining%60).padStart(2,"0")}`;$("timerLabel").textContent=duration===25*60?"Hora de focar":"Hora da pausa"}
+document.querySelectorAll("[data-minutes]").forEach(b=>b.onclick=()=>{clearInterval(timer);timer=null;document.querySelectorAll("[data-minutes]").forEach(x=>x.classList.remove("active"));b.classList.add("active");duration=Number(b.dataset.minutes)*60;remaining=duration;$("timerStart").textContent="Iniciar";updateTimer()});
+$("timerStart").onclick=()=>{if(timer){clearInterval(timer);timer=null;$("timerStart").textContent="Continuar";return}if(remaining<=0)remaining=duration;$("timerStart").textContent="Pausar";timer=setInterval(()=>{remaining--;updateTimer();if(remaining<=0){clearInterval(timer);timer=null;$("timerStart").textContent="Iniciar novamente";if(duration===25*60){state.focusMinutes+=25;saveState()}alert("Tempo encerrado!")} },1000)};
+$("timerReset").onclick=()=>{clearInterval(timer);timer=null;remaining=duration;$("timerStart").textContent="Iniciar";updateTimer()};
 
-  saveState() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(this.state));
-    this.updateTopbar();
-  },
+function updateStats(){const acc=state.answered?Math.round(state.correct/state.answered*100):0;["statAnswered","progressAnswered"].forEach(id=>$(id).textContent=state.answered);$("statAccuracy").textContent=acc+"%";$("progressCorrect").textContent=state.correct;$("statFocus").textContent=state.focusMinutes+" min";$("progressFocus").textContent=state.focusMinutes+" min";$("statMocks").textContent=state.mocks;$("progressMocks").textContent=state.mocks;$("donutValue").textContent=acc+"%";$("accuracyDonut").style.background=`conic-gradient(#9d8abb ${acc*3.6}deg,#eeeaf2 0deg)`;$("progressMessage").textContent=state.answered?`${acc}% de aproveitamento até agora.`:"Sua jornada começa com a primeira questão.";$("progressDetail").textContent=state.answered?`${state.correct} acertos em ${state.answered} questões respondidas.`:"Responda às questões para visualizar seu desempenho."}
+$("clearProgress").onclick=()=>{if(confirm("Deseja apagar seu histórico de questões, foco e simulados?")){state={...state,answered:0,correct:0,focusMinutes:0,mocks:0};saveState()}};
 
-  touchToday() {
-    const today = new Date().toISOString().slice(0, 10);
-    if (!this.state.diasAtivos.includes(today)) {
-      this.state.diasAtivos.push(today);
-    }
-  },
-
-  toast(msg) {
-    const el = document.getElementById("toast");
-    el.textContent = msg;
-    el.hidden = false;
-    clearTimeout(this._toastTimer);
-    this._toastTimer = setTimeout(() => { el.hidden = true; }, 2400);
-  },
-
-  updateTopbar() {
-    document.getElementById("pill-streak").textContent = `${this.state.diasAtivos.length} dias ativos`;
-    document.getElementById("pill-pomodoros").textContent = `${this.state.pomodoros} ciclos Pomodoro`;
-  },
-
-  switchView(viewName) {
-    document.querySelectorAll(".nav-btn").forEach((btn) => {
-      const active = btn.dataset.view === viewName;
-      btn.classList.toggle("is-active", active);
-      btn.setAttribute("aria-selected", String(active));
-    });
-    document.querySelectorAll(".view").forEach((sec) => {
-      const active = sec.id === `view-${viewName}`;
-      sec.hidden = !active;
-      sec.classList.toggle("is-active", active);
-    });
-    const meta = VIEW_META[viewName] || VIEW_META.progresso;
-    document.getElementById("view-title").textContent = meta.title;
-    document.getElementById("view-subtitle").textContent = meta.subtitle;
-    this.renderView(viewName);
-  },
-
-  renderView(viewName) {
-    const map = {
-      progresso: window.ModuloProgresso,
-      questoes: window.ModuloQuestoes,
-      simulados: window.ModuloSimulados,
-      cronograma: window.ModuloCronograma,
-      flashcards: window.ModuloFlashcards,
-      pomodoro: window.ModuloPomodoro
-    };
-    map[viewName]?.render?.(document.getElementById(`view-${viewName}`), this.state);
-  },
-
-  init() {
-    this.loadState();
-    this.updateTopbar();
-
-    document.querySelectorAll(".nav-btn").forEach((btn) => {
-      btn.addEventListener("click", () => this.switchView(btn.dataset.view));
-    });
-
-    document.getElementById("btn-export-data").addEventListener("click", () => {
-      const blob = new Blob([JSON.stringify(this.state, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "estudei-concurso-backup.json";
-      a.click();
-      URL.revokeObjectURL(url);
-      this.toast("Backup JSON exportado.");
-    });
-
-    document.getElementById("input-import-data").addEventListener("change", async (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      try {
-        const text = await file.text();
-        const data = JSON.parse(text);
-        this.state = { ...DEFAULT_STATE, ...data };
-        this.saveState();
-        const activeBtn = document.querySelector(".nav-btn.is-active");
-        this.renderView(activeBtn?.dataset.view || "progresso");
-        this.toast("Dados importados com sucesso.");
-      } catch {
-        this.toast("Arquivo JSON inválido.");
-      }
-    });
-
-    this.renderView("progresso");
-  }
-};
-
-document.addEventListener("DOMContentLoaded", () => window.App.init());
+const titles={inicio:"Visão geral",questoes:"Questões",simulados:"Simulados",progresso:"Meu progresso",cronograma:"Cronograma",flashcards:"Flashcards",pomodoro:"Pomodoro"};
+function showView(name){document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));$("view-"+name).classList.add("active");document.querySelectorAll(".nav-link").forEach(b=>b.classList.toggle("active",b.dataset.view===name));$("pageTitle").textContent=titles[name];$("sidebar").classList.remove("open");if(name==="progresso")updateStats()}
+document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>showView(b.dataset.view));document.querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>showView(b.dataset.goto));$("mobileMenu").onclick=()=>$("sidebar").classList.toggle("open");
+$("todayLabel").textContent=new Intl.DateTimeFormat("pt-BR",{weekday:"short",day:"2-digit",month:"short"}).format(new Date());
+renderQuestion();renderFlash();renderSchedule();updateStats();updateTimer();
