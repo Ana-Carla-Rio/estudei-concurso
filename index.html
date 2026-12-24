@@ -1,74 +1,252 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <meta name="theme-color" content="#f5efff" />
+  <meta name="description" content="Estudei Concurso - Plataforma de organização e acompanhamento de estudos para concursos e vestibulares." />
+
   <title>Estudei Concurso — Painel de Estudos</title>
+
+  <!-- Fontes -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- CSS principal -->
   <link rel="stylesheet" href="css/styles.css" />
 </head>
+
 <body>
+
   <div class="app-shell">
+
+    <!-- MENU LATERAL -->
     <aside class="sidebar" aria-label="Navegação principal">
+
       <div class="brand">
         <span class="brand-mark" aria-hidden="true">EC</span>
+
         <div>
           <strong class="brand-name">Estudei Concurso</strong>
-          <span class="brand-sub">GitHub Pages Ready</span>
+          <span class="brand-sub">Painel de Estudos</span>
         </div>
       </div>
 
-      <nav class="nav-list" role="tablist">
-        <button class="nav-btn is-active" data-view="progresso" role="tab" aria-selected="true">Progresso</button>
-        <button class="nav-btn" data-view="questoes" role="tab" aria-selected="false">Questões</button>
-        <button class="nav-btn" data-view="simulados" role="tab" aria-selected="false">Simulados</button>
-        <button class="nav-btn" data-view="cronograma" role="tab" aria-selected="false">Cronograma</button>
-        <button class="nav-btn" data-view="flashcards" role="tab" aria-selected="false">Flashcards</button>
-        <button class="nav-btn" data-view="pomodoro" role="tab" aria-selected="false">Pomodoro</button>
+      <!-- NAVEGAÇÃO -->
+      <nav class="nav-list" role="tablist" aria-label="Seções do aplicativo">
+
+        <button
+          class="nav-btn is-active"
+          data-view="progresso"
+          role="tab"
+          aria-selected="true"
+          aria-controls="view-progresso"
+          type="button"
+        >
+          Progresso
+        </button>
+
+        <button
+          class="nav-btn"
+          data-view="questoes"
+          role="tab"
+          aria-selected="false"
+          aria-controls="view-questoes"
+          type="button"
+        >
+          Questões
+        </button>
+
+        <button
+          class="nav-btn"
+          data-view="simulados"
+          role="tab"
+          aria-selected="false"
+          aria-controls="view-simulados"
+          type="button"
+        >
+          Simulados
+        </button>
+
+        <button
+          class="nav-btn"
+          data-view="cronograma"
+          role="tab"
+          aria-selected="false"
+          aria-controls="view-cronograma"
+          type="button"
+        >
+          Cronograma
+        </button>
+
+        <button
+          class="nav-btn"
+          data-view="flashcards"
+          role="tab"
+          aria-selected="false"
+          aria-controls="view-flashcards"
+          type="button"
+        >
+          Flashcards
+        </button>
+
+        <button
+          class="nav-btn"
+          data-view="pomodoro"
+          role="tab"
+          aria-selected="false"
+          aria-controls="view-pomodoro"
+          type="button"
+        >
+          Pomodoro
+        </button>
+
       </nav>
 
+      <!-- RODAPÉ DO MENU -->
       <div class="sidebar-footer">
-        <button id="btn-export-data" class="btn btn-ghost btn-sm" type="button">Exportar JSON</button>
+
+        <button
+          id="btn-export-data"
+          class="btn btn-ghost btn-sm"
+          type="button"
+        >
+          Exportar JSON
+        </button>
+
         <label class="btn btn-ghost btn-sm file-label">
+
           Importar JSON
-          <input id="input-import-data" type="file" accept="application/json" hidden />
+
+          <input
+            id="input-import-data"
+            type="file"
+            accept="application/json"
+            hidden
+          />
+
         </label>
+
       </div>
+
     </aside>
 
+    <!-- CONTEÚDO PRINCIPAL -->
     <main class="main-content">
+
+      <!-- CABEÇALHO -->
       <header class="topbar">
+
         <div>
           <h1 id="view-title">Progresso</h1>
-          <p id="view-subtitle" class="muted">Visão geral do desempenho, ciclos e metas semanais.</p>
+
+          <p id="view-subtitle" class="muted">
+            Visão geral do desempenho, ciclos e metas semanais.
+          </p>
         </div>
+
         <div class="topbar-meta">
-          <span class="pill pill-lavender" id="pill-streak">0 dias ativos</span>
-          <span class="pill pill-mint" id="pill-pomodoros">0 ciclos Pomodoro</span>
+
+          <span
+            class="pill pill-lavender"
+            id="pill-streak"
+          >
+            0 dias ativos
+          </span>
+
+          <span
+            class="pill pill-mint"
+            id="pill-pomodoros"
+          >
+            0 ciclos Pomodoro
+          </span>
+
         </div>
+
       </header>
 
-      <section id="view-progresso" class="view is-active" aria-labelledby="view-title"></section>
-      <section id="view-questoes" class="view" hidden></section>
-      <section id="view-simulados" class="view" hidden></section>
-      <section id="view-cronograma" class="view" hidden></section>
-      <section id="view-flashcards" class="view" hidden></section>
-      <section id="view-pomodoro" class="view" hidden></section>
+      <!-- SEÇÃO: PROGRESSO -->
+      <section
+        id="view-progresso"
+        class="view is-active"
+        role="tabpanel"
+        aria-labelledby="view-title"
+      ></section>
+
+      <!-- SEÇÃO: QUESTÕES -->
+      <section
+        id="view-questoes"
+        class="view"
+        role="tabpanel"
+        hidden
+      ></section>
+
+      <!-- SEÇÃO: SIMULADOS -->
+      <section
+        id="view-simulados"
+        class="view"
+        role="tabpanel"
+        hidden
+      ></section>
+
+      <!-- SEÇÃO: CRONOGRAMA -->
+      <section
+        id="view-cronograma"
+        class="view"
+        role="tabpanel"
+        hidden
+      ></section>
+
+      <!-- SEÇÃO: FLASHCARDS -->
+      <section
+        id="view-flashcards"
+        class="view"
+        role="tabpanel"
+        hidden
+      ></section>
+
+      <!-- SEÇÃO: POMODORO -->
+      <section
+        id="view-pomodoro"
+        class="view"
+        role="tabpanel"
+        hidden
+      ></section>
+
     </main>
+
   </div>
 
-  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <!-- NOTIFICAÇÕES -->
+  <div
+    id="toast"
+    class="toast"
+    role="status"
+    aria-live="polite"
+    hidden
+  ></div>
 
+  <!-- BANCO DE DADOS -->
   <script src="data/banco-questoes.js"></script>
   <script src="data/flashcards-iniciais.js"></script>
+
+  <!-- MÓDULOS -->
   <script src="js/modules/progresso.js"></script>
   <script src="js/modules/questoes.js"></script>
   <script src="js/modules/simulados.js"></script>
   <script src="js/modules/cronograma.js"></script>
   <script src="js/modules/flashcards.js"></script>
   <script src="js/modules/pomodoro.js"></script>
+
+  <!-- APLICAÇÃO PRINCIPAL -->
   <script src="js/app.js"></script>
+
 </body>
 </html>
