@@ -1,300 +1,105 @@
+(() => {
+  const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (c) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[c]));
 
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f7f6fb">
-  <meta name="description" content="Estudei Concurso — sua plataforma de organização e preparação para concursos públicos.">
+  window.ModuloConcursos = {
+    render(root, state) {
+      const items = state.concursos || [];
 
-  <title>Estudei Concurso | Painel de Estudos</title>
+      root.innerHTML = `
+        <div class="card">
+          <h2>Adicionar concurso</h2>
+          <p class="muted">Cadastre seus concursos e organize as disciplinas.</p>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+          <form id="form-concurso">
+            <p><label>Concurso / órgão
+              <input name="nome" required value="SP-Águas 2026">
+            </label></p>
 
-  <link rel="stylesheet" href="styles.css">
-</head>
+            <p><label>Banca examinadora
+              <input name="banca" required placeholder="Informe a banca">
+            </label></p>
 
-<body>
+            <p><label>Cargo
+              <input name="cargo" value="Analista de Suporte à Regulação de Recursos Hídricos I — TI e Ciência de Dados">
+            </label></p>
 
-  <div class="app-shell">
+            <p><label>Edital
+              <input name="edital" placeholder="Número do edital">
+            </label></p>
 
-    <!-- MENU LATERAL -->
-    <aside class="sidebar" aria-label="Menu principal">
+            <p><label>Ano
+              <input name="ano" type="number" value="2026">
+            </label></p>
 
-      <div class="brand">
-        <div class="brand-mark">EC</div>
+            <p><label>Disciplinas
+              <textarea name="disciplinas" rows="5" placeholder="Uma disciplina por linha"></textarea>
+            </label></p>
 
-        <div class="brand-info">
-          <strong class="brand-name">Estudei Concurso</strong>
-          <span class="brand-subtitle">Sua jornada começa aqui</span>
-        </div>
-      </div>
-
-      <!-- CONCURSO EM FOCO -->
-      <div class="sidebar-focus">
-        <span class="focus-label">SEU FOCO ATUAL</span>
-
-        <strong id="sidebar-foco-nome">
-          MS / FNS - PSS 001/2026
-        </strong>
-
-        <span id="sidebar-foco-prova" class="focus-date">
-          Prova: 17/01/2027
-        </span>
-      </div>
-
-      <!-- NAVEGAÇÃO -->
-      <div class="nav-section-label">MENU PRINCIPAL</div>
-
-      <nav class="nav-list" role="tablist" aria-label="Seções de estudo">
-
-        <button
-          class="nav-btn is-active"
-          data-view="progresso"
-          role="tab"
-          aria-selected="true"
-          type="button"
-        >
-          <span class="nav-icon" aria-hidden="true">▦</span>
-          <span>Visão geral</span>
-        </button>
-
-        <button
-          class="nav-btn"
-          data-view="questoes"
-          role="tab"
-          aria-selected="false"
-          type="button"
-        >
-          <span class="nav-icon" aria-hidden="true">☷</span>
-          <span>Questões</span>
-        </button>
-
-        <button
-          class="nav-btn"
-          data-view="simulados"
-          role="tab"
-          aria-selected="false"
-          type="button"
-        >
-          <span class="nav-icon" aria-hidden="true">▤</span>
-          <span>Simulados</span>
-        </button>
-
-        <button
-          class="nav-btn"
-          data-view="cronograma"
-          role="tab"
-          aria-selected="false"
-          type="button"
-        >
-          <span class="nav-icon" aria-hidden="true">▦</span>
-          <span>Cronograma</span>
-        </button>
-
-        <button
-          class="nav-btn"
-          data-view="flashcards"
-          role="tab"
-          aria-selected="false"
-          type="button"
-        >
-          <span class="nav-icon" aria-hidden="true">▧</span>
-          <span>Flashcards</span>
-        </button>
-
-        <button
-          class="nav-btn"
-          data-view="pomodoro"
-          role="tab"
-          aria-selected="false"
-          type="button"
-        >
-          <span class="nav-icon" aria-hidden="true">◷</span>
-          <span>Pomodoro</span>
-        </button>
-
-      </nav>
-
-      <!-- FERRAMENTAS -->
-      <div class="sidebar-bottom">
-
-        <div class="sidebar-tools-title">SEUS DADOS</div>
-
-        <button
-          id="btn-export-data"
-          class="sidebar-tool-btn"
-          type="button"
-        >
-          <span aria-hidden="true">↓</span>
-          Exportar backup
-        </button>
-
-        <label class="sidebar-tool-btn file-label">
-          <span aria-hidden="true">↑</span>
-          Importar backup
-
-          <input
-            id="input-import-data"
-            type="file"
-            accept="application/json"
-            hidden
-          >
-        </label>
-
-        <button
-          id="btn-reset-demo"
-          class="sidebar-tool-btn reset-btn"
-          type="button"
-        >
-          <span aria-hidden="true">↻</span>
-          Restaurar dados
-        </button>
-
-        <div class="sidebar-version">
-          ESTUDEI CONCURSO · VERSÃO 2.0
+            <button class="btn" type="submit">Salvar concurso</button>
+          </form>
         </div>
 
-      </div>
+        <h2>Meus concursos</h2>
 
-    </aside>
-
-    <!-- CONTEÚDO PRINCIPAL -->
-    <main class="main-content">
-
-      <!-- CABEÇALHO -->
-      <header class="topbar">
-
-        <div class="topbar-heading">
-
-          <span class="eyebrow">PAINEL DE ESTUDOS</span>
-
-          <h1 id="view-title">Visão geral</h1>
-
-          <p id="view-subtitle">
-            Acompanhe seu desempenho e organize sua preparação.
-          </p>
-
+        <div class="contest-list">
+          ${items.length ? items.map(item => `
+            <article class="card">
+              <h3>${esc(item.nome)}</h3>
+              <p><b>Cargo:</b> ${esc(item.cargo)}</p>
+              <p><b>Banca:</b> ${esc(item.banca)}</p>
+              <p><b>Edital:</b> ${esc(item.edital || "Não informado")}</p>
+              <p><b>Disciplinas:</b></p>
+              <ul>
+                ${(item.disciplinas || []).map(d => `<li>${esc(d)}</li>`).join("")}
+              </ul>
+              <button class="btn btn-ghost btn-sm" data-delete="${esc(item.id)}">Excluir</button>
+            </article>
+          `).join("") : '<div class="card">Nenhum concurso cadastrado.</div>'}
         </div>
+      `;
 
-        <div class="topbar-meta">
+      root.querySelector("#form-concurso").addEventListener("submit", event => {
+        event.preventDefault();
 
-          <div class="topbar-stat" id="pill-streak">
-            0 dias ativos
-          </div>
+        const form = new FormData(event.currentTarget);
 
-          <div class="topbar-stat" id="pill-pomodoros">
-            0 ciclos Pomodoro
-          </div>
+        state.concursos = state.concursos || [];
 
-          <div class="topbar-stat" id="pill-accuracy">
-            0% acerto
-          </div>
+        state.concursos.push({
+          id: String(Date.now()),
+          nome: form.get("nome").trim(),
+          banca: form.get("banca").trim(),
+          cargo: form.get("cargo").trim(),
+          edital: form.get("edital").trim(),
+          ano: form.get("ano"),
+          disciplinas: form.get("disciplinas")
+            .split("\n")
+            .map(d => d.trim())
+            .filter(Boolean)
+        });
 
-        </div>
+        window.App.saveState();
+        this.render(root, state);
+        window.App.toast("Concurso cadastrado!");
+      });
 
-      </header>
+      root.querySelectorAll("[data-delete]").forEach(button => {
+        button.addEventListener("click", () => {
+          state.concursos = state.concursos.filter(
+            item => item.id !== button.dataset.delete
+          );
 
-      <!-- VISÃO GERAL -->
-      <section
-        id="view-progresso"
-        class="view is-active"
-        role="tabpanel"
-        aria-labelledby="view-title"
-      ></section>
-
-      <!-- QUESTÕES -->
-      <section
-        id="view-questoes"
-        class="view"
-        role="tabpanel"
-        hidden
-      ></section>
-
-      <!-- SIMULADOS -->
-      <section
-        id="view-simulados"
-        class="view"
-        role="tabpanel"
-        hidden
-      ></section>
-
-      <!-- CRONOGRAMA -->
-      <section
-        id="view-cronograma"
-        class="view"
-        role="tabpanel"
-        hidden
-      ></section>
-
-      <!-- FLASHCARDS -->
-      <section
-        id="view-flashcards"
-        class="view"
-        role="tabpanel"
-        hidden
-      ></section>
-
-      <!-- POMODORO -->
-      <section
-        id="view-pomodoro"
-        class="view"
-        role="tabpanel"
-        hidden
-      ></section>
-
-      <!-- RODAPÉ -->
-      <footer class="main-footer">
-        <span>Estudei Concurso</span>
-        <span>Organização, constância e aprovação.</span>
-      </footer>
-
-    </main>
-
-  </div>
-
-  <!-- NOTIFICAÇÕES -->
-  <div
-    id="toast"
-    class="toast"
-    role="status"
-    aria-live="polite"
-    hidden
-  ></div>
-
-  <!-- =====================================
-       JAVASCRIPT
-       Ordem de carregamento
-  ====================================== -->
-
-  <!-- Dados dos concursos e matérias -->
-  <script src="modules/dados-concursos.js"></script>
-  <script src="modules/concursos.js"></script>
-  <script src="modules/materias.js"></script>
-
-  <!-- Banco de questões -->
-  <script src="modules/banco-questoes.js"></script>
-
-  <!-- Biblioteca e apostilas -->
-  <script src="modules/biblioteca.js"></script>
-  <script src="modules/apostilas-sp-aguas.js"></script>
-  <script src="modules/apostila-bi-governanca.js"></script>
-  <script src="modules/apostila-ciencia-dados.js"></script>
-  <script src="modules/apostila-fundamentos-estado.js"></script>
-  <script src="modules/apostila-infraestrutura-ti.js"></script>
-  <script src="modules/apostila-transformacao-digital.js"></script>
-
-  <!-- Módulos de funcionalidades -->
-  <script src="modules/progresso.js"></script>
-  <script src="modules/simulados.js"></script>
-  <script src="modules/cronograma.js"></script>
-  <script src="modules/flashcards.js"></script>
-  <script src="modules/pomodoro.js"></script>
-
-  <!-- Aplicação principal -->
-  <script src="app.js"></script>
-
-</body>
-</html>
+          window.App.saveState();
+          this.render(root, state);
+          window.App.toast("Concurso removido.");
+        });
+      });
+    }
+  };
+})();
