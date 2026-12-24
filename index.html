@@ -1,9 +1,12 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>Estudei Concurso</title>
+
   <style>
     :root {
       --bg-canvas: #fdf7fb;
@@ -11,54 +14,171 @@
       --border-soft: #ead8ea;
       --text-main: #2b2133;
       --text-muted: #675873;
+
       --pastel-rose: #f6cfe3;
       --pastel-lavender: #dfd4f7;
       --pastel-sky: #cfe4f9;
       --pastel-mint: #d7f0e6;
       --pastel-peach: #fae0cf;
+
       --accent-bi: #b565a7;
+
       --radius-sm: 10px;
       --radius-md: 16px;
+
+      --sidebar-width: 245px;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      min-height: 100%;
+    }
 
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: linear-gradient(180deg, #fdf5fa 0%, #f4f6fc 100%);
-      color: var(--text-main);
       min-height: 100vh;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: linear-gradient(180deg, #fdf5fa, #f4f6fc);
+      color: var(--text-main);
     }
 
-    .wrap {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 20px 16px 48px;
+    /* ESTRUTURA PRINCIPAL */
+
+    .layout {
+      display: grid;
+      grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+      min-height: 100vh;
+      width: 100%;
     }
 
-    header.site-header {
+    /* MENU LATERAL */
+
+    .sidebar {
+      position: sticky;
+      top: 0;
+      align-self: start;
+      height: 100vh;
+      overflow-y: auto;
+
+      background: rgba(255, 255, 255, 0.96);
+      border-right: 1px solid var(--border-soft);
+
+      padding: 24px 15px;
+      z-index: 100;
+    }
+
+    .brand {
+      padding: 8px 10px 22px;
+      border-bottom: 1px solid var(--border-soft);
+      margin-bottom: 20px;
+    }
+
+    .brand h1 {
+      font-size: 1.2rem;
+      margin: 0;
+      line-height: 1.3;
+    }
+
+    .brand p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin: 5px 0 0;
+    }
+
+    .menu-label {
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 0 10px;
+      margin: 20px 0 9px;
+    }
+
+    #app-nav {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: stretch !important;
+      justify-content: flex-start !important;
+      gap: 7px;
+      width: 100%;
+    }
+
+    #app-nav .btn {
+      display: block;
+      width: 100% !important;
+      min-height: 42px;
+
+      text-align: left !important;
+
+      padding: 11px 13px;
+      font-size: 0.91rem;
+
+      border-radius: 11px;
+      border: 1px solid transparent;
+
+      background: transparent;
+      color: var(--text-main);
+
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    #app-nav .btn:hover {
+      background: var(--bg-canvas);
+      border-color: var(--border-soft);
+    }
+
+    #app-nav .btn-mint {
+      background: linear-gradient(
+        135deg,
+        var(--pastel-rose),
+        var(--pastel-lavender),
+        var(--pastel-sky)
+      );
+
+      border-color: #d7bce6;
+      font-weight: 700;
+    }
+
+    /* CONTEÚDO */
+
+    .content-area {
+      min-width: 0;
+      width: 100%;
+      overflow-x: hidden;
+      padding: 24px;
+    }
+
+    .site-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 12px;
-      padding: 16px 20px;
-      margin-bottom: 16px;
+
+      padding: 17px 20px;
+      margin-bottom: 20px;
+
       background: var(--bg-surface);
       border: 1px solid var(--border-soft);
       border-radius: var(--radius-md);
     }
 
-    .site-title { margin: 0; font-size: 1.35rem; }
-    .site-sub { margin: 2px 0 0; font-size: 0.9rem; color: var(--text-muted); }
-
-    #app-nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
+    .site-title {
+      margin: 0;
+      font-size: 1.35rem;
     }
+
+    .site-sub {
+      margin: 4px 0 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* CARDS */
 
     .card {
       background: var(--bg-surface);
@@ -67,19 +187,44 @@
       padding: 18px;
     }
 
-    .card-pastel-mint { background: var(--pastel-mint); }
-    .card-pastel-sky { background: var(--pastel-sky); }
-    .card-pastel-peach { background: var(--pastel-peach); }
+    .card-pastel-mint {
+      background: var(--pastel-mint);
+    }
+
+    .card-pastel-sky {
+      background: var(--pastel-sky);
+    }
+
+    .card-pastel-peach {
+      background: var(--pastel-peach);
+    }
 
     .grid-kpi {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(
+        auto-fit,
+        minmax(180px, 1fr)
+      );
       gap: 12px;
     }
 
-    .kpi-label { font-size: 0.82rem; color: var(--text-muted); font-weight: 600; }
-    .kpi-value { font-size: 1.6rem; font-weight: 700; margin-top: 4px; }
-    .muted { color: var(--text-muted); }
+    .kpi-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .kpi-value {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .muted {
+      color: var(--text-muted);
+    }
+
+    /* FORMULÁRIOS E BOTÕES */
 
     .toolbar {
       display: flex;
@@ -89,7 +234,11 @@
       margin-bottom: 14px;
     }
 
-    select, input[type="text"], input[type="number"] {
+    select,
+    input[type="text"],
+    input[type="number"],
+    input[type="time"],
+    textarea {
       padding: 8px 10px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border-soft);
@@ -109,12 +258,26 @@
       background: var(--bg-surface);
     }
 
-    .btn-sm { padding: 6px 11px; font-size: 0.84rem; }
-    .btn-ghost { background: var(--bg-canvas); }
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.84rem;
+    }
+
+    .btn-ghost {
+      background: var(--bg-canvas);
+    }
+
     .btn-mint {
-      background: linear-gradient(135deg, var(--pastel-rose), var(--pastel-lavender), var(--pastel-sky));
+      background: linear-gradient(
+        135deg,
+        var(--pastel-rose),
+        var(--pastel-lavender),
+        var(--pastel-sky)
+      );
       border-color: #d7bce6;
     }
+
+    /* ETIQUETAS */
 
     .pill {
       display: inline-flex;
@@ -126,10 +289,23 @@
       color: var(--text-main);
     }
 
-    .pill-sky { background: var(--pastel-sky); }
-    .pill-lavender { background: var(--pastel-lavender); }
-    .pill-mint { background: var(--pastel-rose); }
-    .pill-peach { background: var(--pastel-peach); }
+    .pill-sky {
+      background: var(--pastel-sky);
+    }
+
+    .pill-lavender {
+      background: var(--pastel-lavender);
+    }
+
+    .pill-mint {
+      background: var(--pastel-rose);
+    }
+
+    .pill-peach {
+      background: var(--pastel-peach);
+    }
+
+    /* PROGRESSO */
 
     .progress-track {
       height: 8px;
@@ -145,7 +321,12 @@
       transition: width 0.25s ease;
     }
 
-    .option-list { display: grid; gap: 8px; }
+    /* QUESTÕES */
+
+    .option-list {
+      display: grid;
+      gap: 8px;
+    }
 
     .option-btn {
       text-align: left;
@@ -159,27 +340,145 @@
       font-size: 0.95rem;
     }
 
-    .option-btn.is-correct { background: var(--pastel-mint); border-color: #7cc4a8; font-weight: 600; }
-    .option-btn.is-wrong { background: var(--pastel-rose); border-color: #d982ad; }
+    .option-btn.is-correct {
+      background: var(--pastel-mint);
+      border-color: #7cc4a8;
+      font-weight: 600;
+    }
+
+    .option-btn.is-wrong {
+      background: var(--pastel-rose);
+      border-color: #d982ad;
+    }
+
+    /* RESPONSIVIDADE */
+
+    @media (max-width: 900px) {
+      :root {
+        --sidebar-width: 205px;
+      }
+
+      .content-area {
+        padding: 16px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      :root {
+        --sidebar-width: 125px;
+      }
+
+      .sidebar {
+        padding: 15px 7px;
+      }
+
+      .brand {
+        padding-left: 5px;
+        padding-right: 5px;
+      }
+
+      .brand h1 {
+        font-size: 0.95rem;
+      }
+
+      .brand p {
+        font-size: 0.7rem;
+      }
+
+      .menu-label {
+        font-size: 0.62rem;
+        padding: 0 5px;
+      }
+
+      #app-nav .btn {
+        font-size: 0.75rem;
+        padding: 10px 6px;
+        min-height: 38px;
+      }
+
+      .content-area {
+        padding: 10px;
+      }
+
+      .site-header {
+        padding: 13px;
+      }
+
+      .site-title {
+        font-size: 1.1rem;
+      }
+
+      .site-sub {
+        font-size: 0.76rem;
+      }
+
+      .card {
+        padding: 13px;
+      }
+    }
   </style>
 </head>
-<body>
-  <div class="wrap">
-    <header class="site-header">
-      <div>
-        <h1 class="site-title">Estudei Concurso</h1>
-        <p class="site-sub">Foco inicial: MS / FNS — PSS 001/2026 (Cargo 402) · Demais alvos: SP Águas, TRT-4, CETESB e TRF-3</p>
-      </div>
-    </header>
 
-    <nav id="app-nav" aria-label="Navegação principal"></nav>
-    <main id="app-view"></main>
+<body>
+
+  <div class="layout">
+
+    <!-- MENU LATERAL ESQUERDO -->
+
+    <aside class="sidebar">
+
+      <div class="brand">
+        <h1>Estudei Concurso</h1>
+        <p>Seu espaço de preparação</p>
+      </div>
+
+      <div class="menu-label">
+        MENU PRINCIPAL
+      </div>
+
+      <nav
+        id="app-nav"
+        aria-label="Navegação principal"
+      ></nav>
+
+    </aside>
+
+    <!-- ÁREA PRINCIPAL -->
+
+    <div class="content-area">
+
+      <header class="site-header">
+
+        <div>
+          <h1 class="site-title">
+            Estudei Concurso
+          </h1>
+
+          <p class="site-sub">
+            Foco inicial: MS / FNS — PSS 001/2026 (Cargo 402)
+            · Demais alvos: SP Águas, TRT-4, CETESB e TRF-3
+          </p>
+        </div>
+
+      </header>
+
+      <main id="app-view"></main>
+
+    </div>
+
   </div>
+
+  <!-- MÓDULOS DO SISTEMA -->
 
   <script src="modules/dados-concursos.js"></script>
   <script src="modules/concursos.js"></script>
   <script src="modules/banco-questoes.js"></script>
   <script src="modules/cronograma.js"></script>
+  <script src="modules/simulados.js"></script>
+
+  <!-- APLICAÇÃO PRINCIPAL -->
+
   <script src="app.js"></script>
+
 </body>
 </html>
