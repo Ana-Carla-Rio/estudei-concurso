@@ -29,20 +29,28 @@
       respostas: {},
       respostasBanco: {},
       filtroQuestoesConcurso: null,
+
       cronogramaConfig: {
         focoPrincipalId: "saude-fns",
         metaMinutosDia: 90,
         blocosExtras: {},
         versaoGrade: 3
       },
+
       cronogramaConcluido: {},
       aulasConcluidas: {},
       flashcardsRevisados: {},
+
+      simuladosHistorico: [],
+      simuladoAtual: null,
+
       pomodoro: {
         minutosFoco: 25,
         minutosPausa: 5,
         ciclosConcluidos: 0
-      }
+      },
+
+      bibliotecaMateriais: []
     };
   }
 
@@ -54,9 +62,13 @@
       if (!bruto) return padrao;
 
       const salvo = JSON.parse(bruto);
-      if (!salvo || typeof salvo !== "object") return padrao;
+
+      if (!salvo || typeof salvo !== "object") {
+        return padrao;
+      }
 
       const focoSalvo = salvo.cronogramaConfig?.focoPrincipalId;
+
       const focoValido = CONCURSOS_PERMITIDOS.has(focoSalvo)
         ? focoSalvo
         : "saude-fns";
@@ -77,8 +89,6 @@
           ? salvo.abaAtiva
           : "dashboard",
 
-        filtroQuestoesConcurso: filtroValido,
-
         respostas: {
           ...(salvo.respostas || {})
         },
@@ -88,10 +98,13 @@
           ...(salvo.respostasBanco || {})
         },
 
+        filtroQuestoesConcurso: filtroValido,
+
         cronogramaConfig: {
           ...padrao.cronogramaConfig,
           ...(salvo.cronogramaConfig || {}),
           focoPrincipalId: focoValido,
+
           blocosExtras:
             salvo.cronogramaConfig?.blocosExtras &&
             typeof salvo.cronogramaConfig.blocosExtras === "object"
@@ -117,16 +130,32 @@
             ? salvo.flashcardsRevisados
             : {},
 
+        simuladosHistorico: Array.isArray(
+          salvo.simuladosHistorico
+        )
+          ? salvo.simuladosHistorico
+          : [],
+
+        simuladoAtual:
+          salvo.simuladoAtual &&
+          typeof salvo.simuladoAtual === "object"
+            ? salvo.simuladoAtual
+            : null,
+
+        bibliotecaMateriais: Array.isArray(
+          salvo.bibliotecaMateriais
+        )
+          ? salvo.bibliotecaMateriais
+          : [],
+
         pomodoro: {
           ...padrao.pomodoro,
           ...(salvo.pomodoro || {})
         }
       };
+
     } catch (erro) {
-      console.error(
-        "Erro ao carregar os dados salvos:",
-        erro
-      );
+      console.error("Erro ao carregar os dados salvos:", erro);
       return padrao;
     }
   }
@@ -198,12 +227,13 @@
         return;
       }
 
-      let respostaCorreta = false;
       let respostaValida = false;
+      let respostaCorreta = false;
 
       if (typeof registro === "number") {
         respostaValida = true;
         respostaCorreta = registro === questao.correta;
+
       } else if (
         typeof registro === "object" &&
         typeof registro.escolhida === "number"
@@ -248,6 +278,19 @@
       concursos[0] ||
       null;
 
+    const historico = state.simuladosHistorico || [];
+
+    const totalSimulados = historico.length;
+
+    const mediaSimulados = totalSimulados
+      ? Math.round(
+          historico.reduce(
+            (total, item) => total + Number(item.aproveitamento || 0),
+            0
+          ) / totalSimulados
+        )
+      : 0;
+
     container.innerHTML = `
       <section class="card" style="margin-bottom:16px;">
         <h2>Estudei Concurso</h2>
@@ -274,7 +317,7 @@
         </div>
 
         <div class="card card-pastel-sky">
-          <div class="kpi-label">Aproveitamento</div>
+          <div class="kpi-label">Aproveitamento geral</div>
           <div class="kpi-value">
             ${stats.aproveitamento}%
           </div>
@@ -284,6 +327,14 @@
           <div class="kpi-label">Concurso em foco</div>
           <div class="kpi-value" style="font-size:1.05rem;">
             ${esc(foco ? foco.sigla || foco.orgao : "MS / FNS")}
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="kpi-label">Simulados realizados</div>
+          <div class="kpi-value">${totalSimulados}</div>
+          <div class="muted" style="font-size:0.82rem;">
+            Média: ${mediaSimulados}%
           </div>
         </div>
 
@@ -395,26 +446,30 @@
     `;
   }
 
-  function renderConcursos(container) {
-    const modulo = window.ModuloConcursos;
+  function renderModulo(container, nome, titulo, descricao) {
+    const modulo = window[nome];
 
     if (typeof modulo?.render === "function") {
       modulo.render(container, state);
       return;
     }
 
-    renderSecaoSimples(
+    renderSecaoSimples(container, titulo, descricao);
+  }
+
+  function renderConcursos(container) {
+    renderModulo(
       container,
+      "ModuloConcursos",
       "Concursos",
       "O módulo de concursos não foi carregado."
     );
   }
 
   function renderQuestoes(container) {
-    const modulo =
-      window.ModuloQuestoes || {
-        render: window.renderBancoQuestoes
-      };
+    const modulo = window.ModuloQuestoes || {
+      render: window.renderBancoQuestoes
+    };
 
     if (typeof modulo.render === "function") {
       modulo.render(container, state);
@@ -429,10 +484,9 @@
   }
 
   function renderCronograma(container) {
-    const modulo =
-      window.ModuloCronograma || {
-        render: window.renderCronograma
-      };
+    const modulo = window.ModuloCronograma || {
+      render: window.renderCronograma
+    };
 
     if (typeof modulo.render === "function") {
       modulo.render(container, state);
@@ -467,9 +521,7 @@
         }"
         data-aba="${aba.id}"
         aria-current="${
-          state.abaAtiva === aba.id
-            ? "page"
-            : "false"
+          state.abaAtiva === aba.id ? "page" : "false"
         }"
       >
         ${esc(aba.label)}
@@ -490,51 +542,39 @@
         break;
 
       case "simulados":
-        if (typeof window.ModuloSimulados?.render === "function") {
-          window.ModuloSimulados.render(mainEl, state);
-        } else {
-          renderSecaoSimples(
-            mainEl,
-            "Simulados",
-            "Use o banco de questões para treinar por disciplina ou montar seu simulado."
-          );
-        }
+        renderModulo(
+          mainEl,
+          "ModuloSimulados",
+          "Simulados",
+          "O módulo de simulados ainda não foi carregado."
+        );
         break;
 
       case "flashcards":
-        if (typeof window.ModuloFlashcards?.render === "function") {
-          window.ModuloFlashcards.render(mainEl, state);
-        } else {
-          renderSecaoSimples(
-            mainEl,
-            "Flashcards",
-            "Área de revisão espaçada dos conteúdos estudados."
-          );
-        }
+        renderModulo(
+          mainEl,
+          "ModuloFlashcards",
+          "Flashcards",
+          "O módulo de flashcards ainda não foi carregado."
+        );
         break;
 
       case "pomodoro":
-        if (typeof window.ModuloPomodoro?.render === "function") {
-          window.ModuloPomodoro.render(mainEl, state);
-        } else {
-          renderSecaoSimples(
-            mainEl,
-            "Pomodoro",
-            "Organize seus ciclos de foco e pausas."
-          );
-        }
+        renderModulo(
+          mainEl,
+          "ModuloPomodoro",
+          "Pomodoro",
+          "O módulo Pomodoro ainda não foi carregado."
+        );
         break;
 
       case "biblioteca":
-        if (typeof window.ModuloBiblioteca?.render === "function") {
-          window.ModuloBiblioteca.render(mainEl, state);
-        } else {
-          renderSecaoSimples(
-            mainEl,
-            "Biblioteca",
-            "Materiais de apoio, apostilas e legislação."
-          );
-        }
+        renderModulo(
+          mainEl,
+          "ModuloBiblioteca",
+          "Biblioteca",
+          "O módulo da biblioteca ainda não foi carregado."
+        );
         break;
 
       case "dashboard":
@@ -558,8 +598,6 @@
     renderApp();
   }
 
-  // Delegação de eventos: mantém os cliques funcionando
-  // mesmo depois que o menu é reconstruído.
   function configurarNavegacao() {
     const navEl = document.querySelector("#app-nav");
 
@@ -597,7 +635,11 @@
     state,
     saveState,
     setTab,
-    render: renderApp
+    render: renderApp,
+    obterConcursos,
+    obterBancoQuestoes,
+    obterMapaRespostas,
+    calcularEstatisticasQuestoes
   };
 
   function iniciarAplicacao() {
