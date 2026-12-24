@@ -4,8 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <meta name="theme-color" content="#f7f5fb">
+  <meta name="theme-color" content="#f7f6fb">
   <meta name="description" content="Estudei Concurso — sua plataforma de organização e preparação para concursos públicos.">
 
   <title>Estudei Concurso | Painel de Estudos</title>
@@ -14,7 +13,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 
-  <!-- CSS na raiz do projeto -->
   <link rel="stylesheet" href="styles.css">
 </head>
 
@@ -34,7 +32,7 @@
         </div>
       </div>
 
-      <!-- FOCO PRINCIPAL -->
+      <!-- CONCURSO EM FOCO -->
       <div class="sidebar-focus">
         <span class="focus-label">SEU FOCO ATUAL</span>
 
@@ -120,7 +118,7 @@
 
       </nav>
 
-      <!-- RODAPÉ DO MENU -->
+      <!-- FERRAMENTAS -->
       <div class="sidebar-bottom">
 
         <div class="sidebar-tools-title">SEUS DADOS</div>
@@ -163,13 +161,14 @@
 
     </aside>
 
-    <!-- ÁREA PRINCIPAL -->
+    <!-- CONTEÚDO PRINCIPAL -->
     <main class="main-content">
 
       <!-- CABEÇALHO -->
       <header class="topbar">
 
         <div class="topbar-heading">
+
           <span class="eyebrow">PAINEL DE ESTUDOS</span>
 
           <h1 id="view-title">Visão geral</h1>
@@ -177,6 +176,7 @@
           <p id="view-subtitle">
             Acompanhe seu desempenho e organize sua preparação.
           </p>
+
         </div>
 
         <div class="topbar-meta">
@@ -197,7 +197,7 @@
 
       </header>
 
-      <!-- CONTEÚDO: PROGRESSO -->
+      <!-- VISÃO GERAL -->
       <section
         id="view-progresso"
         class="view is-active"
@@ -205,7 +205,7 @@
         aria-labelledby="view-title"
       ></section>
 
-      <!-- CONTEÚDO: QUESTÕES -->
+      <!-- QUESTÕES -->
       <section
         id="view-questoes"
         class="view"
@@ -213,7 +213,7 @@
         hidden
       ></section>
 
-      <!-- CONTEÚDO: SIMULADOS -->
+      <!-- SIMULADOS -->
       <section
         id="view-simulados"
         class="view"
@@ -221,7 +221,7 @@
         hidden
       ></section>
 
-      <!-- CONTEÚDO: CRONOGRAMA -->
+      <!-- CRONOGRAMA -->
       <section
         id="view-cronograma"
         class="view"
@@ -229,7 +229,7 @@
         hidden
       ></section>
 
-      <!-- CONTEÚDO: FLASHCARDS -->
+      <!-- FLASHCARDS -->
       <section
         id="view-flashcards"
         class="view"
@@ -237,7 +237,7 @@
         hidden
       ></section>
 
-      <!-- CONTEÚDO: POMODORO -->
+      <!-- POMODORO -->
       <section
         id="view-pomodoro"
         class="view"
@@ -245,6 +245,7 @@
         hidden
       ></section>
 
+      <!-- RODAPÉ -->
       <footer class="main-footer">
         <span>Estudei Concurso</span>
         <span>Organização, constância e aprovação.</span>
@@ -263,12 +264,12 @@
     hidden
   ></div>
 
-  <!-- ==========================================
-       ARQUIVOS JAVASCRIPT
-       Todos os caminhos seguem a estrutura atual.
-       ========================================== -->
+  <!-- =====================================
+       JAVASCRIPT
+       Ordem de carregamento
+  ====================================== -->
 
-  <!-- Dados e configurações -->
+  <!-- Dados dos concursos e matérias -->
   <script src="modules/dados-concursos.js"></script>
   <script src="modules/concursos.js"></script>
   <script src="modules/materias.js"></script>
@@ -276,7 +277,7 @@
   <!-- Banco de questões -->
   <script src="modules/banco-questoes.js"></script>
 
-  <!-- Conteúdos e materiais -->
+  <!-- Biblioteca e apostilas -->
   <script src="modules/biblioteca.js"></script>
   <script src="modules/apostilas-sp-aguas.js"></script>
   <script src="modules/apostila-bi-governanca.js"></script>
@@ -285,14 +286,14 @@
   <script src="modules/apostila-infraestrutura-ti.js"></script>
   <script src="modules/apostila-transformacao-digital.js"></script>
 
-  <!-- Funcionalidades principais -->
+  <!-- Módulos de funcionalidades -->
   <script src="modules/progresso.js"></script>
   <script src="modules/simulados.js"></script>
   <script src="modules/cronograma.js"></script>
   <script src="modules/flashcards.js"></script>
   <script src="modules/pomodoro.js"></script>
 
-  <!-- Aplicação principal: sempre por último -->
+  <!-- Aplicação principal -->
   <script src="app.js"></script>
 
 </body>
