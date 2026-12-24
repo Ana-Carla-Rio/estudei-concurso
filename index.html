@@ -1,107 +1,74 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f2ff">
-  <meta name="description" content="Estudei concurso — seu espaço de estudos, simulados e revisões.">
-  <title>Estudei concurso</title>
-  <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estudei Concurso — Painel de Estudos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
   <div class="app-shell">
-    <aside class="sidebar" id="sidebar">
-      <a class="brand" href="#" aria-label="Estudei concurso - início">
-        <span class="brand-mark">✿</span>
-        <span><strong>Estudei</strong><small>concurso</small></span>
-      </a>
-      <div class="side-label">MENU PRINCIPAL</div>
-      <nav class="nav-list" aria-label="Navegação principal">
-        <button class="nav-link active" data-view="inicio"><span>⌂</span> Visão geral</button>
-        <button class="nav-link" data-view="questoes"><span>☷</span> Questões</button>
-        <button class="nav-link" data-view="simulados"><span>▤</span> Simulados</button>
-        <button class="nav-link" data-view="progresso"><span>◔</span> Meu progresso</button>
-        <button class="nav-link" data-view="cronograma"><span>▦</span> Cronograma</button>
-        <button class="nav-link" data-view="flashcards"><span>▣</span> Flashcards</button>
-        <button class="nav-link" data-view="pomodoro"><span>◷</span> Pomodoro</button>
-      </nav>
-      <div class="sidebar-note">
-        <span>🌷</span>
-        <strong>Um passo de cada vez.</strong>
-        <small>Constância também é progresso.</small>
+    <aside class="sidebar" aria-label="Navegação principal">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">EC</span>
+        <div>
+          <strong class="brand-name">Estudei Concurso</strong>
+          <span class="brand-sub">GitHub Pages Ready</span>
+        </div>
       </div>
-      <div class="side-footer">Feito para aprender no seu ritmo ♡</div>
+
+      <nav class="nav-list" role="tablist">
+        <button class="nav-btn is-active" data-view="progresso" role="tab" aria-selected="true">Progresso</button>
+        <button class="nav-btn" data-view="questoes" role="tab" aria-selected="false">Questões</button>
+        <button class="nav-btn" data-view="simulados" role="tab" aria-selected="false">Simulados</button>
+        <button class="nav-btn" data-view="cronograma" role="tab" aria-selected="false">Cronograma</button>
+        <button class="nav-btn" data-view="flashcards" role="tab" aria-selected="false">Flashcards</button>
+        <button class="nav-btn" data-view="pomodoro" role="tab" aria-selected="false">Pomodoro</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="btn-export-data" class="btn btn-ghost btn-sm" type="button">Exportar JSON</button>
+        <label class="btn btn-ghost btn-sm file-label">
+          Importar JSON
+          <input id="input-import-data" type="file" accept="application/json" hidden />
+        </label>
+      </div>
     </aside>
 
     <main class="main-content">
       <header class="topbar">
-        <button class="mobile-menu" id="mobileMenu" aria-label="Abrir menu">☰</button>
-        <div><span class="eyebrow">SEU ESPAÇO DE APRENDIZADO</span><h1 id="pageTitle">Visão geral</h1></div>
-        <div class="top-date" id="todayLabel"></div>
+        <div>
+          <h1 id="view-title">Progresso</h1>
+          <p id="view-subtitle" class="muted">Visão geral do desempenho, ciclos e metas semanais.</p>
+        </div>
+        <div class="topbar-meta">
+          <span class="pill pill-lavender" id="pill-streak">0 dias ativos</span>
+          <span class="pill pill-mint" id="pill-pomodoros">0 ciclos Pomodoro</span>
+        </div>
       </header>
 
-      <section class="view active" id="view-inicio">
-        <div class="welcome-card">
-          <div><span class="eyebrow">OLÁ, VAMOS ESTUDAR?</span><h2>Seu futuro é construído<br>um estudo por vez. <span>✦</span></h2><p>Organize sua rotina, pratique e acompanhe sua evolução.</p></div>
-          <div class="welcome-art" aria-hidden="true">📚<span>✧</span></div>
-        </div>
-        <div class="stats-grid">
-          <article class="stat-card"><span class="stat-icon lilac">☷</span><small>Questões respondidas</small><strong id="statAnswered">0</strong><em>no total</em></article>
-          <article class="stat-card"><span class="stat-icon peach">✓</span><small>Taxa de acertos</small><strong id="statAccuracy">0%</strong><em>das questões</em></article>
-          <article class="stat-card"><span class="stat-icon mint">◷</span><small>Tempo de foco</small><strong id="statFocus">0 min</strong><em>registrado aqui</em></article>
-          <article class="stat-card"><span class="stat-icon yellow">▤</span><small>Simulados feitos</small><strong id="statMocks">0</strong><em>concluídos</em></article>
-        </div>
-        <div class="section-grid">
-          <article class="panel"><div class="panel-heading"><div><span class="eyebrow">ROTINA</span><h3>Próximos estudos</h3></div><button class="text-button" data-goto="cronograma">Ver cronograma →</button></div><div id="homeSchedule" class="schedule-list"></div></article>
-          <article class="panel quote-panel"><span class="quote-mark">“</span><h3>Pequenos avanços<br>também contam.</h3><p>Não precisa estudar tudo hoje. Só precisa continuar.</p><span class="quote-flower">✿</span></article>
-        </div>
-        <article class="panel"><div class="panel-heading"><div><span class="eyebrow">SEUS CONCURSOS</span><h3>Trilhas de estudo</h3></div></div><div class="track-grid">
-          <div class="track"><span class="track-emoji">🌱</span><div><strong>CETESB 2026</strong><small>Concurso público</small></div><span class="track-tag">Em preparação</span></div>
-          <div class="track"><span class="track-emoji">🎓</span><div><strong>FATEC 2027</strong><small>Vestibular</small></div><span class="track-tag">Em preparação</span></div>
-          <div class="track"><span class="track-emoji">📘</span><div><strong>ETEC 2027</strong><small>Vestibulinho</small></div><span class="track-tag">Em preparação</span></div>
-          <div class="track"><span class="track-emoji">💻</span><div><strong>Analista de TI</strong><small>Concurso público</small></div><span class="track-tag">Em preparação</span></div>
-        </div></article>
-      </section>
-
-      <section class="view" id="view-questoes">
-        <div class="page-intro"><p>Pratique com questões de exemplo e acompanhe seus acertos.</p><span class="pill">Banco inicial demonstrativo</span></div>
-        <div class="panel question-panel"><div class="question-meta"><span id="questionSubject">Português</span><span id="questionCounter">Questão 1 de 5</span></div><h2 id="questionText"></h2><div id="answerOptions" class="options-list"></div><div id="questionFeedback" class="feedback" aria-live="polite"></div><div class="question-actions"><button class="button secondary" id="resetQuestion">Tentar novamente</button><button class="button primary" id="nextQuestion">Próxima questão →</button></div></div>
-      </section>
-
-      <section class="view" id="view-simulados">
-        <div class="page-intro"><p>Faça um pequeno simulado de demonstração com as questões cadastradas.</p></div>
-        <div class="panel mock-panel"><div class="mock-top"><span class="mock-icon">✎</span><div><h2>Simulado rápido</h2><p>5 questões • Português, Matemática e Raciocínio lógico</p></div></div><div id="mockStatus" class="mock-status">Você ainda não iniciou este simulado.</div><button class="button primary" id="startMock">Começar simulado</button><div id="mockArea" class="mock-area hidden"></div></div>
-      </section>
-
-      <section class="view" id="view-progresso">
-        <div class="page-intro"><p>Veja como seus estudos estão evoluindo. Os dados são salvos neste navegador.</p></div>
-        <div class="stats-grid">
-          <article class="stat-card"><span class="stat-icon lilac">☷</span><small>Respondidas</small><strong id="progressAnswered">0</strong></article>
-          <article class="stat-card"><span class="stat-icon peach">✓</span><small>Acertos</small><strong id="progressCorrect">0</strong></article>
-          <article class="stat-card"><span class="stat-icon mint">◷</span><small>Foco registrado</small><strong id="progressFocus">0 min</strong></article>
-          <article class="stat-card"><span class="stat-icon yellow">▤</span><small>Simulados</small><strong id="progressMocks">0</strong></article>
-        </div>
-        <article class="panel"><div class="panel-heading"><div><span class="eyebrow">DESEMPENHO</span><h3>Resumo das questões</h3></div></div><div class="progress-summary"><div class="donut" id="accuracyDonut"><span id="donutValue">0%</span></div><div><strong id="progressMessage">Sua jornada começa com a primeira questão.</strong><p id="progressDetail">Responda às questões para visualizar seu desempenho.</p></div></div><button class="button secondary" id="clearProgress">Limpar meu progresso</button></article>
-      </section>
-
-      <section class="view" id="view-cronograma">
-        <div class="page-intro"><p>Adicione seus blocos de estudo e organize a semana.</p></div>
-        <article class="panel"><h3>Novo bloco de estudo</h3><form id="scheduleForm" class="schedule-form"><label>Matéria<input id="scheduleSubject" required placeholder="Ex.: Raciocínio lógico"></label><label>Dia<select id="scheduleDay"><option>Segunda-feira</option><option>Terça-feira</option><option>Quarta-feira</option><option>Quinta-feira</option><option>Sexta-feira</option><option>Sábado</option><option>Domingo</option></select></label><label>Horário<input id="scheduleTime" type="time" value="19:00" required></label><button class="button primary" type="submit">Adicionar estudo +</button></form></article>
-        <article class="panel"><div class="panel-heading"><h3>Minha programação</h3><span class="pill" id="scheduleCount">0 blocos</span></div><div id="scheduleList" class="schedule-list"></div></article>
-      </section>
-
-      <section class="view" id="view-flashcards">
-        <div class="page-intro"><p>Revise conceitos importantes com cartões de pergunta e resposta.</p></div>
-        <div class="flashcard-wrap"><div class="flashcard" id="flashcard" tabindex="0" role="button" aria-label="Virar flashcard"><span class="eyebrow" id="flashSubject">PORTUGUÊS</span><span class="flash-hint">PERGUNTA</span><h2 id="flashFront"></h2><p class="flash-bottom">Clique no cartão para revelar a resposta</p></div><div class="flash-actions"><button class="button secondary" id="prevFlash">← Anterior</button><span id="flashCounter">1 / 4</span><button class="button primary" id="nextFlash">Próximo →</button></div></div>
-      </section>
-
-      <section class="view" id="view-pomodoro">
-        <div class="page-intro"><p>Concentre-se em uma tarefa por vez. Faça pausas para recuperar a energia.</p></div>
-        <div class="pomodoro-card"><span class="eyebrow">TEMPO DE CONCENTRAÇÃO</span><div class="timer-mode"><button class="active" data-minutes="25">Foco 25 min</button><button data-minutes="5">Pausa 5 min</button><button data-minutes="15">Pausa longa 15 min</button></div><div class="timer-ring"><div><strong id="timerDisplay">25:00</strong><small id="timerLabel">Hora de focar</small></div></div><div class="timer-actions"><button class="button primary" id="timerStart">Iniciar</button><button class="button secondary" id="timerReset">Reiniciar</button></div><p class="timer-tip">Dica: escolha uma única tarefa antes de iniciar.</p></div>
-      </section>
-      <footer class="footer">Estudei concurso <span>•</span> Seu espaço de estudos, no seu ritmo.</footer>
+      <section id="view-progresso" class="view is-active" aria-labelledby="view-title"></section>
+      <section id="view-questoes" class="view" hidden></section>
+      <section id="view-simulados" class="view" hidden></section>
+      <section id="view-cronograma" class="view" hidden></section>
+      <section id="view-flashcards" class="view" hidden></section>
+      <section id="view-pomodoro" class="view" hidden></section>
     </main>
   </div>
-  <script src="app.js"></script>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="data/banco-questoes.js"></script>
+  <script src="data/flashcards-iniciais.js"></script>
+  <script src="js/modules/progresso.js"></script>
+  <script src="js/modules/questoes.js"></script>
+  <script src="js/modules/simulados.js"></script>
+  <script src="js/modules/cronograma.js"></script>
+  <script src="js/modules/flashcards.js"></script>
+  <script src="js/modules/pomodoro.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>
